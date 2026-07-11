@@ -1,0 +1,160 @@
+export type VulnCategorySlug = 'client-side' | 'injection-attacks'
+
+export interface VulnCategory {
+  slug: VulnCategorySlug
+  i18nKey: string
+}
+
+export interface VulnEntry {
+  slug: string
+  category: VulnCategorySlug
+  i18nKey: string
+  hasLab: boolean
+  labRoute?: string
+  /** True for labs that are a separate, non-SPA application (e.g. a
+   * server-rendered monolith proxied under /labs/...) — GoToLabButton does
+   * a real full-page navigation instead of an in-app route change. */
+  external?: boolean
+  /** Route to the patched twin of this lab (same app, vulnerability
+   * fixed), shown as a second, blue "Go to the safe lab" button. */
+  safeLabRoute?: string
+  /** Name of the primary lab's app (e.g. "Teklom"). Only shown when
+   * extraLabs is set, to distinguish it from the other vulnerable labs. */
+  labName?: string
+  /** Additional vulnerable labs demonstrating the same vulnerability
+   * through a different app/mechanism (e.g. stored vs. reflected),
+   * rendered as extra "Go to the <name> lab" buttons alongside the
+   * primary one. */
+  extraLabs?: { name: string; route: string }[]
+}
+
+export const categories: VulnCategory[] = [
+  { slug: 'client-side', i18nKey: 'clientSide' },
+  { slug: 'injection-attacks', i18nKey: 'injectionAttacks' },
+]
+
+export const vulnerabilities: VulnEntry[] = [
+  {
+    slug: 'html-injection',
+    category: 'client-side',
+    i18nKey: 'htmlInjection',
+    hasLab: true,
+    labRoute: '/labs/html-injection/teklom',
+    safeLabRoute: '/labs-safe/html-injection/teklom',
+    labName: 'Teklom',
+    extraLabs: [{ name: 'Ulasin', route: '/labs/html-injection/ulasin/login' }],
+  },
+  {
+    slug: 'open-redirect',
+    category: 'client-side',
+    i18nKey: 'openRedirect',
+    hasLab: true,
+    labRoute: '/labs/open-redirect/twider/login?next=/labs/open-redirect/twider/home',
+    safeLabRoute: '/labs-safe/open-redirect/twider/login?next=/labs-safe/open-redirect/twider/home',
+    labName: 'Twider',
+    extraLabs: [{ name: 'Klikin', route: '/labs/open-redirect/klikin' }],
+  },
+  {
+    slug: 'reflected-xss',
+    category: 'client-side',
+    i18nKey: 'reflectedXss',
+    hasLab: true,
+    labRoute: '/labs/reflected-xss/binzet/login',
+    safeLabRoute: '/labs-safe/reflected-xss/binzet/login',
+    labName: 'Binzet',
+    extraLabs: [{ name: 'Lokerin', route: '/labs/reflected-xss/lokerin/login' }],
+  },
+  {
+    slug: 'stored-xss',
+    category: 'client-side',
+    i18nKey: 'storedXss',
+    hasLab: true,
+    labRoute: '/labs/stored-xss/pirentest/login',
+    safeLabRoute: '/labs-safe/stored-xss/pirentest/login',
+  },
+  {
+    slug: 'dom-xss',
+    category: 'client-side',
+    i18nKey: 'domXss',
+    hasLab: true,
+    labRoute: '/labs/dom-xss/travekola',
+    safeLabRoute: '/labs-safe/dom-xss/travekola',
+  },
+  {
+    slug: 'blind-xss',
+    category: 'client-side',
+    i18nKey: 'blindXss',
+    hasLab: true,
+    labRoute: '/labs/blind-xss/tiketin/login',
+    safeLabRoute: '/labs-safe/blind-xss/tiketin/login',
+  },
+  {
+    slug: 'csp-playground',
+    category: 'client-side',
+    i18nKey: 'cspPlayground',
+    hasLab: true,
+    labRoute: '/labs/csp-playground/myrebuplik',
+  },
+  {
+    slug: 'csrf',
+    category: 'client-side',
+    i18nKey: 'csrf',
+    hasLab: true,
+    labRoute: '/labs/csrf/xosial/login',
+    safeLabRoute: '/labs-safe/csrf/xosial/login',
+    labName: 'Xosial',
+    extraLabs: [{ name: 'Jodohin', route: '/labs/csrf/jodohin/login' }],
+  },
+  {
+    slug: 'sql-injection',
+    category: 'injection-attacks',
+    i18nKey: 'sqlInjection',
+    hasLab: true,
+    labRoute: '/labs/sql-injection/risetama/',
+    external: true,
+    safeLabRoute: '/labs-safe/sql-injection/risetama/',
+  },
+  {
+    slug: 'blind-sql-injection',
+    category: 'injection-attacks',
+    i18nKey: 'blindSqlInjection',
+    hasLab: true,
+    labRoute: '/labs/blind-sql-injection/advokatama/',
+    external: true,
+    safeLabRoute: '/labs-safe/blind-sql-injection/advokatama/',
+  },
+  {
+    slug: 'ssti',
+    category: 'injection-attacks',
+    i18nKey: 'ssti',
+    hasLab: true,
+    labRoute: '/labs/ssti/eksis/login',
+    safeLabRoute: '/labs-safe/ssti/eksis/login',
+  },
+  {
+    slug: 'command-injection',
+    category: 'injection-attacks',
+    i18nKey: 'commandInjection',
+    hasLab: true,
+    labRoute: '/labs/command-injection/konekta/',
+    external: true,
+    safeLabRoute: '/labs-safe/command-injection/konekta/',
+  },
+  {
+    slug: 'ssrf',
+    category: 'injection-attacks',
+    i18nKey: 'ssrf',
+    hasLab: true,
+    labRoute: '/labs/ssrf/alurin/',
+    external: true,
+    safeLabRoute: '/labs-safe/ssrf/alurin/',
+  },
+]
+
+export function getVulnerabilitiesByCategory(category: VulnCategorySlug): VulnEntry[] {
+  return vulnerabilities.filter((v) => v.category === category)
+}
+
+export function getVulnerability(category: VulnCategorySlug, slug: string): VulnEntry | undefined {
+  return vulnerabilities.find((v) => v.category === category && v.slug === slug)
+}

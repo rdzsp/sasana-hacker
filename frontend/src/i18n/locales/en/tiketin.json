@@ -1,0 +1,46 @@
+{
+  "appName": "Tiketin",
+  "loggedInAs": "Logged in as",
+  "nav": {
+    "logout": "Log out"
+  },
+  "login": {
+    "heading": "Log in to Tiketin",
+    "usernameLabel": "Username",
+    "passwordLabel": "Password",
+    "submit": "Log in",
+    "error": "Invalid username or password.",
+    "credentialsTitle": "Demo accounts for this lab",
+    "credentialsBody": "This lab uses cookie-based sessions and two pre-defined roles so you can play both sides of the attack.",
+    "customerLabel": "Customer account",
+    "adminLabel": "Admin (support agent) account"
+  },
+  "customer": {
+    "ticketsTitle": "My Tickets",
+    "ticketsHint": "Note: only the top ticket below is actually clickable.",
+    "statusOpen": "Open",
+    "statusClosed": "Closed",
+    "adminAuthorLabel": "Support Agent",
+    "youAuthorLabel": "You",
+    "commentPlaceholder": "Add a reply...",
+    "commentSubmit": "Send"
+  },
+  "admin": {
+    "sidebar": {
+      "dashboard": "Dashboard",
+      "tickets": "Tickets",
+      "customers": "Customers",
+      "reports": "Reports",
+      "settings": "Settings"
+    },
+    "dashboardTitle": "Dashboard",
+    "stats": {
+      "totalTickets": "Total Tickets",
+      "openTickets": "Open Tickets",
+      "resolvedToday": "Resolved Today",
+      "avgResponseTime": "Avg. Response Time"
+    },
+    "ticketsTitle": "All Tickets",
+    "ticketsHint": "Note: only the top ticket below is actually clickable."
+  }
+}

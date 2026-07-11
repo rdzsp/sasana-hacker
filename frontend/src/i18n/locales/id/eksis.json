@@ -1,0 +1,136 @@
+{
+  "companyName": "Eksis",
+  "nav": {
+    "home": "Beranda",
+    "explore": "Jelajahi",
+    "notifications": "Notifikasi",
+    "messages": "Pesan",
+    "bookmarks": "Markah",
+    "communities": "Komunitas",
+    "premium": "Premium",
+    "profile": "Profil",
+    "post": "Kirim",
+    "postDisabledHint": "Fitur posting dinonaktifkan di lab ini — hanya ada agar sidebar terasa nyata.",
+    "logout": "Keluar"
+  },
+  "login": {
+    "heading": "Masuk ke Eksis",
+    "usernameLabel": "Username",
+    "passwordLabel": "Kata Sandi",
+    "submit": "Masuk",
+    "error": "Username atau kata sandi salah.",
+    "credentialsTitle": "Akun demo untuk lab ini",
+    "credentialsBody": "Lab ini menggunakan sesi berbasis cookie dan satu akun yang sudah disediakan — tidak ada korban terpisah untuk diserang, Anda hanya perlu memicu render di halaman Anda sendiri.",
+    "accountLabel": "Akun demo"
+  },
+  "home": {
+    "title": "Beranda",
+    "composerAvatar": "🙂",
+    "composerPlaceholder": "Apa yang sedang terjadi?",
+    "composerSubmit": "Kirim",
+    "composerDisabledHint": "Fitur posting dinonaktifkan di lab ini — feed di bawah adalah konten statis.",
+    "posts": [
+      {
+        "name": "Nadia Prasetyo",
+        "handle": "@nadiap",
+        "time": "1j",
+        "text": "Hari ini refactor template email onboarding. Perbaikan kecil soal keterbacaan lama-lama terasa. 📧",
+        "replies": 4,
+        "reposts": 1,
+        "likes": 33
+      },
+      {
+        "name": "Kevin Halim",
+        "handle": "@kevinh",
+        "time": "3j",
+        "text": "PSA: kalau template engine-mu bisa menjangkau internal Python, perlakukan setiap render sebagai eksekusi kode, bukan sekadar format teks.",
+        "replies": 22,
+        "reposts": 41,
+        "likes": 188
+      },
+      {
+        "name": "Sarah Wicaksana",
+        "handle": "@sarahw",
+        "time": "5j",
+        "text": "Akhirnya berhasil perbaiki flaky test yang menghantui CI kami selama dua minggu. 🎉",
+        "replies": 6,
+        "reposts": 2,
+        "likes": 47
+      },
+      {
+        "name": "AppSec Weekly",
+        "handle": "@appsecweekly",
+        "time": "7j",
+        "text": "Pengingat: kolom display name tetap input pengguna. Kalau sampai dikompilasi sebagai template alih-alih disubstitusikan ke dalamnya, itu SSTI, bukan sekadar bug tampilan.",
+        "replies": 15,
+        "reposts": 29,
+        "likes": 201
+      },
+      {
+        "name": "Farhan Ibrahim",
+        "handle": "@farhani",
+        "time": "9j",
+        "text": "Deploy Jumat sore dan tidak ada yang rusak. Hidup penuh risiko. 😅",
+        "replies": 9,
+        "reposts": 1,
+        "likes": 52
+      },
+      {
+        "name": "Bug Bounty Diaries",
+        "handle": "@bbdiaries",
+        "time": "12j",
+        "text": "Dapat RCE hari ini dari kolom 'display name' yang diam-diam dirender lewat Jinja2 setiap dashboard dimuat. Tidak butuh korban — cukup buka halamanku sendiri.",
+        "replies": 18,
+        "reposts": 55,
+        "likes": 340
+      },
+      {
+        "name": "Michelle Tanoto",
+        "handle": "@michellet",
+        "time": "14j",
+        "text": "Kedai kopi dengan sudut tenang beneran dan colokan listrik di hampir setiap meja. Simpan lokasinya untuk nanti. ☕",
+        "replies": 3,
+        "reposts": 0,
+        "likes": 19
+      },
+      {
+        "name": "Rangga Saputra",
+        "handle": "@ranggas",
+        "time": "16j",
+        "text": "Opini kontroversial: token CSRF memperbaiki CSRF. Tapi tidak memperbaiki semua hal lain yang salah di endpoint tersebut.",
+        "replies": 27,
+        "reposts": 12,
+        "likes": 96
+      },
+      {
+        "name": "Devi Anjani",
+        "handle": "@devia",
+        "time": "1h",
+        "text": "Rencana akhir pekan: mengajari keponakanku Scratch. Dia sudah bertanya pertanyaan debugging yang lebih bagus daripada sebagian rekan kerjaku.",
+        "replies": 8,
+        "reposts": 1,
+        "likes": 71
+      },
+      {
+        "name": "Tomás Herrera",
+        "handle": "@tomash",
+        "time": "1h",
+        "text": "{{7*7}} di kolom username seharusnya tidak pernah layak dicoba. Kalau ternyata layak, itulah seluruh isi laporan bugnya.",
+        "replies": 31,
+        "reposts": 64,
+        "likes": 275
+      }
+    ]
+  },
+  "profile": {
+    "title": "Profil Anda",
+    "usernameLabel": "Username",
+    "emailLabel": "Email",
+    "fullNameLabel": "Nama lengkap",
+    "fullNameHint": "Ditampilkan pada sapaan di sidebar Anda.",
+    "save": "Simpan perubahan",
+    "successMessage": "Profil berhasil diperbarui.",
+    "errorMessage": "Gagal memperbarui profil. Silakan coba lagi."
+  },
+  "footer": "© {{year}} Eksis. Aplikasi fiktif ini dibuat khusus untuk keperluan pelatihan keamanan siber."
+}

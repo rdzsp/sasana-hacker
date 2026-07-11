@@ -1,0 +1,33 @@
+{
+  "appName": "Klikin",
+  "home": {
+    "composePlaceholder": "What's happening? Paste a link to share...",
+    "postButton": "Post",
+    "youName": "You",
+    "youHandle": "@you",
+    "justNow": "now",
+    "posts": [
+      {
+        "name": "Klikin Team",
+        "handle": "@klikin",
+        "time": "1d",
+        "text": "Welcome to Klikin! Every link posted here goes through our safety check before anyone gets redirected — try clicking this one: https://example.com"
+      },
+      {
+        "name": "Rina Wulandari",
+        "handle": "@rinaw",
+        "time": "3h",
+        "text": "Found a great giveaway today, check the official page for details: https://google.com"
+      }
+    ]
+  },
+  "safeRedirect": {
+    "missing": "No destination URL was provided.",
+    "checking": "Checking destination...",
+    "trustedMessage": "Trusted destination detected — redirecting you automatically...",
+    "warnHeading": "You are about to leave Klikin",
+    "warnBody": "This link leads to a destination that is not this site:",
+    "cancel": "Cancel",
+    "continue": "Continue"
+  }
+}

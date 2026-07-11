@@ -1,0 +1,45 @@
+{
+  "appName": "Pirentest",
+  "loggedInAs": "Masuk sebagai",
+  "nav": {
+    "logout": "Keluar"
+  },
+  "login": {
+    "heading": "Masuk ke Pirentest",
+    "usernameLabel": "Username",
+    "passwordLabel": "Kata Sandi",
+    "submit": "Masuk",
+    "error": "Username atau kata sandi salah.",
+    "credentialsTitle": "Akun demo untuk lab ini",
+    "credentialsBody": "Lab ini menggunakan sesi berbasis cookie dan dua akun yang sudah disediakan agar Anda bisa memerankan kedua sisi serangan.",
+    "victimLabel": "Akun korban (victim)",
+    "attackerLabel": "Akun penyerang (attacker)"
+  },
+  "feed": {
+    "title": "Jelajahi ide",
+    "hint": "Catatan: hanya satu dari pin di bawah ini yang benar-benar bisa diklik — coba klik-klik papan ini untuk menemukannya.",
+    "pins": [
+      "Setup home office minimalis",
+      "Inspirasi brunch akhir pekan",
+      "Karya seni kota cyberpunk",
+      "Sudut baca musim gugur yang nyaman",
+      "Palet warna ruang tamu modern",
+      "Lembar latihan hand-lettering",
+      "Tata letak taman sukulen",
+      "Set poster travel retro"
+    ]
+  },
+  "pin": {
+    "descriptionLabel": "Deskripsi",
+    "description": "Sebuah pin papan inspirasi kecil, disimpan untuk nanti. Gulir ke bawah untuk melihat komentar orang lain tentang ini.",
+    "like": "Suka",
+    "comment": "Komentar",
+    "report": "Laporkan",
+    "commentsTitle": "Komentar",
+    "commentPlaceholder": "Tambahkan komentar...",
+    "commentSubmit": "Kirim",
+    "noComments": "Belum ada komentar. Jadilah yang pertama berkomentar!",
+    "loading": "Memuat..."
+  },
+  "footer": "© {{year}} Pirentest. Aplikasi fiktif ini dibuat khusus untuk keperluan pelatihan keamanan siber."
+}

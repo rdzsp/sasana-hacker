@@ -1,0 +1,58 @@
+{
+  "companyName": "Teklom",
+  "companyTagline": "Menghubungkan Indonesia, Setiap Detik",
+  "nav": {
+    "home": "Beranda",
+    "about": "Tentang Kami",
+    "news": "Berita",
+    "search": "Cari",
+    "contact": "Hubungi Kami"
+  },
+  "home": {
+    "heroTitle": "Teklom — Menghubungkan Indonesia, Setiap Detik",
+    "heroSubtitle": "Jaringan 4G/5G nasional, internet rumah, dan solusi konektivitas untuk perusahaan.",
+    "ctaNews": "Baca berita terbaru",
+    "ctaSearch": "Cari arsip berita kami",
+    "highlightsTitle": "Kenapa memilih Teklom?",
+    "highlight1Title": "Jangkauan nasional",
+    "highlight1Body": "Menjangkau lebih dari 500 kota dan kabupaten di seluruh Indonesia.",
+    "highlight2Title": "Siap 5G",
+    "highlight2Body": "Menghadirkan jaringan 5G di kota-kota besar sejak 2024.",
+    "highlight3Title": "Dukungan 24/7",
+    "highlight3Body": "Layanan pelanggan tersedia setiap saat."
+  },
+  "about": {
+    "title": "Tentang Teklom",
+    "body": "Didirikan pada tahun 2001, Teklom adalah salah satu penyedia telekomunikasi terkemuka di Indonesia, menghadirkan layanan seluler, broadband tetap, dan konektivitas perusahaan kepada lebih dari 40 juta pelanggan di seluruh Nusantara. Misi kami adalah menjaga setiap masyarakat Indonesia tetap terhubung — dari kota-kota tersibuk hingga pulau-pulau terpencil — melalui jaringan yang andal dan layanan digital yang inovatif.",
+    "missionTitle": "Misi Kami",
+    "missionBody": "Memberdayakan masyarakat dan pelaku usaha di seluruh Nusantara dengan konektivitas yang mudah diakses, terjangkau, dan andal.",
+    "visionTitle": "Visi Kami",
+    "visionBody": "Menjadi mitra konektivitas digital paling terpercaya di Asia Tenggara pada tahun 2030."
+  },
+  "news": {
+    "title": "Berita Terbaru",
+    "empty": "Belum ada berita saat ini.",
+    "readMore": "Baca selengkapnya",
+    "loading": "Memuat berita...",
+    "error": "Gagal memuat berita. Silakan coba lagi nanti."
+  },
+  "search": {
+    "title": "Cari Berita",
+    "placeholder": "Cari berita berdasarkan kata kunci...",
+    "button": "Cari",
+    "resultsFor": "Menampilkan hasil untuk",
+    "noResults": "Tidak ada artikel yang cocok dengan pencarian Anda.",
+    "resultCount": "{{count}} artikel ditemukan",
+    "loading": "Mencari..."
+  },
+  "contact": {
+    "title": "Hubungi Kami",
+    "body": "Punya pertanyaan atau butuh bantuan? Hubungi tim kami.",
+    "emailLabel": "Email",
+    "addressLabel": "Kantor Pusat",
+    "address": "Jl. Jenderal Sudirman Kav. 52-53, Jakarta Selatan, Indonesia",
+    "phoneLabel": "Layanan Pelanggan",
+    "phone": "0800-1-TEKLOM (0800-1-835566)"
+  },
+  "footer": "© {{year}} Teklom. Perusahaan fiktif ini dibuat khusus untuk keperluan pelatihan keamanan siber."
+}

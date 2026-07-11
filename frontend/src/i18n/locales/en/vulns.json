@@ -1,0 +1,260 @@
+{
+  "htmlInjection": {
+    "title": "HTML Injection",
+    "description": "HTML Injection happens when an application takes user-supplied input and embeds it directly into the HTML of a page without proper encoding or sanitization. Unlike Cross-Site Scripting, the attacker's payload doesn't even need to execute JavaScript — simply injecting tags like <b>, <img>, <iframe>, or <marquee> is often enough to alter the page's appearance, insert fake content, or trick users into taking unintended actions, such as trusting a fake login form or clicking a misleading link.",
+    "exampleImpact": "An attacker who can inject arbitrary tags can deface the page, forge a fake login form or a fake \"session expired\" banner to phish credentials, or hide malicious iframes and links inside otherwise legitimate-looking content — all without needing a single line of JavaScript to execute.",
+    "recommendation": "Never interpolate user input directly into HTML. Rely on your framework's auto-escaping templates (or a vetted allowlist sanitizer like DOMPurify for the rare case where limited HTML is genuinely required), HTML-entity-encode any user-controlled value before rendering it, and prefer safe DOM APIs such as textContent or createElement over innerHTML when building content client-side.",
+    "exampleVulnerableCode": "// Express/Node — user input concatenated straight into the response\napp.get('/profile', (req, res) => {\n  const bio = req.query.bio\n  res.send(`<div class=\"bio\">${bio}</div>`) // no encoding\n})",
+    "realWorldIllustration": "In the early-to-mid 2000s, many webmail providers and forums allowed users to submit profile fields, comments, or search terms that were reflected back into pages unescaped. Attackers exploited this to deface pages, insert fake \"session expired, please re-login\" forms, or embed hidden iframes pointing to malicious sites — all without a single line of JavaScript, since injecting raw HTML tags was already enough to change how the page looked and behaved to visitors.",
+    "references": [
+      {
+        "label": "OWASP WSTG — Testing for HTML Injection (WSTG-CLNT-03)",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/03-Testing_for_HTML_Injection"
+      },
+      {
+        "label": "OWASP Cross Site Scripting Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "openRedirect": {
+    "title": "Open Redirect",
+    "description": "An Open Redirect vulnerability occurs when an application accepts a URL or path as input (often via a query parameter like ?next= or ?redirect=) and sends the user to that destination without validating that it points to a trusted location. Attackers abuse this by crafting links that start on a legitimate, trusted domain but silently forward victims to an attacker-controlled site.",
+    "exampleImpact": "Because the malicious link starts on the real, trusted domain, victims have no reason to suspect it — making open redirects a favorite tool for phishing campaigns, malware delivery, and bypassing link-scanning filters that only check the first hop of a URL.",
+    "recommendation": "Avoid accepting a full, attacker-controlled URL as a redirect target at all. Where possible, redirect only to a fixed set of known-safe internal paths (an allowlist), or map short opaque tokens to trusted destinations server-side instead of trusting the URL value directly.",
+    "exampleVulnerableCode": "// Express/Node — the `next` param is trusted blindly\napp.get('/login', (req, res) => {\n  // ...validate credentials...\n  res.redirect(req.query.next) // no allowlist check\n})",
+    "realWorldIllustration": "Open redirect parameters on major platforms — login/logout flows, ad-click trackers, and URL shorteners — have repeatedly been abused in phishing campaigns. A link like trusted-bank.com/logout?redirect=http://evil.example looks safe because it starts with the real domain, but silently forwards the victim to a lookalike phishing page once they click it.",
+    "references": [
+      {
+        "label": "OWASP — Open Redirect",
+        "url": "https://owasp.org/www-community/attacks/open_redirect"
+      },
+      {
+        "label": "OWASP Unvalidated Redirects and Forwards Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "reflectedXss": {
+    "title": "Reflected XSS",
+    "description": "Reflected Cross-Site Scripting occurs when user input — typically from a URL parameter or form field — is echoed back into the page's HTML within the same request/response cycle, and the browser executes it as active script because it wasn't encoded. Unlike Stored XSS, the payload isn't saved anywhere; it only fires when a victim is tricked into visiting a specially crafted, one-time link.",
+    "exampleImpact": "A single crafted link is enough to run arbitrary JavaScript inside the victim's authenticated session — commonly used to steal session cookies or tokens, perform actions as the victim, or redirect them to a credential-harvesting page, all while looking like a legitimate link from a trusted domain.",
+    "recommendation": "Context-aware output encode every piece of user input before it's rendered — HTML body, attribute, JavaScript, and URL contexts each need different encoding. Rely on your framework's auto-escaping instead of building HTML strings by hand, and deploy a strict Content-Security-Policy as defense in depth.",
+    "exampleVulnerableCode": "// Express/Node — the query string is echoed back unencoded\napp.get('/search', (req, res) => {\n  const q = req.query.q\n  res.send(`<p>Showing results for: ${q}</p>`)\n})",
+    "realWorldIllustration": "Search boxes, error pages, and \"no results found for '{query}'\" style messages have historically been one of the most common Reflected XSS sources across large websites. Researchers routinely find and report these in bug bounty programs, since a single crafted URL sent via email, chat, or a shortened link is enough to run JavaScript inside the victim's authenticated session the moment they click it.",
+    "references": [
+      {
+        "label": "OWASP — Cross Site Scripting (XSS)",
+        "url": "https://owasp.org/www-community/attacks/xss/"
+      },
+      {
+        "label": "OWASP WSTG — Testing for Reflected XSS",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/01-Testing_for_Reflected_Cross_Site_Scripting"
+      },
+      {
+        "label": "OWASP Cross Site Scripting Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "storedXss": {
+    "title": "Stored XSS",
+    "description": "Stored (Persistent) Cross-Site Scripting happens when malicious script submitted by an attacker is saved on the server — in a database, comment, profile field, or file — and later served to other users without proper sanitization. Because the payload is stored, it executes for every visitor who views the affected page, without needing to trick anyone into clicking a special link.",
+    "exampleImpact": "Because the payload is served to every visitor automatically, stored XSS can spread without any social engineering at all — from mass session-cookie theft to self-propagating worms, like the 2005 MySpace \"Samy\" worm, that spread the payload further with each infected profile that gets viewed.",
+    "recommendation": "Sanitize and/or encode user-generated content both on the way in and — critically — on the way out, every time it's rendered. Never assume a value was \"already cleaned\" earlier in the pipeline. Use an allowlist-based HTML sanitizer such as DOMPurify if users are genuinely allowed to submit formatted content.",
+    "exampleVulnerableCode": "// Express/Node — comment text stored and rendered back unsanitized\napp.post('/comments', (req, res) => {\n  db.comments.insert({ text: req.body.text })\n})\n\napp.get('/comments', (req, res) => {\n  const html = comments.map(c => `<li>${c.text}</li>`).join('')\n  res.send(`<ul>${html}</ul>`)\n})",
+    "realWorldIllustration": "The most famous example is the 2005 \"Samy\" worm on MySpace: a stored XSS payload placed in a single user profile silently added the attacker as a friend and copied itself into every profile that viewed it, spreading to over one million profiles within 20 hours — one of the fastest-propagating worms in web history, powered entirely by one unsanitized profile field.",
+    "references": [
+      {
+        "label": "OWASP — Cross Site Scripting (XSS)",
+        "url": "https://owasp.org/www-community/attacks/xss/"
+      },
+      {
+        "label": "OWASP WSTG — Testing for Stored XSS",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/02-Testing_for_Stored_Cross_Site_Scripting"
+      },
+      {
+        "label": "OWASP Cross Site Scripting Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "domXss": {
+    "title": "DOM XSS",
+    "description": "DOM-based Cross-Site Scripting is a client-side-only vulnerability where JavaScript already running in the page reads attacker-controlled data (like location.hash, location.search, or document.referrer) and writes it into a dangerous \"sink\" — such as innerHTML, document.write, or eval — without sanitization. The server may never see the malicious payload at all, since the entire source-to-sink flow happens inside the browser.",
+    "exampleImpact": "Because the entire source-to-sink flow happens in the browser, the payload never touches the server — making it invisible to server-side logs, input validation, and even a naive WAF, while still being able to fully hijack the session or the page the victim is looking at.",
+    "recommendation": "Treat any client-side read of location.hash, location.search, document.referrer, or postMessage data as untrusted input. Avoid writing it into dangerous sinks (innerHTML, document.write, eval, or setTimeout with a string); use textContent or safe DOM APIs instead, and apply the DOM XSS-specific escaping rules for any sink you can't avoid.",
+    "exampleVulnerableCode": "// Client-side only — the payload never reaches the server\nconst params = new URLSearchParams(location.search)\nconst name = params.get('name')\ndocument.getElementById('welcome').innerHTML = `Welcome back, ${name}!`",
+    "realWorldIllustration": "As single-page applications became common, security teams found many DOM XSS bugs where front-end routing or \"welcome back, {name}\" style personalization read values straight from the URL fragment (#...) and injected them into the page with innerHTML — invisible to server-side logs and traditional WAFs, since the payload never leaves the client until it executes.",
+    "references": [
+      {
+        "label": "OWASP — DOM Based XSS",
+        "url": "https://owasp.org/www-community/attacks/DOM_Based_XSS"
+      },
+      {
+        "label": "OWASP DOM Based XSS Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "blindXss": {
+    "title": "Blind XSS",
+    "description": "Blind XSS is a variant of Stored XSS where the attacker's payload lands in a part of the application they cannot directly view — such as an internal admin dashboard, a customer support ticket viewer, or a logging/analytics tool. The attacker only discovers the payload fired when it \"calls home\" to an external server they control, often via an out-of-band collaborator tool.",
+    "exampleImpact": "The attacker never sees their payload fire directly — but when it lands inside an internal admin dashboard or support tool, it can execute with far higher privileges than the attacker ever had themselves, potentially compromising every agent or admin who later views the submission.",
+    "recommendation": "Apply the exact same output encoding and sanitization discipline to internal, admin-only views as you would to public-facing pages — \"only staff can see it\" is not a sanitization strategy. Treat every render of user-submitted content as a potential XSS sink, regardless of who the intended audience is.",
+    "exampleVulnerableCode": "// Support ticket message stored unsanitized...\napp.post('/support/tickets', (req, res) => {\n  db.tickets.insert({ message: req.body.message })\n})\n\n// ...then rendered inside an internal panel the attacker can't see\napp.get('/admin/tickets/:id', (req, res) => {\n  const ticket = db.tickets.find(req.params.id)\n  res.send(`<div class=\"ticket\">${ticket.message}</div>`)\n})",
+    "realWorldIllustration": "Bug bounty hunters commonly submit payloads carrying a beacon (an out-of-band webhook URL) into contact forms, support tickets, or \"report a problem\" fields, betting that a support agent or admin will eventually view the submission in an internal panel. When the beacon later receives a callback, it confirms unsanitized input reached a privileged internal view — a technique responsible for numerous critical reports against customer-support and CRM-style tooling.",
+    "references": [
+      {
+        "label": "OWASP — Cross Site Scripting (XSS)",
+        "url": "https://owasp.org/www-community/attacks/xss/"
+      },
+      {
+        "label": "OWASP WSTG — Testing for Stored XSS",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/02-Testing_for_Stored_Cross_Site_Scripting"
+      }
+    ]
+  },
+  "cspPlayground": {
+    "title": "CSP Playground",
+    "description": "Content Security Policy (CSP) is one of the modern HTTP security headers — alongside others like X-Frame-Options, Strict-Transport-Security, and X-Content-Type-Options — that let a server tell the browser which sources of scripts, styles, images, and other resources are allowed to load and execute on a page. CSP's main purpose is prevention of Cross-Site Scripting (XSS): even if an attacker manages to inject a <script> tag or an inline event handler, the browser will refuse to execute it unless it matches an explicitly allowed source. Beyond XSS, a well-tuned CSP also helps prevent several other vulnerabilities — clickjacking, by restricting which sites can embed your page in an <iframe> via the frame-ancestors directive; data exfiltration and malicious resource loading, by restricting connect-src, img-src, and font-src; and base-tag hijacking, via base-uri. This playground lets you experiment with different CSP directives and see how they block — or fail to block — common injection patterns.",
+    "exampleImpact": "A missing or overly permissive CSP doesn't create a vulnerability by itself, but it removes a critical safety net — meaning any XSS bug elsewhere in the application, even one considered \"low risk\", can immediately escalate to full script execution, external data exfiltration, or clickjacking.",
+    "recommendation": "Ship a strict, allowlist-based CSP via the Content-Security-Policy response header (not just a <meta> tag, which can't cover every directive). Avoid 'unsafe-inline' and 'unsafe-eval', avoid wildcard sources, and prefer script-src with nonces or hashes instead. Start in Content-Security-Policy-Report-Only mode to catch breakage before enforcing.",
+    "exampleVulnerableCode": "// Overly permissive policy — effectively disables CSP's XSS protection\nres.setHeader(\n  'Content-Security-Policy',\n  \"default-src *; script-src * 'unsafe-inline' 'unsafe-eval'\"\n)",
+    "realWorldIllustration": "Overly permissive CSP configurations are a common finding in real audits: policies using 'unsafe-inline', wildcard (*) source lists, or trusting third-party script CDNs that also host user-uploadable content have all been shown to let attackers bypass CSP protections entirely — which is why understanding directive-by-directive behavior (script-src, style-src, object-src, base-uri, etc.) matters as much as simply \"having a CSP\".",
+    "references": [
+      {
+        "label": "OWASP Content Security Policy Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html"
+      },
+      {
+        "label": "OWASP HTTP Headers Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "csrf": {
+    "title": "CSRF (Cross-Site Request Forgery)",
+    "description": "Cross-Site Request Forgery tricks a logged-in victim's browser into submitting a state-changing request to an application without their knowledge or consent. Because browsers automatically attach cookies to every request sent to the site that issued them, a malicious page on a completely different origin can host an auto-submitting HTML form — or even just an <img> tag for GET-based actions — that fires a request the target application accepts as if the victim intentionally made it. The two properties that make this possible are the same two a well-built application must defend against: an application accepting a request based purely on ambient cookie auth with no per-request proof of intent (an anti-CSRF token), and a session cookie configured with SameSite=None (or missing entirely, on older browsers), which lets it ride along on cross-site requests instead of being withheld.",
+    "exampleImpact": "A successful CSRF attack can force a logged-in victim to unknowingly transfer funds, change their email or password — handing the attacker a path to full account takeover — or, if the victim is an administrator, modify application-wide settings, all triggered by nothing more than the victim viewing an attacker-controlled page.",
+    "recommendation": "Issue a unique, unpredictable anti-CSRF token per session (or per request) and require it on every state-changing request, verified server-side before the action runs. Set session cookies with SameSite=Lax or Strict — not None, unless there's a specific cross-site need — and for JSON/AJAX APIs consider a custom request header as an additional, CSRF-resistant check.",
+    "exampleVulnerableCode": "// Server: accepts the request on cookie auth alone, no token check\napp.post('/profile', (req, res) => {\n  currentUser.email = req.body.email\n  res.json(currentUser)\n})\n\n<!-- attacker.example — auto-submits the moment the page loads -->\n<form action=\"https://victim-app.com/profile\" method=\"POST\">\n  <input type=\"hidden\" name=\"email\" value=\"attacker@evil.example\">\n</form>\n<script>document.forms[0].submit()</script>",
+    "realWorldIllustration": "CSRF has a long history of real account takeovers: in 2008, a CSRF flaw in uTorrent's web UI let a malicious webpage silently change victims' settings and even download arbitrary files; home routers have repeatedly shipped admin panels vulnerable to CSRF that let attacker-controlled pages rewrite DNS settings the moment a logged-in admin visited a booby-trapped page; and countless \"change email\" or \"change password\" endpoints across social networks and webmail providers have been reported in bug bounty programs for accepting profile updates with nothing but a valid session cookie as proof of who's asking.",
+    "references": [
+      {
+        "label": "OWASP — Cross-Site Request Forgery (CSRF)",
+        "url": "https://owasp.org/www-community/attacks/csrf"
+      },
+      {
+        "label": "OWASP Cross-Site Request Forgery Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "sqlInjection": {
+    "title": "SQL Injection",
+    "description": "SQL Injection occurs when an application builds a database query by directly concatenating untrusted input into the SQL string instead of using parameterized placeholders. Because the database can't tell the difference between the query the developer intended and SQL smuggled in by an attacker, a crafted input like `1 OR 1=1` or a UNION SELECT can change what the query returns, bypass intended access restrictions, or read data the query was never meant to expose.",
+    "exampleImpact": "A successful SQL injection can let an attacker read data far beyond what a single record lookup was supposed to return — dumping every row in a table with a single OR 1=1, enumerating the entire database schema via UNION SELECT against information_schema, or extracting the database engine's version and current user. In more permissive configurations it can also modify or delete data, or in the worst case be leveraged toward broader server compromise.",
+    "recommendation": "Never build SQL queries by concatenating or interpolating user input into the query string. Use parameterized queries / prepared statements (or a vetted ORM) so the database always treats user input as data, never as part of the query structure. Apply least-privilege database accounts — the application's DB user shouldn't be able to read information_schema or other databases it doesn't need — and avoid leaking raw database error messages to the client.",
+    "exampleVulnerableCode": "# Flask/PyMySQL — the id from the URL is concatenated straight into the query\n@app.route('/publications/<pub_id>')\ndef publication_detail(pub_id):\n    query = f\"SELECT * FROM publications WHERE id = {pub_id}\"\n    cursor.execute(query)  # no parameterization\n    return render_template('detail.html', rows=cursor.fetchall())",
+    "realWorldIllustration": "SQL injection has been behind some of the largest data breaches in history — including the 2008 Heartland Payment Systems breach (130+ million card numbers) and numerous attacks against government and e-commerce sites that started with nothing more than a single unsanitized parameter in a product or account lookup URL. It has appeared on the OWASP Top 10 since the list's inception and remains one of the most consistently exploited web vulnerabilities, decades after parameterized queries became standard practice.",
+    "references": [
+      {
+        "label": "OWASP — SQL Injection",
+        "url": "https://owasp.org/www-community/attacks/SQL_Injection"
+      },
+      {
+        "label": "OWASP WSTG — Testing for SQL Injection",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05-Testing_for_SQL_Injection"
+      },
+      {
+        "label": "OWASP SQL Injection Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "blindSqlInjection": {
+    "title": "Blind SQL Injection",
+    "description": "Blind SQL Injection is a variant of SQL Injection where the application never displays query results or database error messages directly. The underlying query is still built by concatenating untrusted input and still executes attacker-controlled SQL — but the only observable signal is indirect: whether the page shows a valid result or a generic \"not found\" response (boolean-based), or how long the request takes to respond (time-based, typically via a SLEEP()-style function). Because nothing is reflected in-band, exploitation means asking the database a long series of true/false questions instead of reading data straight off the page.",
+    "exampleImpact": "Even with zero visible output, blind SQL injection still lets an attacker extract data — one bit, character, or table name at a time — by repeatedly asking true/false questions (e.g. \"is the first character of the admin password 'a'?\") and watching whether the response comes back \"found\" or \"not found\", or by measuring the delay from an injected SLEEP(). It's slower than in-band extraction, but fully automatable — tools like sqlmap do exactly this by default — so the eventual impact, full database disclosure, ends up the same.",
+    "recommendation": "The fix is identical to regular SQL injection: use parameterized queries / prepared statements so user input is never part of the SQL structure. Suppressing error messages or query output does not fix the underlying vulnerability — it only forces an attacker toward blind technique, which automated tooling handles just as easily. Rate-limiting and alerting on abnormally slow or repetitive requests can help detect an ongoing blind SQLi attack, but parameterization is the only real fix.",
+    "exampleVulnerableCode": "# Flask/PyMySQL — same vulnerable sink as regular SQLi, but every error is\n# swallowed and only a single row is ever read, so nothing is reflected\n# except whether a row was found at all\n@app.route('/publications/<pub_id>')\ndef publication_detail(pub_id):\n    try:\n        query = f\"SELECT * FROM publications WHERE id = {pub_id}\"\n        cursor.execute(query)  # no parameterization\n        row = cursor.fetchone()\n    except Exception:\n        row = None  # indistinguishable from \"not found\"\n    return render_template('detail.html', row=row)",
+    "realWorldIllustration": "Blind SQL injection is the technique behind breaches where the vulnerable application never showed an attacker any data directly — including credential dumps extracted purely through boolean-based and time-based inference against login and search endpoints that only ever returned generic \"invalid\" or \"no results\" pages. It's also the automatic fallback technique used by scanners like sqlmap whenever error-based or UNION-based extraction is blocked, which is why simply hiding database errors is a common but insufficient partial mitigation on its own.",
+    "references": [
+      {
+        "label": "OWASP — Blind SQL Injection",
+        "url": "https://owasp.org/www-community/attacks/Blind_SQL_Injection"
+      },
+      {
+        "label": "OWASP WSTG — Testing for SQL Injection",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05-Testing_for_SQL_Injection"
+      },
+      {
+        "label": "OWASP SQL Injection Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "ssti": {
+    "title": "Server-Side Template Injection (SSTI)",
+    "description": "Server-Side Template Injection occurs when user input is embedded directly into a server-side template string before it's rendered by the templating engine (e.g. Jinja2, Twig, FreeMarker, Handlebars), instead of being passed in as data. Template engines are designed to evaluate expressions inside their own syntax (like {{ ... }} or ${ ... }), so an attacker who can inject their own template syntax gets the engine to evaluate arbitrary expressions in that syntax — and in many engines, that expression language is powerful enough to reach the underlying programming language's objects and functions, turning what looks like a formatting bug into full remote code execution.",
+    "exampleImpact": "Depending on the templating engine and how sandboxed it is, a successful SSTI can range from reflected content manipulation, to reading server-side files and environment variables (API keys, database credentials), to full remote code execution on the server — effectively a complete compromise of the host running the application, not just the data inside it.",
+    "recommendation": "Never concatenate or format user input directly into a template string before rendering — always pass user input in as template *data* (a context variable), never as part of the template *source*. If the application genuinely needs to let users author templates or formatted text, use a logic-less templating language with no ability to reach into application internals, run it in a properly sandboxed environment, and keep the templating engine and its sandbox implementation up to date, since sandbox escapes are a recurring theme in SSTI research.",
+    "exampleVulnerableCode": "# FastAPI + Jinja2 — full_name rendered as part of the template SOURCE,\n# not passed in as data\n@router.get('/sidebar-greeting')\ndef sidebar_greeting(user = Depends(get_current_user)):\n    template_str = f\"Welcome back, {user.full_name}!\"   # becomes part of the template\n    return {\"html\": Template(template_str).render()}    # {{7*7}} -> 49, or worse",
+    "realWorldIllustration": "SSTI became widely known after security researcher James Kettle's 2015 research showed that many popular templating engines (including Jinja2, Twig, and FreeMarker) could be abused to reach full remote code execution when user input was rendered unsafely — turning what many developers assumed was, at worst, an XSS-style bug into complete server takeover. Since then, SSTI has been found repeatedly in real products, particularly custom email/report template features, CMS theme editors, and \"preview my message\" style functionality that renders user-supplied text through the same engine used for the rest of the application's pages.",
+    "references": [
+      {
+        "label": "OWASP WSTG — Testing for Server-Side Template Injection",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/18-Testing_for_Server_Side_Template_Injection"
+      },
+      {
+        "label": "OWASP Injection Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "commandInjection": {
+    "title": "Command Injection",
+    "description": "Command Injection (also called OS Command Injection) occurs when an application passes untrusted input into a system shell to execute an operating system command, without properly separating that input from the command itself. Because a shell interprets special characters like ;, &&, |, and backticks as command separators or substitution operators, an attacker who controls part of that input can append entirely new commands of their own — commands that then run with whatever privileges the vulnerable application process has, not just influence the one command the developer intended to run.",
+    "exampleImpact": "A successful command injection typically gives an attacker the same level of access as the vulnerable application itself — reading and writing arbitrary files, exfiltrating environment variables and secrets, pivoting to other hosts on the internal network, or planting a persistent backdoor. Because it executes directly on the host operating system rather than inside a database or template sandbox, it's frequently rated as critical severity: a single unsanitized ping/traceroute/file-conversion feature has repeatedly turned into full server compromise in real incidents.",
+    "recommendation": "Avoid invoking a system shell with user input at all wherever possible — use a language's built-in library function (e.g. a DNS resolution API instead of shelling out to `ping`) instead of building a command line. When a shell command is genuinely unavoidable, pass arguments as a list/array directly to the OS (avoiding shell interpretation entirely, e.g. Python's `subprocess.run([...], shell=False)`) rather than a single interpolated string, and strictly allowlist-validate any input that must be included (e.g. only digits for a hostname's final octet).",
+    "exampleVulnerableCode": "# Flask — user input concatenated straight into a shell command string\nimport subprocess\n\n@app.route('/diagnostics')\ndef diagnostics():\n    host = request.args.get('host', '')\n    # shell=True + string interpolation: \"; cat /etc/passwd\" rides along\n    command = f\"ping -c 1 -W 2 {host}\"\n    result = subprocess.run(command, shell=True, capture_output=True, text=True)\n    return result.stdout",
+    "realWorldIllustration": "Command injection has repeatedly been the root cause behind major real-world compromises — including the 2014 Shellshock vulnerability (CVE-2014-6271), where a flaw in how the Bash shell parsed environment variables let attackers execute arbitrary commands through CGI scripts, web server modules, and even DHCP clients across millions of internet-facing systems worldwide. More narrowly, countless \"network diagnostics\" or \"convert this file\" features in web admin panels have been found silently shelling out to system utilities with unsanitized user input, turning a convenience feature into full remote code execution.",
+    "references": [
+      {
+        "label": "OWASP — Command Injection",
+        "url": "https://owasp.org/www-community/attacks/Command_Injection"
+      },
+      {
+        "label": "OWASP WSTG — Testing for Command Injection",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/12-Testing_for_Command_Injection"
+      },
+      {
+        "label": "OWASP OS Command Injection Defense Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "ssrf": {
+    "title": "Server-Side Request Forgery (SSRF)",
+    "description": "Server-Side Request Forgery occurs when an application accepts a URL (or a value used to build one) from the user and fetches it from the server, without validating that the destination is a safe, intended target. Because the request originates from the server itself, it can reach hosts and ports the attacker could never reach directly — internal admin panels, databases listening only on localhost, or cloud metadata endpoints (e.g. 169.254.169.254) that hand out credentials to anything running on the instance — turning a seemingly harmless \"import from URL\" or \"fetch this image\" feature into a pivot point into the internal network.",
+    "exampleImpact": "A successful SSRF can be used to port-scan and map an otherwise unreachable internal network, read data from internal-only services that have no authentication of their own (trusting network position instead), or — most severely — query a cloud provider's instance metadata service to steal the temporary credentials attached to the server, which frequently leads to full cloud account compromise. It's consistently one of the highest-impact bugs in modern cloud-hosted applications precisely because it bypasses network-level isolation entirely.",
+    "recommendation": "Validate outbound URLs against a strict allowlist of permitted hosts/schemes rather than trying to blocklist dangerous ones — blocklists are routinely bypassed with redirects, DNS rebinding, alternate IP encodings, or IPv6. Disable following redirects on the outbound request, or re-validate the destination after each redirect hop. Where possible, make outbound requests from a network-isolated egress proxy that has no route to internal services or the cloud metadata endpoint, rather than from the application server itself.",
+    "exampleVulnerableCode": "# Flask — a \"test your webhook\" tool fetches the URL server-side\nimport requests\n\n@app.route('/integrations')\ndef integrations():\n    url = request.args.get('url', '')\n    # no allowlist, no scheme check, follows redirects by default —\n    # url=http://localhost:8080 or http://169.254.169.254/... both work\n    resp = requests.get(url, timeout=5)\n    return resp.text",
+    "realWorldIllustration": "SSRF was the technique behind the 2019 Capital One breach, one of the largest cloud data breaches on record: a misconfigured web application firewall let an attacker craft a request that reached AWS's instance metadata service, retrieved temporary IAM credentials for the server, and used them to access and exfiltrate over 100 million customer records from S3 storage. The incident is now one of the most cited real-world examples of why SSRF is treated as critical severity in cloud environments, and was a major factor in SSRF's addition to the OWASP Top 10 in 2021.",
+    "references": [
+      {
+        "label": "OWASP — Server Side Request Forgery",
+        "url": "https://owasp.org/www-community/attacks/Server_Side_Request_Forgery"
+      },
+      {
+        "label": "OWASP WSTG — Testing for Server-Side Request Forgery",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/19-Testing_for_Server-Side_Request_Forgery"
+      },
+      {
+        "label": "OWASP Server-Side Request Forgery Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  }
+}

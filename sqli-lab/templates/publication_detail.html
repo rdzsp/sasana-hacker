@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.publications') }}{% endblock %}
+{% block content %}
+<section class="page">
+  <p class="breadcrumb"><a href="{{ url_for('publications') }}">{{ t('detail.back') }}</a></p>
+
+  {% if error %}
+    <div class="db-error">
+      <h2>{{ t('detail.errorHeading') }}</h2>
+      <p>{{ t('detail.errorIntro', id=pub_id) }}</p>
+      <pre>{{ error }}</pre>
+    </div>
+  {% elif rows|length == 0 %}
+    <p>{{ t('detail.notFound', id=pub_id) }}</p>
+  {% else %}
+    {% for pub in rows %}
+    <article class="pub-detail">
+      <span class="pub-category">{{ pub.category }}</span>
+      <h1>{{ pub.title }}</h1>
+      <div class="pub-meta">
+        <span>{{ pub.author }}</span>
+        <span>{{ pub.published_date }}</span>
+      </div>
+      <p class="pub-summary">{{ pub.summary }}</p>
+      <div class="pub-body">{{ pub.body }}</div>
+    </article>
+    {% if not loop.last %}<hr>{% endif %}
+    {% endfor %}
+  {% endif %}
+</section>
+{% endblock %}

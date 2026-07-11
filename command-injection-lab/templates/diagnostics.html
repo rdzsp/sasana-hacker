@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.diagnostics') }}{% endblock %}
+{% block content %}
+<section class="page">
+  <h1>{{ t('diagnostics.heading') }}</h1>
+  <p class="page-lead">{{ t('diagnostics.lead') }}</p>
+
+  <form method="get" action="{{ url_for('diagnostics_safe' if is_safe else 'diagnostics') }}" class="diag-form">
+    <label for="host">{{ t('diagnostics.inputLabel') }}</label>
+    <div class="diag-input-row">
+      <input
+        type="text"
+        id="host"
+        name="host"
+        value="{{ host or '' }}"
+        placeholder="{{ t('diagnostics.inputPlaceholder') }}"
+        autocomplete="off"
+      >
+      <button type="submit">{{ t('diagnostics.submit') }}</button>
+    </div>
+  </form>
+
+  {% if timed_out %}
+    <div class="diag-result">
+      <h2>{{ t('diagnostics.resultHeading') }}</h2>
+      <p>{{ t('diagnostics.timeoutMessage') }}</p>
+    </div>
+  {% elif output is not none %}
+    <div class="diag-result">
+      <h2>{{ t('diagnostics.resultHeading') }}</h2>
+      <pre>{{ output }}</pre>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

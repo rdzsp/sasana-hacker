@@ -1,0 +1,58 @@
+{
+  "companyName": "Ulasin",
+  "companyTagline": "Real Reviews, Real Shopping",
+  "loggedInAs": "Logged in as",
+  "nav": {
+    "home": "Home",
+    "logout": "Log out"
+  },
+  "login": {
+    "heading": "Log in to Ulasin",
+    "usernameLabel": "Username",
+    "passwordLabel": "Password",
+    "submit": "Log in",
+    "error": "Invalid username or password.",
+    "credentialsTitle": "Demo accounts for this lab",
+    "credentialsBody": "This lab uses cookie-based sessions and two pre-defined accounts so you can play both sides of the attack.",
+    "victimLabel": "Victim account",
+    "attackerLabel": "Attacker account"
+  },
+  "home": {
+    "heroTitle": "Ulasin — Shop Smarter with Real Reviews",
+    "heroSubtitle": "Browse products and see what other buyers really think before you check out.",
+    "sectionTitle": "Popular products",
+    "filterAll": "All",
+    "filterElectronics": "Electronics",
+    "filterFurniture": "Furniture",
+    "filterSports": "Sports"
+  },
+  "products": [
+    {
+      "name": "2000W Induction Cooktop",
+      "description": "Energy-saving induction cooktop with 8 heat levels, great for compact kitchens."
+    },
+    {
+      "name": "ErgoMax Gaming Chair",
+      "description": "Gaming chair with a 150° reclining backrest and an extra lumbar cushion."
+    },
+    {
+      "name": "USB-C Portable Blender",
+      "description": "Rechargeable mini blender, good for about 6 blends per charge."
+    },
+    {
+      "name": "AirFlex Running Shoes",
+      "description": "Responsive sole and breathable mesh upper for daily runs."
+    }
+  ],
+  "product": {
+    "addToCart": "Add to cart",
+    "wishlist": "Save to wishlist",
+    "reviewsTitle": "Buyer reviews",
+    "noReviews": "No reviews yet. Be the first to review this product!",
+    "loading": "Loading reviews...",
+    "reviewBodyPlaceholder": "Share your experience with this product...",
+    "reviewSubmit": "Post review",
+    "posting": "Posting..."
+  },
+  "footer": "© {{year}} Ulasin. This is a fictional app created for security training purposes only."
+}

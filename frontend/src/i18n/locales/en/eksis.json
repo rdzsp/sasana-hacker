@@ -1,0 +1,136 @@
+{
+  "companyName": "Eksis",
+  "nav": {
+    "home": "Home",
+    "explore": "Explore",
+    "notifications": "Notifications",
+    "messages": "Messages",
+    "bookmarks": "Bookmarks",
+    "communities": "Communities",
+    "premium": "Premium",
+    "profile": "Profile",
+    "post": "Post",
+    "postDisabledHint": "Posting is disabled in this lab — it only exists to make the sidebar feel real.",
+    "logout": "Log out"
+  },
+  "login": {
+    "heading": "Log in to Eksis",
+    "usernameLabel": "Username",
+    "passwordLabel": "Password",
+    "submit": "Log in",
+    "error": "Invalid username or password.",
+    "credentialsTitle": "Demo account for this lab",
+    "credentialsBody": "This lab uses cookie-based sessions and a single pre-defined account — there's no separate victim to attack, you just need to trigger the render on your own page.",
+    "accountLabel": "Demo account"
+  },
+  "home": {
+    "title": "Home",
+    "composerAvatar": "🙂",
+    "composerPlaceholder": "What's happening?",
+    "composerSubmit": "Post",
+    "composerDisabledHint": "Posting is disabled in this lab — the feed below is static content.",
+    "posts": [
+      {
+        "name": "Nadia Prasetyo",
+        "handle": "@nadiap",
+        "time": "1h",
+        "text": "Refactored our onboarding email templates today. Small readability wins add up. 📧",
+        "replies": 4,
+        "reposts": 1,
+        "likes": 33
+      },
+      {
+        "name": "Kevin Halim",
+        "handle": "@kevinh",
+        "time": "3h",
+        "text": "PSA: if your templating engine can reach into Python internals, treat every render as code execution, not text formatting.",
+        "replies": 22,
+        "reposts": 41,
+        "likes": 188
+      },
+      {
+        "name": "Sarah Wicaksana",
+        "handle": "@sarahw",
+        "time": "5h",
+        "text": "Finally fixed the flaky test that's been haunting our CI for two weeks. 🎉",
+        "replies": 6,
+        "reposts": 2,
+        "likes": 47
+      },
+      {
+        "name": "AppSec Weekly",
+        "handle": "@appsecweekly",
+        "time": "7h",
+        "text": "Reminder: a display name field is still user input. If it ever gets compiled as a template instead of substituted into one, that's SSTI, not a formatting bug.",
+        "replies": 15,
+        "reposts": 29,
+        "likes": 201
+      },
+      {
+        "name": "Farhan Ibrahim",
+        "handle": "@farhani",
+        "time": "9h",
+        "text": "Deployed on a Friday afternoon and nothing broke. Living dangerously. 😅",
+        "replies": 9,
+        "reposts": 1,
+        "likes": 52
+      },
+      {
+        "name": "Bug Bounty Diaries",
+        "handle": "@bbdiaries",
+        "time": "12h",
+        "text": "Got RCE today from a 'display name' field that quietly got rendered through Jinja2 on every dashboard load. No victim needed — I just had to load my own page.",
+        "replies": 18,
+        "reposts": 55,
+        "likes": 340
+      },
+      {
+        "name": "Michelle Tanoto",
+        "handle": "@michellet",
+        "time": "14h",
+        "text": "Coffee shop with actual quiet corners and outlets near every seat. Screenshotting the location for later. ☕",
+        "replies": 3,
+        "reposts": 0,
+        "likes": 19
+      },
+      {
+        "name": "Rangga Saputra",
+        "handle": "@ranggas",
+        "time": "16h",
+        "text": "Hot take: a CSRF token fixes CSRF. It does not fix everything else wrong with an endpoint.",
+        "replies": 27,
+        "reposts": 12,
+        "likes": 96
+      },
+      {
+        "name": "Devi Anjani",
+        "handle": "@devia",
+        "time": "1d",
+        "text": "Weekend plan: teaching my nephew Scratch. He's already asking better debugging questions than some of my coworkers.",
+        "replies": 8,
+        "reposts": 1,
+        "likes": 71
+      },
+      {
+        "name": "Tomás Herrera",
+        "handle": "@tomash",
+        "time": "1d",
+        "text": "{{7*7}} in a username field shouldn't ever be worth trying. If it is, that's the whole bug report.",
+        "replies": 31,
+        "reposts": 64,
+        "likes": 275
+      }
+    ]
+  },
+  "profile": {
+    "title": "Your Profile",
+    "usernameLabel": "Username",
+    "emailLabel": "Email",
+    "fullNameLabel": "Full name",
+    "fullNameHint": "Shown in your sidebar greeting.",
+    "save": "Save changes",
+    "successMessage": "Profile updated.",
+    "errorMessage": "Failed to update profile. Please try again."
+  },
+  "footer": "© {{year}} Eksis. This is a fictional app created for security training purposes only."
+}

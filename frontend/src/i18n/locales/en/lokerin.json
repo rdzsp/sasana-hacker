@@ -1,0 +1,44 @@
+{
+  "companyName": "Lokerin",
+  "nav": {
+    "home": "Home",
+    "jobs": "Jobs",
+    "search": "Search",
+    "logout": "Log out"
+  },
+  "loggedInAs": "Logged in as",
+  "login": {
+    "heading": "Log in to Lokerin",
+    "usernameLabel": "Username",
+    "passwordLabel": "Password",
+    "submit": "Log in",
+    "error": "Invalid username or password.",
+    "credentialsTitle": "Demo accounts for this lab",
+    "credentialsBody": "This lab uses cookie-based sessions and two pre-defined accounts so you can play both sides of the attack.",
+    "victimLabel": "Victim account",
+    "attackerLabel": "Attacker account"
+  },
+  "home": {
+    "heroTitle": "Lokerin — Find Your Next Job Faster",
+    "heroSubtitle": "Thousands of job listings from Indonesia's fastest-growing tech companies.",
+    "ctaJobs": "Browse job listings",
+    "ctaSearch": "Search job listings"
+  },
+  "jobs": {
+    "title": "Job Listings",
+    "empty": "No job listings available at the moment.",
+    "loading": "Loading job listings...",
+    "error": "Failed to load job listings. Please try again later.",
+    "applyButton": "Apply now"
+  },
+  "search": {
+    "title": "Search Jobs",
+    "placeholder": "Search jobs by title or company...",
+    "button": "Search",
+    "resultsFor": "Showing results for",
+    "noResults": "No jobs matched your search.",
+    "resultCount": "{{count}} job(s) found",
+    "loading": "Searching..."
+  },
+  "footer": "© {{year}} Lokerin. This is a fictional company created for security training purposes only."
+}

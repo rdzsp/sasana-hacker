@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.webhookSettings') }}{% endblock %}
+{% block content %}
+<section class="page">
+  <h1>{{ t('webhookSettings.heading') }}</h1>
+  <p class="page-lead">{{ t('webhookSettings.lead') }}</p>
+
+  <form method="post" class="hook-form">
+    <label for="webhook_url">{{ t('webhookSettings.inputLabel') }}</label>
+    <div class="hook-input-row">
+      <input
+        type="text"
+        id="webhook_url"
+        name="webhook_url"
+        value="{{ user['webhook_url'] or '' }}"
+        placeholder="{{ t('webhookSettings.inputPlaceholder') }}"
+        autocomplete="off"
+      >
+      <button type="submit">{{ t('webhookSettings.save') }}</button>
+    </div>
+  </form>
+
+  {% if saved %}
+    <p class="form-success">{{ t('webhookSettings.savedMessage') }}</p>
+  {% endif %}
+
+  <a
+    class="cta cta-outline"
+    href="{{ url_for('webhook_test_safe' if is_safe else 'webhook_test', url=user['webhook_url']) }}"
+  >
+    {{ t('webhookSettings.testCta') }}
+  </a>
+</section>
+{% endblock %}

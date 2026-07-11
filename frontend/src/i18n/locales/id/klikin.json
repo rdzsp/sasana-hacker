@@ -1,0 +1,33 @@
+{
+  "appName": "Klikin",
+  "home": {
+    "composePlaceholder": "Apa yang sedang terjadi? Tempel link untuk dibagikan...",
+    "postButton": "Posting",
+    "youName": "Kamu",
+    "youHandle": "@kamu",
+    "justNow": "baru saja",
+    "posts": [
+      {
+        "name": "Tim Klikin",
+        "handle": "@klikin",
+        "time": "1h",
+        "text": "Selamat datang di Klikin! Setiap link yang diposting di sini melewati pengecekan keamanan sebelum ada yang dialihkan — coba klik yang ini: https://example.com"
+      },
+      {
+        "name": "Rina Wulandari",
+        "handle": "@rinaw",
+        "time": "3j",
+        "text": "Nemu giveaway seru hari ini, cek halaman resminya di sini: https://google.com"
+      }
+    ]
+  },
+  "safeRedirect": {
+    "missing": "Tidak ada URL tujuan yang diberikan.",
+    "checking": "Memeriksa tujuan...",
+    "trustedMessage": "Tujuan tepercaya terdeteksi — mengalihkan Anda secara otomatis...",
+    "warnHeading": "Anda akan meninggalkan Klikin",
+    "warnBody": "Tautan ini mengarah ke tujuan yang bukan situs ini:",
+    "cancel": "Batal",
+    "continue": "Lanjutkan"
+  }
+}

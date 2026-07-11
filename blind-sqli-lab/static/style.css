@@ -1,0 +1,338 @@
+:root {
+  --green-900: #0d2b1f;
+  --green-800: #163d2c;
+  --green-700: #204f3a;
+  --accent: #c9a13b;
+  --ink: #1f2933;
+  --muted: #5c6b7a;
+  --border: #e2e8f0;
+  --bg: #f7f9f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* SasanaHacker platform chrome — matches the thin bar every other lab has
+ * above its own app, using the platform's UI font rather than Advokatama's
+ * corporate serif so it reads as shared chrome, not part of the fake site. */
+
+.sasanahacker-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #171717;
+  color: #d4d4d4;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.75rem;
+  padding: 6px 16px;
+}
+
+.sasanahacker-bar a {
+  text-decoration: underline;
+}
+
+.sasanahacker-bar a:hover {
+  color: #fff;
+}
+
+/* Header */
+
+.site-header {
+  background: var(--green-900);
+  border-bottom: 3px solid var(--accent);
+}
+
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: Georgia, serif;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--green-900);
+  font-size: 1.1rem;
+}
+
+.brand-name {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.main-nav {
+  display: flex;
+  gap: 28px;
+}
+
+.main-nav a {
+  color: #cbd9d0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.main-nav a:hover {
+  color: #fff;
+}
+
+/* Hero */
+
+.hero {
+  background: linear-gradient(180deg, var(--green-800), var(--green-700));
+  color: #fff;
+}
+
+.hero-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 96px 24px;
+  text-align: center;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+.hero h1 {
+  font-size: 2.25rem;
+  line-height: 1.25;
+  margin: 0 0 20px;
+}
+
+.hero .lead {
+  color: #cbd9d0;
+  font-size: 1.1rem;
+  margin: 0 0 32px;
+}
+
+.cta {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--green-900);
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 4px;
+  transition: opacity 0.15s ease;
+}
+
+.cta:hover {
+  opacity: 0.9;
+}
+
+/* Highlights */
+
+.highlights {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 56px 24px;
+}
+
+.highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.highlight-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.highlight-card h3 {
+  margin: 0 0 8px;
+  color: var(--green-800);
+}
+
+.highlight-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Generic content page */
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+
+.page h1 {
+  color: var(--green-900);
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.page-lead {
+  color: var(--muted);
+  margin-top: 0;
+}
+
+.page ul {
+  color: var(--muted);
+}
+
+/* Publications list */
+
+.pub-list {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pub-card {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pub-card:hover {
+  border-color: var(--green-700);
+  box-shadow: 0 4px 16px rgba(13, 43, 31, 0.08);
+}
+
+.pub-category {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.pub-card h2 {
+  margin: 0 0 8px;
+  color: var(--green-900);
+  font-size: 1.3rem;
+}
+
+.pub-card p {
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+.pub-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Publication detail */
+
+.breadcrumb {
+  margin-bottom: 24px;
+}
+
+.breadcrumb a {
+  color: var(--green-700);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.pub-detail h1 {
+  color: var(--green-900);
+  margin: 8px 0 16px;
+}
+
+.pub-summary {
+  font-size: 1.05rem;
+  color: var(--muted);
+  border-left: 3px solid var(--accent);
+  padding-left: 16px;
+  margin: 20px 0;
+}
+
+.pub-body {
+  white-space: pre-line;
+}
+
+/* Contact */
+
+.contact-grid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.contact-grid h3 {
+  margin: 0 0 8px;
+  color: var(--green-800);
+}
+
+.contact-grid p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Footer */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .highlight-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 1.75rem;
+  }
+}

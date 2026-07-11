@@ -1,0 +1,43 @@
+{
+  "appName": "Travekola",
+  "dashboard": {
+    "title": "Plan your next trip",
+    "hint": "Note: only one of the trip cards below is actually clickable — try clicking around to find it.",
+    "trips": [
+      "Bromo Sunrise Trekking",
+      "Bali Beach Getaway",
+      "Raja Ampat Diving Adventure",
+      "Yogyakarta Heritage Tour",
+      "Lombok Island Hopping",
+      "Tokyo City Lights",
+      "Bandung Weekend Escape",
+      "Labuan Bajo Komodo Tour"
+    ]
+  },
+  "trip": {
+    "descriptionLabel": "About this trip",
+    "description": "A 3-day, 2-night trekking itinerary to catch sunrise at Mount Bromo's viewpoint, followed by a jeep tour across the sand sea.",
+    "itineraryTitle": "Itinerary",
+    "itinerary": [
+      { "day": "Day 1", "text": "Arrive in Malang, transfer to Cemoro Lawang, rest for the night." },
+      { "day": "Day 2", "text": "Wake up at 3AM for the sunrise viewpoint, then jeep tour across the sand sea and Savana." },
+      { "day": "Day 3", "text": "Morning at leisure, transfer back to Malang for departure." }
+    ],
+    "save": "Save",
+    "duplicate": "Duplicate",
+    "downloadPdf": "Download PDF",
+    "share": "Share Trip",
+    "sharedByPrefix": "Trip organized by",
+    "sharedByFallback": "Share this trip so your friends know who planned it!",
+    "shareModal": {
+      "heading": "Share this trip",
+      "namePlaceholder": "Your name",
+      "generate": "Generate link",
+      "linkLabel": "Shareable link",
+      "copy": "Copy",
+      "copied": "Copied!",
+      "close": "Close"
+    }
+  },
+  "footer": "© {{year}} Travekola. This is a fictional app created for security training purposes only."
+}

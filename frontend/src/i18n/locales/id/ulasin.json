@@ -1,0 +1,58 @@
+{
+  "companyName": "Ulasin",
+  "companyTagline": "Ulasan Asli, Belanja Lebih Yakin",
+  "loggedInAs": "Masuk sebagai",
+  "nav": {
+    "home": "Beranda",
+    "logout": "Keluar"
+  },
+  "login": {
+    "heading": "Masuk ke Ulasin",
+    "usernameLabel": "Username",
+    "passwordLabel": "Kata sandi",
+    "submit": "Masuk",
+    "error": "Username atau kata sandi salah.",
+    "credentialsTitle": "Akun demo untuk lab ini",
+    "credentialsBody": "Lab ini menggunakan sesi berbasis cookie dan dua akun bawaan supaya kamu bisa memerankan kedua sisi serangan.",
+    "victimLabel": "Akun korban",
+    "attackerLabel": "Akun penyerang"
+  },
+  "home": {
+    "heroTitle": "Ulasin — Belanja Lebih Cerdas dengan Ulasan Asli",
+    "heroSubtitle": "Jelajahi produk dan lihat pendapat pembeli lain sebelum kamu checkout.",
+    "sectionTitle": "Produk populer",
+    "filterAll": "Semua",
+    "filterElectronics": "Elektronik",
+    "filterFurniture": "Furnitur",
+    "filterSports": "Olahraga"
+  },
+  "products": [
+    {
+      "name": "Kompor Induksi 2000W",
+      "description": "Kompor induksi hemat energi dengan 8 tingkat suhu, cocok untuk dapur minimalis."
+    },
+    {
+      "name": "Kursi Gaming ErgoMax",
+      "description": "Kursi gaming dengan sandaran reclining 150° dan bantal lumbar tambahan."
+    },
+    {
+      "name": "Blender Portable USB-C",
+      "description": "Blender mini isi ulang USB-C, cukup untuk sekitar 6 kali blend per pengisian daya."
+    },
+    {
+      "name": "Sepatu Lari AirFlex",
+      "description": "Sol responsif dan bahan mesh yang adem untuk lari harian."
+    }
+  ],
+  "product": {
+    "addToCart": "Tambah ke keranjang",
+    "wishlist": "Simpan ke wishlist",
+    "reviewsTitle": "Ulasan pembeli",
+    "noReviews": "Belum ada ulasan. Jadilah yang pertama mengulas produk ini!",
+    "loading": "Memuat ulasan...",
+    "reviewBodyPlaceholder": "Bagikan pengalamanmu dengan produk ini...",
+    "reviewSubmit": "Kirim ulasan",
+    "posting": "Mengirim..."
+  },
+  "footer": "© {{year}} Ulasin. Aplikasi fiktif ini dibuat khusus untuk keperluan pelatihan keamanan siber."
+}

@@ -1,0 +1,64 @@
+{
+  "appName": "Twider",
+  "tagline": "Ikut bersuara, ikut bercerita.",
+  "login": {
+    "heading": "Masuk ke Twider",
+    "emailLabel": "Email",
+    "emailPlaceholder": "kamu@contoh.com",
+    "passwordLabel": "Kata Sandi",
+    "passwordPlaceholder": "Kata sandi",
+    "submit": "Masuk",
+    "redirectingTo": "Mengalihkan Anda kembali ke",
+    "footerNote": "Ini adalah aplikasi fiktif yang dibuat khusus untuk keperluan pelatihan keamanan siber. Email dan kata sandi apa pun akan diterima."
+  },
+  "home": {
+    "navItems": ["Beranda", "Jelajahi", "Notifikasi", "Pesan", "Markah", "Profil"],
+    "posts": [
+      {
+        "name": "Alex Rivera",
+        "handle": "@alexr",
+        "time": "2j",
+        "text": "Baru saja men-deploy aplikasi React pertamaku ke production. Rasanya luar biasa! 🚀",
+        "replies": 12,
+        "reposts": 4,
+        "likes": 58
+      },
+      {
+        "name": "Maya Chen",
+        "handle": "@mayachen",
+        "time": "4j",
+        "text": "Kopi dulu, baru ngoding. Selalu begitu. ☕",
+        "replies": 3,
+        "reposts": 1,
+        "likes": 27
+      },
+      {
+        "name": "DevOps Daily",
+        "handle": "@devopsdaily",
+        "time": "6j",
+        "text": "Pengingat: rotasi secret Anda secara berkala dan jangan pernah hardcode API key.",
+        "replies": 8,
+        "reposts": 21,
+        "likes": 140
+      },
+      {
+        "name": "Sam Okafor",
+        "handle": "@samokafor",
+        "time": "9j",
+        "text": "Hujan seharian hari ini, cuaca yang pas buat debugging sambil ngeteh.",
+        "replies": 2,
+        "reposts": 0,
+        "likes": 15
+      },
+      {
+        "name": "Security Weekly",
+        "handle": "@secweekly",
+        "time": "12j",
+        "text": "Open redirect masih menjadi salah satu kerentanan yang paling sering diabaikan pada alur login. Selalu validasi tujuan redirect Anda!",
+        "replies": 19,
+        "reposts": 33,
+        "likes": 210
+      }
+    ]
+  }
+}

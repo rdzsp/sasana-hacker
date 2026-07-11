@@ -1,0 +1,260 @@
+{
+  "htmlInjection": {
+    "title": "HTML Injection",
+    "description": "HTML Injection terjadi ketika sebuah aplikasi mengambil input dari pengguna dan menyisipkannya langsung ke dalam HTML halaman tanpa proses encoding atau sanitasi yang benar. Berbeda dengan Cross-Site Scripting, payload penyerang bahkan tidak perlu menjalankan JavaScript — cukup menyisipkan tag seperti <b>, <img>, <iframe>, atau <marquee> sudah bisa mengubah tampilan halaman, menyisipkan konten palsu, atau menipu pengguna agar melakukan tindakan yang tidak diinginkan, misalnya mempercayai form login palsu atau mengklik tautan yang menyesatkan.",
+    "exampleImpact": "Penyerang yang bisa menyisipkan tag sembarangan dapat merusak tampilan halaman (deface), memalsukan form login atau banner \"sesi Anda telah berakhir\" untuk mencuri kredensial, atau menyembunyikan iframe dan tautan berbahaya di dalam konten yang tampak sah — semuanya tanpa perlu satu baris JavaScript pun yang dieksekusi.",
+    "recommendation": "Jangan pernah menyisipkan input pengguna langsung ke dalam HTML. Andalkan fitur auto-escaping dari template framework Anda (atau sanitizer berbasis allowlist yang teruji seperti DOMPurify untuk kasus langka di mana HTML terbatas memang dibutuhkan), lakukan HTML-entity-encoding pada setiap nilai yang berasal dari pengguna sebelum dirender, dan gunakan API DOM yang aman seperti textContent atau createElement dibanding innerHTML saat membangun konten di sisi klien.",
+    "exampleVulnerableCode": "// Express/Node — input pengguna langsung digabung ke dalam response\napp.get('/profile', (req, res) => {\n  const bio = req.query.bio\n  res.send(`<div class=\"bio\">${bio}</div>`) // tanpa encoding\n})",
+    "realWorldIllustration": "Pada awal hingga pertengahan 2000-an, banyak penyedia webmail dan forum mengizinkan pengguna mengirimkan data profil, komentar, atau kata kunci pencarian yang ditampilkan kembali ke halaman tanpa di-escape. Penyerang memanfaatkan hal ini untuk merusak tampilan halaman (deface), menyisipkan form palsu \"sesi Anda telah berakhir, silakan login kembali\", atau menyisipkan iframe tersembunyi yang mengarah ke situs berbahaya — semuanya tanpa satu baris JavaScript pun, karena menyisipkan tag HTML mentah saja sudah cukup untuk mengubah tampilan dan perilaku halaman bagi pengunjung.",
+    "references": [
+      {
+        "label": "OWASP WSTG — Testing for HTML Injection (WSTG-CLNT-03)",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/03-Testing_for_HTML_Injection"
+      },
+      {
+        "label": "OWASP Cross Site Scripting Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "openRedirect": {
+    "title": "Open Redirect",
+    "description": "Kerentanan Open Redirect terjadi ketika sebuah aplikasi menerima URL atau path sebagai input (biasanya melalui parameter query seperti ?next= atau ?redirect=) dan mengarahkan pengguna ke tujuan tersebut tanpa memvalidasi apakah tujuannya benar-benar terpercaya. Penyerang memanfaatkan ini dengan membuat tautan yang terlihat berasal dari domain resmi dan terpercaya, namun diam-diam mengalihkan korban ke situs yang dikendalikan penyerang.",
+    "exampleImpact": "Karena tautan berbahaya diawali dengan domain asli yang terpercaya, korban tidak punya alasan untuk curiga — inilah yang membuat open redirect menjadi alat favorit dalam kampanye phishing, penyebaran malware, dan melewati filter pemindai tautan yang hanya memeriksa hop pertama dari sebuah URL.",
+    "recommendation": "Hindari menerima URL penuh yang dikendalikan penyerang sebagai tujuan redirect sama sekali. Jika memungkinkan, arahkan hanya ke sekumpulan path internal yang sudah dikenal aman (allowlist), atau petakan token pendek yang tidak bermakna ke tujuan terpercaya di sisi server, alih-alih mempercayai nilai URL secara langsung.",
+    "exampleVulnerableCode": "// Express/Node — parameter `next` dipercaya begitu saja\napp.get('/login', (req, res) => {\n  // ...validasi kredensial...\n  res.redirect(req.query.next) // tanpa pengecekan allowlist\n})",
+    "realWorldIllustration": "Parameter open redirect pada platform-platform besar — alur login/logout, pelacak klik iklan, dan pemendek URL — berulang kali disalahgunakan dalam kampanye phishing. Tautan seperti trusted-bank.com/logout?redirect=http://evil.example terlihat aman karena diawali domain asli, namun diam-diam mengalihkan korban ke halaman phishing serupa setelah domain terpercaya tersebut membangun kepercayaan korban.",
+    "references": [
+      {
+        "label": "OWASP — Open Redirect",
+        "url": "https://owasp.org/www-community/attacks/open_redirect"
+      },
+      {
+        "label": "OWASP Unvalidated Redirects and Forwards Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "reflectedXss": {
+    "title": "Reflected XSS",
+    "description": "Reflected Cross-Site Scripting terjadi ketika input pengguna — biasanya dari parameter URL atau form — ditampilkan kembali ke dalam HTML halaman pada siklus request/response yang sama, dan browser mengeksekusinya sebagai skrip aktif karena tidak di-encode dengan benar. Berbeda dengan Stored XSS, payload ini tidak disimpan di mana pun; ia hanya aktif ketika korban ditipu untuk mengunjungi tautan khusus yang telah dibuat oleh penyerang.",
+    "exampleImpact": "Satu tautan yang sudah dirancang khusus sudah cukup untuk menjalankan JavaScript sembarangan di dalam sesi terautentikasi korban — umumnya digunakan untuk mencuri cookie atau token sesi, melakukan aksi atas nama korban, atau mengalihkan korban ke halaman pencurian kredensial, semuanya sambil tampak seperti tautan sah dari domain terpercaya.",
+    "recommendation": "Lakukan output encoding yang sesuai konteks untuk setiap input pengguna sebelum dirender — konteks HTML body, atribut, JavaScript, dan URL masing-masing membutuhkan encoding yang berbeda. Andalkan auto-escaping dari framework Anda alih-alih membangun string HTML secara manual, dan terapkan Content-Security-Policy yang ketat sebagai lapisan pertahanan tambahan.",
+    "exampleVulnerableCode": "// Express/Node — query string ditampilkan kembali tanpa encoding\napp.get('/search', (req, res) => {\n  const q = req.query.q\n  res.send(`<p>Showing results for: ${q}</p>`)\n})",
+    "realWorldIllustration": "Kotak pencarian, halaman error, dan pesan seperti \"tidak ditemukan hasil untuk '{query}'\" secara historis menjadi salah satu sumber Reflected XSS paling umum di berbagai situs besar. Peneliti keamanan rutin menemukan dan melaporkan hal ini melalui program bug bounty, karena satu tautan yang dikirim lewat email, chat, atau tautan pendek sudah cukup untuk menjalankan JavaScript di dalam sesi terautentikasi korban begitu tautan tersebut diklik.",
+    "references": [
+      {
+        "label": "OWASP — Cross Site Scripting (XSS)",
+        "url": "https://owasp.org/www-community/attacks/xss/"
+      },
+      {
+        "label": "OWASP WSTG — Testing for Reflected XSS",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/01-Testing_for_Reflected_Cross_Site_Scripting"
+      },
+      {
+        "label": "OWASP Cross Site Scripting Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "storedXss": {
+    "title": "Stored XSS",
+    "description": "Stored (Persistent) Cross-Site Scripting terjadi ketika skrip berbahaya yang dikirim oleh penyerang disimpan di server — di database, kolom komentar, profil, atau file — dan kemudian ditampilkan ke pengguna lain tanpa sanitasi yang memadai. Karena payload-nya tersimpan, ia akan aktif setiap kali ada pengunjung yang membuka halaman tersebut, tanpa perlu menipu siapa pun untuk mengklik tautan khusus.",
+    "exampleImpact": "Karena payload-nya otomatis disajikan ke setiap pengunjung, stored XSS bisa menyebar tanpa rekayasa sosial sama sekali — mulai dari pencurian cookie sesi secara massal hingga worm yang menyebar sendiri, seperti worm \"Samy\" di MySpace tahun 2005, yang menyebarkan payload-nya lebih jauh setiap kali sebuah profil yang terinfeksi dilihat.",
+    "recommendation": "Sanitasi dan/atau encode konten buatan pengguna baik saat masuk maupun — yang terpenting — saat keluar, setiap kali ia dirender. Jangan pernah berasumsi bahwa sebuah nilai \"sudah dibersihkan\" di tahap sebelumnya. Gunakan sanitizer HTML berbasis allowlist seperti DOMPurify jika pengguna memang diizinkan mengirim konten berformat.",
+    "exampleVulnerableCode": "// Express/Node — teks komentar disimpan dan ditampilkan tanpa sanitasi\napp.post('/comments', (req, res) => {\n  db.comments.insert({ text: req.body.text })\n})\n\napp.get('/comments', (req, res) => {\n  const html = comments.map(c => `<li>${c.text}</li>`).join('')\n  res.send(`<ul>${html}</ul>`)\n})",
+    "realWorldIllustration": "Contoh paling terkenal adalah worm \"Samy\" di MySpace pada tahun 2005: sebuah payload stored XSS yang disisipkan di satu profil pengguna secara diam-diam menambahkan penyerang sebagai teman dan menyalin dirinya sendiri ke setiap profil yang melihatnya, menyebar ke lebih dari satu juta profil hanya dalam 20 jam — salah satu worm dengan penyebaran tercepat dalam sejarah web, yang seluruhnya dipicu oleh satu kolom profil yang tidak disanitasi.",
+    "references": [
+      {
+        "label": "OWASP — Cross Site Scripting (XSS)",
+        "url": "https://owasp.org/www-community/attacks/xss/"
+      },
+      {
+        "label": "OWASP WSTG — Testing for Stored XSS",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/02-Testing_for_Stored_Cross_Site_Scripting"
+      },
+      {
+        "label": "OWASP Cross Site Scripting Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "domXss": {
+    "title": "DOM XSS",
+    "description": "DOM-based Cross-Site Scripting adalah kerentanan yang sepenuhnya terjadi di sisi klien, di mana JavaScript yang sudah berjalan di halaman membaca data yang dapat dikendalikan penyerang (seperti location.hash, location.search, atau document.referrer) dan menuliskannya ke \"sink\" berbahaya — seperti innerHTML, document.write, atau eval — tanpa sanitasi. Server bahkan mungkin tidak pernah melihat payload berbahaya tersebut sama sekali, karena seluruh alur dari sumber ke sink terjadi di dalam browser.",
+    "exampleImpact": "Karena seluruh alur dari sumber ke sink terjadi di dalam browser, payload-nya tidak pernah menyentuh server — membuatnya tidak terlihat oleh log server, validasi input, bahkan WAF yang sederhana, sementara tetap mampu membajak sepenuhnya sesi atau halaman yang sedang dilihat korban.",
+    "recommendation": "Perlakukan setiap pembacaan location.hash, location.search, document.referrer, atau data postMessage di sisi klien sebagai input yang tidak terpercaya. Hindari menuliskannya ke sink berbahaya (innerHTML, document.write, eval, atau setTimeout dengan string); gunakan textContent atau API DOM yang aman sebagai gantinya, dan terapkan aturan escaping khusus DOM XSS untuk sink yang tidak bisa dihindari.",
+    "exampleVulnerableCode": "// Hanya di sisi klien — payload tidak pernah mencapai server\nconst params = new URLSearchParams(location.search)\nconst name = params.get('name')\ndocument.getElementById('welcome').innerHTML = `Welcome back, ${name}!`",
+    "realWorldIllustration": "Seiring semakin populernya single-page application, tim keamanan menemukan banyak bug DOM XSS di mana routing front-end atau personalisasi bergaya \"selamat datang kembali, {nama}\" membaca nilai langsung dari fragment URL (#...) dan menyisipkannya ke halaman menggunakan innerHTML — tidak terlihat oleh log server maupun WAF tradisional, karena payload tidak pernah keluar dari sisi klien sampai ia dieksekusi.",
+    "references": [
+      {
+        "label": "OWASP — DOM Based XSS",
+        "url": "https://owasp.org/www-community/attacks/DOM_Based_XSS"
+      },
+      {
+        "label": "OWASP DOM Based XSS Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "blindXss": {
+    "title": "Blind XSS",
+    "description": "Blind XSS adalah varian dari Stored XSS di mana payload penyerang mendarat di bagian aplikasi yang tidak bisa dilihat langsung oleh penyerang — seperti dashboard admin internal, tampilan tiket customer support, atau alat logging/analitik. Penyerang baru mengetahui payload-nya aktif ketika payload tersebut \"menghubungi balik\" server eksternal yang mereka kendalikan, biasanya melalui alat out-of-band collaborator.",
+    "exampleImpact": "Penyerang tidak pernah melihat langsung payload-nya aktif — namun ketika payload itu mendarat di dashboard admin internal atau alat support, ia bisa dieksekusi dengan hak akses yang jauh lebih tinggi daripada yang pernah dimiliki penyerang, berpotensi membahayakan setiap agen atau admin yang kelak melihat pengajuan tersebut.",
+    "recommendation": "Terapkan disiplin output encoding dan sanitasi yang sama persis pada tampilan internal khusus admin seperti pada halaman publik — \"hanya staf yang bisa melihatnya\" bukanlah strategi sanitasi. Perlakukan setiap render konten kiriman pengguna sebagai potensi sink XSS, terlepas dari siapa audiens yang dituju.",
+    "exampleVulnerableCode": "// Pesan tiket support disimpan tanpa sanitasi...\napp.post('/support/tickets', (req, res) => {\n  db.tickets.insert({ message: req.body.message })\n})\n\n// ...lalu dirender di dalam panel internal yang tidak bisa dilihat penyerang\napp.get('/admin/tickets/:id', (req, res) => {\n  const ticket = db.tickets.find(req.params.id)\n  res.send(`<div class=\"ticket\">${ticket.message}</div>`)\n})",
+    "realWorldIllustration": "Para bug bounty hunter biasa mengirimkan payload yang membawa beacon (URL webhook out-of-band) ke dalam form kontak, tiket dukungan, atau kolom \"laporkan masalah\", dengan asumsi bahwa agen support atau admin pada akhirnya akan membuka pengajuan tersebut di panel internal. Ketika beacon tersebut kemudian menerima callback, hal ini membuktikan bahwa input yang tidak disanitasi berhasil mencapai tampilan internal yang memiliki hak akses lebih tinggi — teknik ini bertanggung jawab atas banyak laporan kritis terhadap tooling customer-support dan CRM.",
+    "references": [
+      {
+        "label": "OWASP — Cross Site Scripting (XSS)",
+        "url": "https://owasp.org/www-community/attacks/xss/"
+      },
+      {
+        "label": "OWASP WSTG — Testing for Stored XSS",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/02-Testing_for_Stored_Cross_Site_Scripting"
+      }
+    ]
+  },
+  "cspPlayground": {
+    "title": "CSP Playground",
+    "description": "Content Security Policy (CSP) adalah salah satu HTTP security header modern — selain header lain seperti X-Frame-Options, Strict-Transport-Security, dan X-Content-Type-Options — yang memungkinkan server memberi tahu browser sumber-sumber mana untuk skrip, gaya (style), gambar, dan resource lain yang diizinkan untuk dimuat dan dijalankan pada suatu halaman. Tujuan utama CSP adalah pencegahan (prevention) Cross-Site Scripting (XSS): meskipun penyerang berhasil menyisipkan tag <script> atau event handler inline, browser akan menolak mengeksekusinya kecuali sesuai dengan sumber yang diizinkan secara eksplisit. Selain XSS, CSP yang dikonfigurasi dengan baik juga membantu mencegah beberapa vulnerability lain — clickjacking, dengan membatasi situs mana yang boleh menyisipkan halaman Anda ke dalam <iframe> melalui directive frame-ancestors; eksfiltrasi data dan pemuatan resource berbahaya, dengan membatasi connect-src, img-src, dan font-src; serta pembajakan tag base, melalui base-uri. Playground ini memungkinkan Anda bereksperimen dengan berbagai directive CSP dan melihat bagaimana directive tersebut memblokir — atau gagal memblokir — pola injeksi umum.",
+    "exampleImpact": "CSP yang hilang atau terlalu longgar tidak dengan sendirinya menciptakan kerentanan, tetapi ia menghilangkan jaring pengaman yang krusial — artinya bug XSS apa pun di tempat lain dalam aplikasi, bahkan yang dianggap \"berisiko rendah\", bisa langsung meningkat menjadi eksekusi skrip penuh, eksfiltrasi data eksternal, atau clickjacking.",
+    "recommendation": "Terapkan CSP yang ketat dan berbasis allowlist melalui header response Content-Security-Policy (bukan sekadar tag <meta>, yang tidak bisa mencakup semua directive). Hindari 'unsafe-inline' dan 'unsafe-eval', hindari sumber wildcard, dan gunakan script-src dengan nonce atau hash sebagai gantinya. Mulai dengan mode Content-Security-Policy-Report-Only untuk menemukan potensi kerusakan sebelum benar-benar menegakkannya.",
+    "exampleVulnerableCode": "// Kebijakan yang terlalu longgar — secara efektif menonaktifkan proteksi XSS dari CSP\nres.setHeader(\n  'Content-Security-Policy',\n  \"default-src *; script-src * 'unsafe-inline' 'unsafe-eval'\"\n)",
+    "realWorldIllustration": "Konfigurasi CSP yang terlalu longgar adalah temuan umum dalam audit nyata: kebijakan yang menggunakan 'unsafe-inline', daftar sumber wildcard (*), atau mempercayai CDN skrip pihak ketiga yang juga menghosting konten unggahan pengguna, semuanya terbukti bisa membuat penyerang melewati proteksi CSP sepenuhnya — itulah sebabnya memahami perilaku setiap directive (script-src, style-src, object-src, base-uri, dll.) sama pentingnya dengan sekadar \"memiliki CSP\".",
+    "references": [
+      {
+        "label": "OWASP Content Security Policy Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html"
+      },
+      {
+        "label": "OWASP HTTP Headers Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "csrf": {
+    "title": "CSRF (Cross-Site Request Forgery)",
+    "description": "Cross-Site Request Forgery menipu browser korban yang sedang login agar mengirimkan request yang mengubah data ke sebuah aplikasi tanpa sepengetahuan atau persetujuan korban. Karena browser secara otomatis menyertakan cookie pada setiap request yang dikirim ke situs yang menerbitkannya, sebuah halaman berbahaya di origin yang sama sekali berbeda bisa menghosting form HTML yang auto-submit — atau bahkan hanya tag <img> untuk aksi berbasis GET — yang memicu request yang diterima aplikasi target seolah-olah korban sendiri yang mengirimkannya dengan sengaja. Dua hal yang memungkinkan ini terjadi adalah dua hal yang harus dicegah oleh aplikasi yang dibangun dengan baik: aplikasi yang menerima request hanya berdasarkan cookie sebagai bukti autentikasi tanpa bukti niat per-request (token anti-CSRF), dan cookie sesi yang dikonfigurasi dengan SameSite=None (atau tanpa atribut SameSite sama sekali, pada browser lama), yang membuatnya tetap terkirim pada request lintas situs alih-alih ditahan oleh browser.",
+    "exampleImpact": "Serangan CSRF yang berhasil bisa memaksa korban yang sedang login untuk tanpa sadar mentransfer dana, mengubah email atau kata sandi mereka — membuka jalan bagi penyerang untuk mengambil alih akun sepenuhnya — atau, jika korban adalah administrator, mengubah pengaturan aplikasi secara luas, semuanya cukup dipicu hanya dengan korban membuka halaman yang dikendalikan penyerang.",
+    "recommendation": "Terbitkan token anti-CSRF yang unik dan tidak dapat ditebak per sesi (atau per request) dan wajibkan token tersebut pada setiap request yang mengubah data, diverifikasi di sisi server sebelum aksi dijalankan. Atur cookie sesi dengan SameSite=Lax atau Strict — bukan None, kecuali ada kebutuhan lintas situs yang spesifik — dan untuk API JSON/AJAX, pertimbangkan header request khusus sebagai pemeriksaan tambahan yang tahan CSRF.",
+    "exampleVulnerableCode": "// Server: menerima request hanya berdasarkan cookie, tanpa pengecekan token\napp.post('/profile', (req, res) => {\n  currentUser.email = req.body.email\n  res.json(currentUser)\n})\n\n<!-- attacker.example — auto-submit begitu halaman dimuat -->\n<form action=\"https://victim-app.com/profile\" method=\"POST\">\n  <input type=\"hidden\" name=\"email\" value=\"attacker@evil.example\">\n</form>\n<script>document.forms[0].submit()</script>",
+    "realWorldIllustration": "CSRF memiliki sejarah panjang dalam pengambilalihan akun nyata: pada 2008, celah CSRF pada web UI uTorrent memungkinkan halaman berbahaya diam-diam mengubah pengaturan korban dan bahkan mengunduh file sembarangan; router rumahan berulang kali mengirimkan panel admin yang rentan CSRF sehingga halaman yang dikendalikan penyerang bisa mengubah pengaturan DNS begitu admin yang sedang login mengunjungi halaman jebakan; dan tak terhitung endpoint \"ubah email\" atau \"ubah kata sandi\" di berbagai media sosial dan penyedia webmail pernah dilaporkan dalam program bug bounty karena menerima perubahan profil hanya bermodalkan cookie sesi yang valid sebagai bukti siapa yang meminta.",
+    "references": [
+      {
+        "label": "OWASP — Cross-Site Request Forgery (CSRF)",
+        "url": "https://owasp.org/www-community/attacks/csrf"
+      },
+      {
+        "label": "OWASP Cross-Site Request Forgery Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "sqlInjection": {
+    "title": "SQL Injection",
+    "description": "SQL Injection terjadi ketika sebuah aplikasi membangun query database dengan menggabungkan input yang tidak terpercaya langsung ke dalam string SQL, alih-alih menggunakan placeholder terparameterisasi. Karena database tidak bisa membedakan antara query yang dimaksudkan oleh developer dan SQL yang diselundupkan oleh penyerang, input yang dirancang khusus seperti `1 OR 1=1` atau UNION SELECT bisa mengubah hasil query, melewati pembatasan akses yang dimaksudkan, atau membaca data yang seharusnya tidak pernah diekspos oleh query tersebut.",
+    "exampleImpact": "SQL injection yang berhasil dapat membuat penyerang membaca data jauh melampaui apa yang seharusnya dikembalikan oleh satu pencarian record — men-dump seluruh baris dalam sebuah tabel hanya dengan satu OR 1=1, melakukan enumerasi seluruh skema database melalui UNION SELECT terhadap information_schema, atau mengekstrak versi mesin database serta pengguna yang sedang aktif. Pada konfigurasi yang lebih longgar, hal ini juga bisa mengubah atau menghapus data, atau bahkan dalam skenario terburuk dimanfaatkan untuk kompromi server yang lebih luas.",
+    "recommendation": "Jangan pernah membangun query SQL dengan menggabungkan atau menyisipkan input pengguna langsung ke dalam string query. Gunakan parameterized query / prepared statement (atau ORM yang teruji) sehingga database selalu memperlakukan input pengguna sebagai data, bukan sebagai bagian dari struktur query. Terapkan akun database dengan hak akses minimum — user database aplikasi seharusnya tidak bisa membaca information_schema atau database lain yang tidak dibutuhkan — dan hindari membocorkan pesan error database mentah ke klien.",
+    "exampleVulnerableCode": "# Flask/PyMySQL — id dari URL digabung langsung ke dalam query\n@app.route('/publications/<pub_id>')\ndef publication_detail(pub_id):\n    query = f\"SELECT * FROM publications WHERE id = {pub_id}\"\n    cursor.execute(query)  # tanpa parameterisasi\n    return render_template('detail.html', rows=cursor.fetchall())",
+    "realWorldIllustration": "SQL injection menjadi penyebab di balik beberapa kebocoran data terbesar dalam sejarah — termasuk kebocoran Heartland Payment Systems pada 2008 (130+ juta nomor kartu) dan berbagai serangan terhadap situs pemerintah maupun e-commerce yang bermula hanya dari satu parameter yang tidak disanitasi pada URL pencarian produk atau akun. Kerentanan ini telah muncul dalam OWASP Top 10 sejak daftar tersebut pertama kali dibuat, dan tetap menjadi salah satu kerentanan web yang paling konsisten dieksploitasi, puluhan tahun setelah parameterized query menjadi praktik standar.",
+    "references": [
+      {
+        "label": "OWASP — SQL Injection",
+        "url": "https://owasp.org/www-community/attacks/SQL_Injection"
+      },
+      {
+        "label": "OWASP WSTG — Testing for SQL Injection",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05-Testing_for_SQL_Injection"
+      },
+      {
+        "label": "OWASP SQL Injection Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "blindSqlInjection": {
+    "title": "Blind SQL Injection",
+    "description": "Blind SQL Injection adalah varian dari SQL Injection di mana aplikasi tidak pernah menampilkan hasil query atau pesan error database secara langsung. Query yang mendasarinya tetap dibangun dengan menggabungkan input yang tidak terpercaya dan tetap mengeksekusi SQL kiriman penyerang — namun satu-satunya sinyal yang bisa diamati bersifat tidak langsung: apakah halaman menampilkan hasil yang valid atau respons generik \"tidak ditemukan\" (boolean-based), atau berapa lama request tersebut butuh waktu untuk merespons (time-based, biasanya melalui fungsi bergaya SLEEP()). Karena tidak ada apa pun yang ditampilkan langsung, eksploitasi berarti mengajukan serangkaian pertanyaan benar/salah yang panjang kepada database, bukan membaca data langsung dari halaman.",
+    "exampleImpact": "Bahkan tanpa output yang terlihat sama sekali, blind SQL injection tetap memungkinkan penyerang mengekstrak data — satu bit, karakter, atau nama tabel dalam satu waktu — dengan berulang kali mengajukan pertanyaan benar/salah (misalnya \"apakah karakter pertama password admin adalah 'a'?\") dan mengamati apakah responsnya \"ditemukan\" atau \"tidak ditemukan\", atau dengan mengukur jeda waktu dari SLEEP() yang disisipkan. Caranya memang lebih lambat dibanding ekstraksi in-band, namun sepenuhnya bisa diotomatisasi — tool seperti sqlmap melakukan persis ini secara default — sehingga dampak akhirnya, yaitu kebocoran seluruh database, tetap sama.",
+    "recommendation": "Perbaikannya identik dengan SQL injection biasa: gunakan parameterized query / prepared statement sehingga input pengguna tidak pernah menjadi bagian dari struktur SQL. Menyembunyikan pesan error atau output query tidak memperbaiki kerentanan yang mendasarinya — hal itu hanya memaksa penyerang beralih ke teknik blind, yang juga bisa ditangani dengan mudah oleh tooling otomatis. Rate-limiting dan pemantauan terhadap request yang lambat atau berulang secara tidak wajar dapat membantu mendeteksi serangan blind SQLi yang sedang berlangsung, tetapi parameterisasi tetap satu-satunya perbaikan yang sesungguhnya.",
+    "exampleVulnerableCode": "# Flask/PyMySQL — sink rentan yang sama seperti SQLi biasa, tapi setiap\n# error ditangkap diam-diam dan hanya satu baris yang pernah dibaca,\n# sehingga tidak ada apa pun yang ditampilkan selain ada-tidaknya baris\n@app.route('/publications/<pub_id>')\ndef publication_detail(pub_id):\n    try:\n        query = f\"SELECT * FROM publications WHERE id = {pub_id}\"\n        cursor.execute(query)  # tanpa parameterisasi\n        row = cursor.fetchone()\n    except Exception:\n        row = None  # tidak bisa dibedakan dari \"tidak ditemukan\"\n    return render_template('detail.html', row=row)",
+    "realWorldIllustration": "Blind SQL injection adalah teknik di balik kebocoran data di mana aplikasi yang rentan tidak pernah menampilkan data apa pun secara langsung kepada penyerang — termasuk kebocoran kredensial yang diekstraksi murni melalui inferensi boolean-based dan time-based terhadap endpoint login dan pencarian yang hanya pernah mengembalikan halaman generik \"tidak valid\" atau \"tidak ada hasil\". Teknik ini juga menjadi teknik cadangan otomatis yang digunakan scanner seperti sqlmap kapan pun ekstraksi berbasis error atau UNION diblokir — itulah sebabnya sekadar menyembunyikan error database adalah mitigasi parsial yang umum namun tidak cukup jika berdiri sendiri.",
+    "references": [
+      {
+        "label": "OWASP — Blind SQL Injection",
+        "url": "https://owasp.org/www-community/attacks/Blind_SQL_Injection"
+      },
+      {
+        "label": "OWASP WSTG — Testing for SQL Injection",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05-Testing_for_SQL_Injection"
+      },
+      {
+        "label": "OWASP SQL Injection Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "ssti": {
+    "title": "Server-Side Template Injection (SSTI)",
+    "description": "Server-Side Template Injection terjadi ketika input pengguna disisipkan langsung ke dalam string template di sisi server sebelum dirender oleh mesin templating (misalnya Jinja2, Twig, FreeMarker, Handlebars), alih-alih diteruskan sebagai data. Mesin template dirancang untuk mengevaluasi ekspresi di dalam sintaksnya sendiri (seperti {{ ... }} atau ${ ... }), sehingga penyerang yang bisa menyisipkan sintaks template miliknya sendiri membuat mesin tersebut mengevaluasi ekspresi sembarangan dalam sintaks itu — dan pada banyak mesin template, bahasa ekspresi tersebut cukup kuat untuk menjangkau objek dan fungsi dari bahasa pemrograman yang mendasarinya, mengubah apa yang tampak seperti bug tampilan menjadi eksekusi kode jarak jauh secara penuh.",
+    "exampleImpact": "Tergantung pada mesin templating yang digunakan dan seberapa ketat sandboxing-nya, SSTI yang berhasil dieksploitasi bisa berkisar dari manipulasi konten yang ditampilkan, hingga membaca file di sisi server dan environment variable (API key, kredensial database), sampai eksekusi kode jarak jauh secara penuh di server — pada dasarnya kompromi total terhadap host yang menjalankan aplikasi, bukan hanya data di dalamnya.",
+    "recommendation": "Jangan pernah menggabungkan atau memformat input pengguna langsung ke dalam string template sebelum dirender — selalu teruskan input pengguna sebagai *data* template (variabel context), bukan sebagai bagian dari *sumber* template. Jika aplikasi memang benar-benar perlu mengizinkan pengguna menulis template atau teks berformat, gunakan bahasa templating logic-less yang tidak bisa menjangkau internal aplikasi, jalankan di lingkungan sandbox yang benar-benar terisolasi, dan selalu perbarui mesin templating beserta implementasi sandbox-nya, karena sandbox escape adalah tema yang berulang kali muncul dalam riset SSTI.",
+    "exampleVulnerableCode": "# FastAPI + Jinja2 — full_name dirender sebagai bagian dari SUMBER\n# template, bukan diteruskan sebagai data\n@router.get('/sidebar-greeting')\ndef sidebar_greeting(user = Depends(get_current_user)):\n    template_str = f\"Welcome back, {user.full_name}!\"   # menjadi bagian dari template\n    return {\"html\": Template(template_str).render()}    # {{7*7}} -> 49, atau lebih parah",
+    "realWorldIllustration": "SSTI menjadi dikenal luas setelah riset peneliti keamanan James Kettle pada 2015 menunjukkan bahwa banyak mesin templating populer (termasuk Jinja2, Twig, dan FreeMarker) bisa disalahgunakan hingga mencapai eksekusi kode jarak jauh secara penuh ketika input pengguna dirender secara tidak aman — mengubah apa yang banyak developer kira paling parah hanya bug bergaya XSS menjadi pengambilalihan server sepenuhnya. Sejak saat itu, SSTI berulang kali ditemukan pada produk nyata, khususnya pada fitur template email/laporan kustom, editor tema CMS, dan fungsi bergaya \"pratinjau pesan saya\" yang merender teks kiriman pengguna melalui mesin yang sama dengan yang dipakai untuk halaman-halaman lain aplikasi tersebut.",
+    "references": [
+      {
+        "label": "OWASP WSTG — Testing for Server-Side Template Injection",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/18-Testing_for_Server_Side_Template_Injection"
+      },
+      {
+        "label": "OWASP Injection Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "commandInjection": {
+    "title": "Command Injection",
+    "description": "Command Injection (juga disebut OS Command Injection) terjadi ketika sebuah aplikasi meneruskan input yang tidak terpercaya ke shell sistem untuk menjalankan perintah sistem operasi, tanpa memisahkan input tersebut dari perintah itu sendiri secara benar. Karena shell menafsirkan karakter khusus seperti ;, &&, |, dan backtick sebagai pemisah perintah atau operator substitusi, penyerang yang mengendalikan sebagian dari input tersebut bisa menambahkan perintah baru miliknya sendiri — perintah yang kemudian berjalan dengan hak akses apa pun yang dimiliki proses aplikasi yang rentan, bukan sekadar memengaruhi satu perintah yang dimaksudkan developer.",
+    "exampleImpact": "Command injection yang berhasil biasanya memberi penyerang tingkat akses yang sama dengan aplikasi yang rentan itu sendiri — membaca dan menulis file sembarangan, mencuri environment variable dan secret, berpindah (pivot) ke host lain di jaringan internal, atau menanam backdoor yang persisten. Karena dieksekusi langsung di sistem operasi host, bukan di dalam sandbox database atau template, kerentanan ini sering dinilai berseverity kritis: satu fitur ping/traceroute/konversi file yang tidak disanitasi berulang kali berubah menjadi kompromi server sepenuhnya dalam insiden nyata.",
+    "recommendation": "Hindari memanggil shell sistem dengan input pengguna sama sekali jika memungkinkan — gunakan fungsi library bawaan bahasa pemrograman (misalnya API resolusi DNS, bukan menjalankan `ping` lewat shell) alih-alih membangun baris perintah. Ketika perintah shell memang benar-benar tidak terhindarkan, teruskan argumen sebagai list/array langsung ke OS (menghindari penafsiran shell sepenuhnya, misalnya `subprocess.run([...], shell=False)` di Python) alih-alih satu string yang disisipkan, dan validasi input yang harus disertakan dengan allowlist yang ketat (misalnya hanya digit untuk oktet terakhir sebuah hostname).",
+    "exampleVulnerableCode": "# Flask — input pengguna digabung langsung ke dalam string perintah shell\nimport subprocess\n\n@app.route('/diagnostics')\ndef diagnostics():\n    host = request.args.get('host', '')\n    # shell=True + interpolasi string: \"; cat /etc/passwd\" ikut terbawa\n    command = f\"ping -c 1 -W 2 {host}\"\n    result = subprocess.run(command, shell=True, capture_output=True, text=True)\n    return result.stdout",
+    "realWorldIllustration": "Command injection berulang kali menjadi akar penyebab di balik kompromi besar di dunia nyata — termasuk kerentanan Shellshock pada 2014 (CVE-2014-6271), di mana cacat pada cara shell Bash mem-parsing environment variable memungkinkan penyerang menjalankan perintah sembarangan lewat skrip CGI, modul web server, bahkan klien DHCP di jutaan sistem yang terhubung ke internet di seluruh dunia. Secara lebih spesifik, tak terhitung fitur \"diagnostik jaringan\" atau \"konversi file ini\" pada panel admin web ditemukan diam-diam menjalankan utilitas sistem dengan input pengguna yang tidak disanitasi, mengubah fitur yang semula memudahkan menjadi eksekusi kode jarak jauh secara penuh.",
+    "references": [
+      {
+        "label": "OWASP — Command Injection",
+        "url": "https://owasp.org/www-community/attacks/Command_Injection"
+      },
+      {
+        "label": "OWASP WSTG — Testing for Command Injection",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/12-Testing_for_Command_Injection"
+      },
+      {
+        "label": "OWASP OS Command Injection Defense Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"
+      }
+    ]
+  },
+  "ssrf": {
+    "title": "Server-Side Request Forgery (SSRF)",
+    "description": "Server-Side Request Forgery terjadi ketika sebuah aplikasi menerima URL (atau nilai yang digunakan untuk membangun URL) dari pengguna dan mengambilnya dari sisi server, tanpa memvalidasi apakah tujuannya benar-benar aman dan dimaksudkan. Karena request tersebut berasal dari server itu sendiri, ia bisa menjangkau host dan port yang tidak pernah bisa dijangkau langsung oleh penyerang — panel admin internal, database yang hanya mendengarkan di localhost, atau endpoint metadata cloud (misalnya 169.254.169.254) yang membagikan kredensial ke apa pun yang berjalan di instance tersebut — mengubah fitur yang terlihat tidak berbahaya seperti \"impor dari URL\" atau \"ambil gambar ini\" menjadi titik pivot ke jaringan internal.",
+    "exampleImpact": "SSRF yang berhasil dieksploitasi bisa digunakan untuk melakukan port-scan dan memetakan jaringan internal yang seharusnya tidak terjangkau, membaca data dari layanan internal-only yang tidak memiliki autentikasi sendiri (justru mengandalkan posisi jaringan sebagai proteksi), atau — yang paling parah — meng-query layanan metadata instance milik penyedia cloud untuk mencuri kredensial sementara yang terpasang pada server tersebut, yang sering kali berujung pada kompromi penuh akun cloud. SSRF secara konsisten menjadi salah satu bug berdampak paling tinggi pada aplikasi modern yang di-hosting di cloud, justru karena ia sepenuhnya melewati isolasi di level jaringan.",
+    "recommendation": "Validasi URL outbound terhadap allowlist host/skema yang diizinkan secara ketat, alih-alih mencoba memblokir yang berbahaya lewat blocklist — blocklist rutin dilewati dengan redirect, DNS rebinding, encoding IP alternatif, atau IPv6. Nonaktifkan pengikutan redirect pada request outbound, atau validasi ulang tujuan setiap kali terjadi redirect. Jika memungkinkan, lakukan request outbound melalui egress proxy yang terisolasi secara jaringan dan tidak memiliki rute ke layanan internal atau endpoint metadata cloud, alih-alih langsung dari server aplikasi itu sendiri.",
+    "exampleVulnerableCode": "# Flask — tool \"uji webhook Anda\" mengambil URL di sisi server\nimport requests\n\n@app.route('/integrations')\ndef integrations():\n    url = request.args.get('url', '')\n    # tanpa allowlist, tanpa pengecekan skema, mengikuti redirect secara default —\n    # url=http://localhost:8080 atau http://169.254.169.254/... sama-sama berhasil\n    resp = requests.get(url, timeout=5)\n    return resp.text",
+    "realWorldIllustration": "SSRF adalah teknik di balik kebocoran data Capital One pada 2019, salah satu kebocoran data cloud terbesar yang pernah tercatat: web application firewall yang salah konfigurasi memungkinkan penyerang menyusun request yang menjangkau layanan instance metadata milik AWS, mengambil kredensial IAM sementara milik server tersebut, dan menggunakannya untuk mengakses serta mencuri lebih dari 100 juta data pelanggan dari penyimpanan S3. Insiden ini kini menjadi salah satu contoh dunia nyata yang paling sering dikutip mengenai mengapa SSRF diperlakukan sebagai kerentanan berseverity kritis di lingkungan cloud, dan menjadi salah satu faktor utama dimasukkannya SSRF ke dalam OWASP Top 10 pada 2021.",
+    "references": [
+      {
+        "label": "OWASP — Server Side Request Forgery",
+        "url": "https://owasp.org/www-community/attacks/Server_Side_Request_Forgery"
+      },
+      {
+        "label": "OWASP WSTG — Testing for Server-Side Request Forgery",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/19-Testing_for_Server-Side_Request_Forgery"
+      },
+      {
+        "label": "OWASP Server-Side Request Forgery Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  }
+}

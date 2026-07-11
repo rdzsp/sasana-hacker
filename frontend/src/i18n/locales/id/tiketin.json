@@ -1,0 +1,46 @@
+{
+  "appName": "Tiketin",
+  "loggedInAs": "Masuk sebagai",
+  "nav": {
+    "logout": "Keluar"
+  },
+  "login": {
+    "heading": "Masuk ke Tiketin",
+    "usernameLabel": "Username",
+    "passwordLabel": "Kata Sandi",
+    "submit": "Masuk",
+    "error": "Username atau kata sandi salah.",
+    "credentialsTitle": "Akun demo untuk lab ini",
+    "credentialsBody": "Lab ini menggunakan sesi berbasis cookie dan dua role yang sudah disediakan agar Anda bisa memerankan kedua sisi serangan.",
+    "customerLabel": "Akun pelanggan (customer)",
+    "adminLabel": "Akun admin (agen support)"
+  },
+  "customer": {
+    "ticketsTitle": "Tiket Saya",
+    "ticketsHint": "Catatan: hanya tiket paling atas di bawah ini yang benar-benar bisa diklik.",
+    "statusOpen": "Terbuka",
+    "statusClosed": "Ditutup",
+    "adminAuthorLabel": "Agen Support",
+    "youAuthorLabel": "Anda",
+    "commentPlaceholder": "Tambahkan balasan...",
+    "commentSubmit": "Kirim"
+  },
+  "admin": {
+    "sidebar": {
+      "dashboard": "Dashboard",
+      "tickets": "Tiket",
+      "customers": "Pelanggan",
+      "reports": "Laporan",
+      "settings": "Pengaturan"
+    },
+    "dashboardTitle": "Dashboard",
+    "stats": {
+      "totalTickets": "Total Tiket",
+      "openTickets": "Tiket Terbuka",
+      "resolvedToday": "Terselesaikan Hari Ini",
+      "avgResponseTime": "Rata-rata Waktu Respons"
+    },
+    "ticketsTitle": "Semua Tiket",
+    "ticketsHint": "Catatan: hanya tiket paling atas di bawah ini yang benar-benar bisa diklik."
+  }
+}

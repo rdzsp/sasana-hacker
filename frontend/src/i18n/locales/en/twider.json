@@ -1,0 +1,64 @@
+{
+  "appName": "Twider",
+  "tagline": "Join the conversation.",
+  "login": {
+    "heading": "Log in to Twider",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Password",
+    "submit": "Log in",
+    "redirectingTo": "Redirecting you back to",
+    "footerNote": "This is a fictional app created for security training purposes only. Any email and password will be accepted."
+  },
+  "home": {
+    "navItems": ["Home", "Explore", "Notifications", "Messages", "Bookmarks", "Profile"],
+    "posts": [
+      {
+        "name": "Alex Rivera",
+        "handle": "@alexr",
+        "time": "2h",
+        "text": "Just deployed my first React app to production. Feeling unstoppable! 🚀",
+        "replies": 12,
+        "reposts": 4,
+        "likes": 58
+      },
+      {
+        "name": "Maya Chen",
+        "handle": "@mayachen",
+        "time": "4h",
+        "text": "Coffee first, code second. Always. ☕",
+        "replies": 3,
+        "reposts": 1,
+        "likes": 27
+      },
+      {
+        "name": "DevOps Daily",
+        "handle": "@devopsdaily",
+        "time": "6h",
+        "text": "Reminder: rotate your secrets regularly and never hardcode API keys.",
+        "replies": 8,
+        "reposts": 21,
+        "likes": 140
+      },
+      {
+        "name": "Sam Okafor",
+        "handle": "@samokafor",
+        "time": "9h",
+        "text": "Rain all day today, perfect weather for debugging with a cup of tea.",
+        "replies": 2,
+        "reposts": 0,
+        "likes": 15
+      },
+      {
+        "name": "Security Weekly",
+        "handle": "@secweekly",
+        "time": "12h",
+        "text": "Open redirects are still one of the most overlooked vulnerabilities in login flows. Always validate your redirect targets!",
+        "replies": 19,
+        "reposts": 33,
+        "likes": 210
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "companyName": "MyRebuplik",
+  "nav": {
+    "home": "Beranda",
+    "about": "Tentang Kami",
+    "search": "Cari",
+    "contact": "Hubungi Kami"
+  },
+  "home": {
+    "heroTitle": "MyRebuplik — Tempat Suara Warga Didengar",
+    "heroSubtitle": "Platform berita komunitas dan aspirasi warga untuk setiap lingkungan.",
+    "ctaSearch": "Cari arsip berita kami"
+  },
+  "about": {
+    "title": "Tentang MyRebuplik",
+    "body": "MyRebuplik adalah platform komunitas tempat warga dapat membaca berita lokal, menyampaikan aspirasi, dan mendiskusikan isu-isu yang penting bagi lingkungan mereka. Ini adalah perusahaan fiktif yang dibuat khusus untuk keperluan pelatihan keamanan siber."
+  },
+  "search": {
+    "title": "Cari Berita",
+    "placeholder": "Cari berita berdasarkan kata kunci...",
+    "button": "Cari",
+    "resultsFor": "Menampilkan hasil untuk",
+    "noResults": "Tidak ada artikel yang cocok dengan pencarian Anda.",
+    "resultCount": "{{count}} artikel ditemukan"
+  },
+  "contact": {
+    "title": "Hubungi Kami",
+    "body": "Punya pertanyaan atau menemukan masalah? Hubungi tim kami.",
+    "emailLabel": "Email"
+  },
+  "cspSettings": {
+    "title": "CSP Settings",
+    "intro": "Konfigurasikan Content-Security-Policy untuk seluruh situs MyRebuplik. Perubahan baru berlaku setelah Anda klik Apply — persis seperti melakukan deploy perubahan konfigurasi sungguhan.",
+    "presetStrict": "Ketat (disarankan)",
+    "presetVulnerable": "Rentan (kesalahan konfigurasi umum)",
+    "presetNone": "Tanpa CSP",
+    "disableCsp": "Nonaktifkan CSP sepenuhnya",
+    "allowUnsafeInline": "Izinkan 'unsafe-inline' pada script-src",
+    "allowUnsafeEval": "Izinkan 'unsafe-eval' pada script-src",
+    "wildcardScriptSrc": "Gunakan wildcard (*) alih-alih 'self' pada script-src",
+    "policyLabel": "Policy yang akan diterapkan",
+    "noPolicyText": "(tidak ada CSP yang diterapkan)",
+    "editableHint": "Anda juga bisa mengedit policy ini langsung di sini — akan diterapkan persis seperti yang Anda ketik.",
+    "resetToBuilder": "Reset ke nilai builder",
+    "apply": "Apply",
+    "applyNote": "Menerapkan (Apply) akan memuat ulang situs agar policy baru berlaku dari awal, persis seperti deployment sungguhan.",
+    "appliedNote": "Diterapkan. Memuat ulang..."
+  },
+  "footer": "© {{year}} MyRebuplik. Perusahaan fiktif ini dibuat khusus untuk keperluan pelatihan keamanan siber."
+}

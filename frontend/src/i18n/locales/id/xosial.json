@@ -1,0 +1,136 @@
+{
+  "companyName": "Xosial",
+  "nav": {
+    "home": "Beranda",
+    "explore": "Jelajahi",
+    "notifications": "Notifikasi",
+    "messages": "Pesan",
+    "bookmarks": "Markah",
+    "communities": "Komunitas",
+    "premium": "Premium",
+    "profile": "Profil",
+    "post": "Kirim",
+    "postDisabledHint": "Fitur posting dinonaktifkan di lab ini — hanya ada agar sidebar terasa nyata.",
+    "logout": "Keluar"
+  },
+  "login": {
+    "heading": "Masuk ke Xosial",
+    "usernameLabel": "Username",
+    "passwordLabel": "Kata Sandi",
+    "submit": "Masuk",
+    "error": "Username atau kata sandi salah.",
+    "credentialsTitle": "Akun demo untuk lab ini",
+    "credentialsBody": "Lab ini menggunakan sesi berbasis cookie dan dua akun yang sudah disediakan agar Anda bisa memerankan kedua sisi serangan.",
+    "victimLabel": "Akun korban (victim)",
+    "attackerLabel": "Akun penyerang (attacker)"
+  },
+  "home": {
+    "title": "Beranda",
+    "composerAvatar": "🙂",
+    "composerPlaceholder": "Apa yang sedang terjadi?",
+    "composerSubmit": "Kirim",
+    "composerDisabledHint": "Fitur posting dinonaktifkan di lab ini — feed di bawah adalah konten statis.",
+    "posts": [
+      {
+        "name": "Alex Rivera",
+        "handle": "@alexr",
+        "time": "2j",
+        "text": "Baru saja men-deploy aplikasi React pertamaku ke production. Rasanya luar biasa! 🚀",
+        "replies": 12,
+        "reposts": 4,
+        "likes": 58
+      },
+      {
+        "name": "Maya Chen",
+        "handle": "@mayachen",
+        "time": "4j",
+        "text": "Kopi dulu, baru coding. Selalu. ☕",
+        "replies": 3,
+        "reposts": 1,
+        "likes": 27
+      },
+      {
+        "name": "DevOps Daily",
+        "handle": "@devopsdaily",
+        "time": "6j",
+        "text": "Pengingat: rotasi secret Anda secara berkala dan jangan pernah hardcode API key.",
+        "replies": 8,
+        "reposts": 21,
+        "likes": 140
+      },
+      {
+        "name": "Sam Okafor",
+        "handle": "@samokafor",
+        "time": "9j",
+        "text": "Hujan seharian, cuaca sempurna untuk debugging sambil ngeteh.",
+        "replies": 2,
+        "reposts": 0,
+        "likes": 15
+      },
+      {
+        "name": "Security Weekly",
+        "handle": "@secweekly",
+        "time": "12j",
+        "text": "Form tanpa token CSRF dan cookie SameSite=None saja sudah cukup bagi situs lain untuk bertindak seolah-olah dirimu. Periksa endpoint yang mengubah data.",
+        "replies": 19,
+        "reposts": 33,
+        "likes": 210
+      },
+      {
+        "name": "Priya Nair",
+        "handle": "@priyan",
+        "time": "14j",
+        "text": "Hari ini refactor alur onboarding. Kemenangan kecil tetap kemenangan. ✨",
+        "replies": 5,
+        "reposts": 2,
+        "likes": 41
+      },
+      {
+        "name": "Jonas Weber",
+        "handle": "@jweber",
+        "time": "17j",
+        "text": "Opini kontroversial: dark mode seharusnya jadi default di mana-mana, tanpa terkecuali.",
+        "replies": 31,
+        "reposts": 6,
+        "likes": 88
+      },
+      {
+        "name": "Bug Bounty Diaries",
+        "handle": "@bbdiaries",
+        "time": "20j",
+        "text": "Nemu lagi account takeover lewat CSRF hari ini karena endpoint 'ganti email' cuma percaya cookie tanpa validasi lain. Bug lama, tapi masih di mana-mana.",
+        "replies": 14,
+        "reposts": 47,
+        "likes": 302
+      },
+      {
+        "name": "Lina Marchetti",
+        "handle": "@linam",
+        "time": "1h",
+        "text": "Proyek akhir pekan: mengajari adikku cara kerja loop pakai cookie (yang bisa dimakan, bukan cookie HTTP). 🍪",
+        "replies": 6,
+        "reposts": 1,
+        "likes": 63
+      },
+      {
+        "name": "Tomás Herrera",
+        "handle": "@tomash",
+        "time": "1h",
+        "text": "Tidak ada yang mengalahkan CI pipeline hijau di Jumat sore. 🟢",
+        "replies": 4,
+        "reposts": 0,
+        "likes": 22
+      }
+    ]
+  },
+  "profile": {
+    "title": "Profil Anda",
+    "usernameLabel": "Username",
+    "emailLabel": "Email",
+    "bioLabel": "Bio",
+    "save": "Simpan perubahan",
+    "successMessage": "Profil berhasil diperbarui.",
+    "errorMessage": "Gagal memperbarui profil. Silakan coba lagi."
+  },
+  "footer": "© {{year}} Xosial. Aplikasi fiktif ini dibuat khusus untuk keperluan pelatihan keamanan siber."
+}

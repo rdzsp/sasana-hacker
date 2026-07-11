@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.publications') }}{% endblock %}
+{% block content %}
+<section class="page">
+  <h1>{{ t('publications.heading') }}</h1>
+  <p class="page-lead">{{ t('publications.lead') }}</p>
+
+  <div class="pub-list">
+    {% for pub in rows %}
+    <a class="pub-card" href="{{ url_for('publication_detail_safe' if is_safe else 'publication_detail', pub_id=pub.id) }}">
+      <span class="pub-category">{{ pub.category }}</span>
+      <h2>{{ pub.title }}</h2>
+      <p>{{ pub.summary }}</p>
+      <div class="pub-meta">
+        <span>{{ pub.author }}</span>
+        <span>{{ pub.published_date }}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

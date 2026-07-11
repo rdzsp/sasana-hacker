@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ t('webhookTest.heading') }}{% endblock %}
+{% block content %}
+<section class="page">
+  <h1>{{ t('webhookTest.heading') }}</h1>
+  <p class="page-lead">{{ t('webhookTest.lead') }}</p>
+
+  <form method="get" action="{{ url_for('webhook_test_safe' if is_safe else 'webhook_test') }}" class="hook-form">
+    <label for="url">{{ t('webhookTest.inputLabel') }}</label>
+    <div class="hook-input-row">
+      <input
+        type="text"
+        id="url"
+        name="url"
+        value="{{ url or '' }}"
+        placeholder="{{ t('webhookTest.inputPlaceholder') }}"
+        autocomplete="off"
+      >
+      <button type="submit">{{ t('webhookTest.submit') }}</button>
+    </div>
+  </form>
+
+  {% if blocked %}
+    <div class="hook-result hook-result-error">
+      <h2>{{ t('webhookTest.blockedHeading') }}</h2>
+      <p>{{ t('webhookTest.blockedMessage') }}</p>
+    </div>
+  {% elif error %}
+    <div class="hook-result hook-result-error">
+      <h2>{{ t('webhookTest.errorHeading') }}</h2>
+      <pre>{{ error }}</pre>
+    </div>
+  {% elif result %}
+    <div class="hook-result">
+      <h2>{{ t('webhookTest.resultHeading') }}</h2>
+
+      <p class="hook-field-label">{{ t('webhookTest.statusLabel') }}</p>
+      <pre>{{ result.status_code }}</pre>
+
+      <p class="hook-field-label">{{ t('webhookTest.headersLabel') }}</p>
+      <pre>{% for key, value in result.headers.items() %}{{ key }}: {{ value }}
+{% endfor %}</pre>
+
+      <p class="hook-field-label">{{ t('webhookTest.bodyLabel') }}</p>
+      <pre>{{ result.body }}</pre>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

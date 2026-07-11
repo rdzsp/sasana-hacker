@@ -1,0 +1,24 @@
+{
+  "appName": "SasanaHacker",
+  "tagline": "Pelajari kerentanan web dengan mengeksploitasinya sendiri",
+  "language": "Bahasa",
+  "goToLab": "Menuju ke lab",
+  "goToLabNamed": "Menuju ke lab {{name}}",
+  "goToSafeLab": "Menuju ke lab yang aman",
+  "vulnerableBadge": "Rentan",
+  "safeBadge": "Aman",
+  "labBadge": "Lab",
+  "comingSoon": "Segera hadir",
+  "comingSoonHint": "Lab ini belum tersedia. Silakan cek kembali nanti.",
+  "backToSasanaHacker": "Kembali ke SasanaHacker",
+  "home": "Beranda",
+  "vulnerabilityOverview": "Ringkasan kerentanan",
+  "sections": {
+    "description": "Apa Itu?",
+    "exampleImpact": "Apa Dampaknya?",
+    "recommendation": "Bagaimana Cara Mencegahnya?",
+    "exampleVulnerableCode": "Seperti Apa Kode yang Rentan?",
+    "realWorldIllustration": "Seperti Apa Contoh di Dunia Nyata?",
+    "references": "Di Mana Bisa Belajar Lebih Lanjut?"
+  }
+}

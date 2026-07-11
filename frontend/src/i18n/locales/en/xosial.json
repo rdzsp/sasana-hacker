@@ -1,0 +1,136 @@
+{
+  "companyName": "Xosial",
+  "nav": {
+    "home": "Home",
+    "explore": "Explore",
+    "notifications": "Notifications",
+    "messages": "Messages",
+    "bookmarks": "Bookmarks",
+    "communities": "Communities",
+    "premium": "Premium",
+    "profile": "Profile",
+    "post": "Post",
+    "postDisabledHint": "Posting is disabled in this lab — it only exists to make the sidebar feel real.",
+    "logout": "Log out"
+  },
+  "login": {
+    "heading": "Log in to Xosial",
+    "usernameLabel": "Username",
+    "passwordLabel": "Password",
+    "submit": "Log in",
+    "error": "Invalid username or password.",
+    "credentialsTitle": "Demo accounts for this lab",
+    "credentialsBody": "This lab uses cookie-based sessions and two pre-defined accounts so you can play both sides of the attack.",
+    "victimLabel": "Victim account",
+    "attackerLabel": "Attacker account"
+  },
+  "home": {
+    "title": "Home",
+    "composerAvatar": "🙂",
+    "composerPlaceholder": "What's happening?",
+    "composerSubmit": "Post",
+    "composerDisabledHint": "Posting is disabled in this lab — the feed below is static content.",
+    "posts": [
+      {
+        "name": "Alex Rivera",
+        "handle": "@alexr",
+        "time": "2h",
+        "text": "Just deployed my first React app to production. Feeling unstoppable! 🚀",
+        "replies": 12,
+        "reposts": 4,
+        "likes": 58
+      },
+      {
+        "name": "Maya Chen",
+        "handle": "@mayachen",
+        "time": "4h",
+        "text": "Coffee first, code second. Always. ☕",
+        "replies": 3,
+        "reposts": 1,
+        "likes": 27
+      },
+      {
+        "name": "DevOps Daily",
+        "handle": "@devopsdaily",
+        "time": "6h",
+        "text": "Reminder: rotate your secrets regularly and never hardcode API keys.",
+        "replies": 8,
+        "reposts": 21,
+        "likes": 140
+      },
+      {
+        "name": "Sam Okafor",
+        "handle": "@samokafor",
+        "time": "9h",
+        "text": "Rain all day today, perfect weather for debugging with a cup of tea.",
+        "replies": 2,
+        "reposts": 0,
+        "likes": 15
+      },
+      {
+        "name": "Security Weekly",
+        "handle": "@secweekly",
+        "time": "12h",
+        "text": "A form with no CSRF token and a SameSite=None cookie is all it takes for another site to act as you. Check your state-changing endpoints.",
+        "replies": 19,
+        "reposts": 33,
+        "likes": 210
+      },
+      {
+        "name": "Priya Nair",
+        "handle": "@priyan",
+        "time": "14h",
+        "text": "Refactored our onboarding flow today. Small wins still count. ✨",
+        "replies": 5,
+        "reposts": 2,
+        "likes": 41
+      },
+      {
+        "name": "Jonas Weber",
+        "handle": "@jweber",
+        "time": "17h",
+        "text": "Hot take: dark mode should be the default everywhere, no exceptions.",
+        "replies": 31,
+        "reposts": 6,
+        "likes": 88
+      },
+      {
+        "name": "Bug Bounty Diaries",
+        "handle": "@bbdiaries",
+        "time": "20h",
+        "text": "Found another account-takeover-via-CSRF today because a 'change email' endpoint trusted a cookie and nothing else. Old bug, still everywhere.",
+        "replies": 14,
+        "reposts": 47,
+        "likes": 302
+      },
+      {
+        "name": "Lina Marchetti",
+        "handle": "@linam",
+        "time": "1d",
+        "text": "Weekend project: teaching my little sister how loops work using cookies (the edible kind, not HTTP ones). 🍪",
+        "replies": 6,
+        "reposts": 1,
+        "likes": 63
+      },
+      {
+        "name": "Tomás Herrera",
+        "handle": "@tomash",
+        "time": "1d",
+        "text": "Nothing like a green CI pipeline on a Friday afternoon. 🟢",
+        "replies": 4,
+        "reposts": 0,
+        "likes": 22
+      }
+    ]
+  },
+  "profile": {
+    "title": "Your Profile",
+    "usernameLabel": "Username",
+    "emailLabel": "Email",
+    "bioLabel": "Bio",
+    "save": "Save changes",
+    "successMessage": "Profile updated.",
+    "errorMessage": "Failed to update profile. Please try again."
+  },
+  "footer": "© {{year}} Xosial. This is a fictional app created for security training purposes only."
+}

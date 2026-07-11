@@ -1,0 +1,23 @@
+{
+  "categories": {
+    "clientSide": "Client Side",
+    "injectionAttacks": "Injection Attacks"
+  },
+  "items": {
+    "htmlInjection": "HTML Injection",
+    "openRedirect": "Open Redirect",
+    "reflectedXss": "Reflected XSS",
+    "storedXss": "Stored XSS",
+    "domXss": "DOM XSS",
+    "blindXss": "Blind XSS",
+    "cspPlayground": "CSP Playground",
+    "csrf": "CSRF",
+    "sqlInjection": "SQL Injection",
+    "blindSqlInjection": "Blind SQL Injection",
+    "ssti": "SSTI",
+    "commandInjection": "Command Injection",
+    "ssrf": "SSRF"
+  },
+  "noItemsYet": "No modules yet",
+  "attackersPlayground": "Attacker's Playground"
+}

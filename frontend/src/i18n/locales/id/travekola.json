@@ -1,0 +1,43 @@
+{
+  "appName": "Travekola",
+  "dashboard": {
+    "title": "Rencanakan perjalanan berikutnya",
+    "hint": "Catatan: hanya satu dari kartu trip di bawah ini yang benar-benar bisa diklik — coba klik-klik untuk menemukannya.",
+    "trips": [
+      "Bromo Sunrise Trekking",
+      "Bali Beach Getaway",
+      "Raja Ampat Diving Adventure",
+      "Yogyakarta Heritage Tour",
+      "Lombok Island Hopping",
+      "Tokyo City Lights",
+      "Bandung Weekend Escape",
+      "Labuan Bajo Komodo Tour"
+    ]
+  },
+  "trip": {
+    "descriptionLabel": "Tentang trip ini",
+    "description": "Itinerary trekking 3 hari 2 malam untuk menyaksikan sunrise di titik pandang Gunung Bromo, dilanjutkan tur jeep melintasi lautan pasir.",
+    "itineraryTitle": "Itinerary",
+    "itinerary": [
+      { "day": "Hari 1", "text": "Tiba di Malang, transfer ke Cemoro Lawang, istirahat semalam." },
+      { "day": "Hari 2", "text": "Bangun pukul 3 pagi menuju titik pandang sunrise, lalu tur jeep melintasi lautan pasir dan Savana." },
+      { "day": "Hari 3", "text": "Waktu santai di pagi hari, transfer kembali ke Malang untuk kepulangan." }
+    ],
+    "save": "Simpan",
+    "duplicate": "Duplikat",
+    "downloadPdf": "Unduh PDF",
+    "share": "Bagikan Trip",
+    "sharedByPrefix": "Trip disusun oleh",
+    "sharedByFallback": "Bagikan trip ini biar teman tahu siapa yang menyusunnya!",
+    "shareModal": {
+      "heading": "Bagikan trip ini",
+      "namePlaceholder": "Nama kamu",
+      "generate": "Buat link",
+      "linkLabel": "Link untuk dibagikan",
+      "copy": "Salin",
+      "copied": "Tersalin!",
+      "close": "Tutup"
+    }
+  },
+  "footer": "© {{year}} Travekola. Aplikasi fiktif ini dibuat khusus untuk keperluan pelatihan keamanan siber."
+}

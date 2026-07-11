@@ -1,0 +1,21 @@
+import { Link, Outlet } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+
+export default function TwiderLayout() {
+  const { t: tCommon } = useTranslation('common')
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <div className="flex items-center justify-between bg-neutral-900/80 px-4 py-1.5 text-xs text-neutral-300">
+        <span>SasanaHacker Lab &middot; Open Redirect</span>
+        <Link to="/vulnerabilities/client-side/open-redirect" className="underline hover:text-white">
+          {tCommon('backToSasanaHacker')}
+        </Link>
+      </div>
+
+      <main className="flex-1">
+        <Outlet />
+      </main>
+    </div>
+  )
+}

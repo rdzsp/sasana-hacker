@@ -1,0 +1,50 @@
+{
+  "companyName": "MyRebuplik",
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "search": "Search",
+    "contact": "Contact Us"
+  },
+  "home": {
+    "heroTitle": "MyRebuplik — Where Citizens' Voices Are Heard",
+    "heroSubtitle": "A community news and civic aspiration platform for every neighborhood.",
+    "ctaSearch": "Search our news archive"
+  },
+  "about": {
+    "title": "About MyRebuplik",
+    "body": "MyRebuplik is a community platform where citizens can read local news, share civic aspirations, and discuss issues that matter to their neighborhoods. This is a fictional company created for security training purposes only."
+  },
+  "search": {
+    "title": "Search News",
+    "placeholder": "Search news by keyword...",
+    "button": "Search",
+    "resultsFor": "Showing results for",
+    "noResults": "No articles matched your search.",
+    "resultCount": "{{count}} article(s) found"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "body": "Have a question or found an issue? Reach out to our team.",
+    "emailLabel": "Email"
+  },
+  "cspSettings": {
+    "title": "CSP Settings",
+    "intro": "Configure the Content-Security-Policy for the whole MyRebuplik site. Changes only take effect after you click Apply — just like deploying a real config change.",
+    "presetStrict": "Strict (recommended)",
+    "presetVulnerable": "Vulnerable (common misconfig)",
+    "presetNone": "No CSP",
+    "disableCsp": "Disable CSP entirely",
+    "allowUnsafeInline": "Allow 'unsafe-inline' in script-src",
+    "allowUnsafeEval": "Allow 'unsafe-eval' in script-src",
+    "wildcardScriptSrc": "Use wildcard (*) instead of 'self' in script-src",
+    "policyLabel": "Policy to deploy",
+    "noPolicyText": "(no CSP applied)",
+    "editableHint": "You can also edit the policy directly here — it's deployed exactly as typed.",
+    "resetToBuilder": "Reset to builder value",
+    "apply": "Apply",
+    "applyNote": "Applying reloads the site so the new policy takes effect from a fresh page load, just like a real deployment.",
+    "appliedNote": "Deployed. Reloading..."
+  },
+  "footer": "© {{year}} MyRebuplik. This is a fictional company created for security training purposes only."
+}

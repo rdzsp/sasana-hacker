@@ -1,0 +1,58 @@
+{
+  "companyName": "Teklom",
+  "companyTagline": "Connecting Indonesia, Every Second",
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "news": "News",
+    "search": "Search",
+    "contact": "Contact Us"
+  },
+  "home": {
+    "heroTitle": "Teklom — Connecting Indonesia, Every Second",
+    "heroSubtitle": "Nationwide 4G/5G network, home internet, and enterprise connectivity solutions.",
+    "ctaNews": "Read the latest news",
+    "ctaSearch": "Search our news archive",
+    "highlightsTitle": "Why choose Teklom?",
+    "highlight1Title": "Nationwide coverage",
+    "highlight1Body": "Reaching over 500 cities and districts across Indonesia.",
+    "highlight2Title": "5G ready",
+    "highlight2Body": "Rolling out 5G in major metropolitan areas since 2024.",
+    "highlight3Title": "24/7 support",
+    "highlight3Body": "Customer care available around the clock."
+  },
+  "about": {
+    "title": "About Teklom",
+    "body": "Founded in 2001, Teklom is one of Indonesia's leading telecommunications providers, delivering mobile, fixed broadband, and enterprise connectivity to over 40 million customers nationwide. Our mission is to keep every Indonesian connected — from the busiest cities to the most remote islands — through reliable networks and innovative digital services.",
+    "missionTitle": "Our Mission",
+    "missionBody": "To empower communities and businesses across the archipelago with accessible, affordable, and reliable connectivity.",
+    "visionTitle": "Our Vision",
+    "visionBody": "To be Southeast Asia's most trusted digital connectivity partner by 2030."
+  },
+  "news": {
+    "title": "Latest News",
+    "empty": "No news articles available at the moment.",
+    "readMore": "Read more",
+    "loading": "Loading news...",
+    "error": "Failed to load news. Please try again later."
+  },
+  "search": {
+    "title": "Search News",
+    "placeholder": "Search news by keyword...",
+    "button": "Search",
+    "resultsFor": "Showing results for",
+    "noResults": "No articles matched your search.",
+    "resultCount": "{{count}} article(s) found",
+    "loading": "Searching..."
+  },
+  "contact": {
+    "title": "Contact Us",
+    "body": "Have a question or need support? Reach out to our team.",
+    "emailLabel": "Email",
+    "addressLabel": "Head Office",
+    "address": "Jl. Jenderal Sudirman Kav. 52-53, Jakarta Selatan, Indonesia",
+    "phoneLabel": "Customer Care",
+    "phone": "0800-1-TEKLOM (0800-1-835566)"
+  },
+  "footer": "© {{year}} Teklom. This is a fictional company created for security training purposes only."
+}

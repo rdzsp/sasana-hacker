@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.publications') }}{% endblock %}
+{% block content %}
+<section class="page">
+  <p class="breadcrumb"><a href="{{ url_for('publications') }}">{{ t('detail.back') }}</a></p>
+
+  {% if row %}
+    <article class="pub-detail">
+      <span class="pub-category">{{ row.category }}</span>
+      <h1>{{ row.title }}</h1>
+      <div class="pub-meta">
+        <span>{{ row.author }}</span>
+        <span>{{ row.published_date }}</span>
+      </div>
+      <p class="pub-summary">{{ row.summary }}</p>
+      <div class="pub-body">{{ row.body }}</div>
+    </article>
+  {% else %}
+    {#
+      Intentionally the *only* other possible response: whether pub_id
+      pointed at nothing, or the query above raised a DB exception (bad
+      syntax, wrong UNION column count, etc.), the visitor sees this exact
+      same generic message either way — no distinguishing detail at all.
+    #}
+    <p>{{ t('detail.notFound', id=pub_id) }}</p>
+  {% endif %}
+</section>
+{% endblock %}

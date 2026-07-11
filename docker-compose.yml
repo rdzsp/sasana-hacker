@@ -1,0 +1,95 @@
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=risetama
+      - MYSQL_DATABASE=risetama
+      - MYSQL_USER=risetama
+      - MYSQL_PASSWORD=risetama
+    volumes:
+      - ./sqli-lab/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  sqli-lab:
+    build: ./sqli-lab
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MYSQL_HOST=mysql
+      - MYSQL_USER=risetama
+      - MYSQL_PASSWORD=risetama
+      - MYSQL_DATABASE=risetama
+    depends_on:
+      - mysql
+
+  mysql-blind:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=advokatama
+      - MYSQL_DATABASE=advokatama
+      - MYSQL_USER=advokatama
+      - MYSQL_PASSWORD=advokatama
+    volumes:
+      - ./blind-sqli-lab/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  blind-sqli-lab:
+    build: ./blind-sqli-lab
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MYSQL_HOST=mysql-blind
+      - MYSQL_USER=advokatama
+      - MYSQL_PASSWORD=advokatama
+      - MYSQL_DATABASE=advokatama
+    depends_on:
+      - mysql-blind
+
+  command-injection-lab:
+    build: ./command-injection-lab
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  ssrf-metadata:
+    build: ./ssrf-metadata
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  ssrf-lab:
+    build: ./ssrf-lab
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      - ssrf-metadata
+
+  listener:
+    build: ./listener
+    restart: unless-stopped
+    ports:
+      - "9000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+      - sqli-lab
+      - blind-sqli-lab
+      - command-injection-lab
+      - ssrf-lab
+      - listener

@@ -1,0 +1,50 @@
+{
+  "companyName": "Binzet",
+  "nav": {
+    "home": "Home",
+    "news": "News",
+    "search": "Search",
+    "profile": "Profile",
+    "logout": "Log out"
+  },
+  "loggedInAs": "Logged in as",
+  "login": {
+    "heading": "Log in to Binzet",
+    "usernameLabel": "Username",
+    "passwordLabel": "Password",
+    "submit": "Log in",
+    "error": "Invalid username or password.",
+    "credentialsTitle": "Demo accounts for this lab",
+    "credentialsBody": "This lab uses cookie-based sessions and two pre-defined accounts so you can play both sides of the attack.",
+    "victimLabel": "Victim account",
+    "attackerLabel": "Attacker account"
+  },
+  "home": {
+    "heroTitle": "Binzet — Where Creators and Communities Connect",
+    "heroSubtitle": "Marketplace, payments, and social tools for the modern digital creator.",
+    "ctaNews": "Read the latest news",
+    "ctaSearch": "Search our news archive"
+  },
+  "news": {
+    "title": "Latest News",
+    "empty": "No news articles available at the moment.",
+    "readMore": "Read more",
+    "loading": "Loading news...",
+    "error": "Failed to load news. Please try again later."
+  },
+  "search": {
+    "title": "Search News",
+    "placeholder": "Search news by keyword...",
+    "button": "Search",
+    "resultsFor": "Showing results for",
+    "noResults": "No articles matched your search.",
+    "resultCount": "{{count}} article(s) found",
+    "loading": "Searching..."
+  },
+  "profile": {
+    "title": "Your Profile",
+    "usernameLabel": "Username",
+    "emailLabel": "Email"
+  },
+  "footer": "© {{year}} Binzet. This is a fictional company created for security training purposes only."
+}

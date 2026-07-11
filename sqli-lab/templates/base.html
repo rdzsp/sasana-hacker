@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Risetama{% endblock %} &middot; Risetama Research &amp; Consulting</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="sasanahacker-bar">
+    <span>{{ t('bar.label') }}{{ ' (Safe)' if is_safe else '' }}</span>
+    <a href="/vulnerabilities/injection-attacks/sql-injection">{{ t('bar.back') }}</a>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="brand-mark">R</span>
+        <span class="brand-name">Risetama</span>
+      </a>
+      <nav class="main-nav">
+        <a href="{{ url_for('home') }}">{{ t('nav.home') }}</a>
+        <a href="{{ url_for('about') }}">{{ t('nav.about') }}</a>
+        <a href="{{ url_for('publications') }}">{{ t('nav.publications') }}</a>
+        <a href="{{ url_for('contact') }}">{{ t('nav.contact') }}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>{{ t('footer', year=current_year) }}</p>
+  </footer>
+</body>
+</html>

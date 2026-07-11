@@ -1,0 +1,50 @@
+{
+  "companyName": "Binzet",
+  "nav": {
+    "home": "Beranda",
+    "news": "Berita",
+    "search": "Cari",
+    "profile": "Profil",
+    "logout": "Keluar"
+  },
+  "loggedInAs": "Masuk sebagai",
+  "login": {
+    "heading": "Masuk ke Binzet",
+    "usernameLabel": "Username",
+    "passwordLabel": "Kata Sandi",
+    "submit": "Masuk",
+    "error": "Username atau kata sandi salah.",
+    "credentialsTitle": "Akun demo untuk lab ini",
+    "credentialsBody": "Lab ini menggunakan sesi berbasis cookie dan dua akun yang sudah disediakan agar Anda bisa memerankan kedua sisi serangan.",
+    "victimLabel": "Akun korban (victim)",
+    "attackerLabel": "Akun penyerang (attacker)"
+  },
+  "home": {
+    "heroTitle": "Binzet — Tempat Kreator dan Komunitas Terhubung",
+    "heroSubtitle": "Marketplace, pembayaran, dan alat sosial untuk kreator digital masa kini.",
+    "ctaNews": "Baca berita terbaru",
+    "ctaSearch": "Cari arsip berita kami"
+  },
+  "news": {
+    "title": "Berita Terbaru",
+    "empty": "Belum ada berita saat ini.",
+    "readMore": "Baca selengkapnya",
+    "loading": "Memuat berita...",
+    "error": "Gagal memuat berita. Silakan coba lagi nanti."
+  },
+  "search": {
+    "title": "Cari Berita",
+    "placeholder": "Cari berita berdasarkan kata kunci...",
+    "button": "Cari",
+    "resultsFor": "Menampilkan hasil untuk",
+    "noResults": "Tidak ada artikel yang cocok dengan pencarian Anda.",
+    "resultCount": "{{count}} artikel ditemukan",
+    "loading": "Mencari..."
+  },
+  "profile": {
+    "title": "Profil Anda",
+    "usernameLabel": "Username",
+    "emailLabel": "Email"
+  },
+  "footer": "© {{year}} Binzet. Perusahaan fiktif ini dibuat khusus untuk keperluan pelatihan keamanan siber."
+}

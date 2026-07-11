@@ -1,0 +1,62 @@
+{
+  "companyName": "Jodohin",
+  "nav": {
+    "logout": "Keluar"
+  },
+  "login": {
+    "heading": "Masuk ke Jodohin",
+    "usernameLabel": "Username",
+    "passwordLabel": "Kata Sandi",
+    "submit": "Masuk",
+    "error": "Username atau kata sandi salah.",
+    "credentialsTitle": "Akun demo untuk lab ini",
+    "credentialsBody": "Lab ini menggunakan sesi berbasis cookie dan dua akun yang sudah disediakan agar Anda bisa memerankan kedua sisi serangan.",
+    "victimLabel": "Akun korban (victim)",
+    "attackerLabel": "Akun penyerang (attacker)",
+    "howToTitle": "Coba sendiri",
+    "howToBody": "Profil victim dimulai dalam keadaan privat. Masuk sebagai attacker di tab lain lalu cari \"victim\" — tidak ada yang muncul. Setelah itu, saat masih masuk sebagai victim, picu request GET biasa ke /api/labs/csrf/jodohin/profile/visibility?visibility=public (bisa lewat link, tag gambar, atau redirect window.location — itulah bug-nya). Cari \"victim\" lagi sebagai attacker: sekarang profilnya terlihat."
+  },
+  "home": {
+    "visibilityLabel": "Visibilitas profil",
+    "visibilityPublicBadge": "Publik",
+    "visibilityPrivateBadge": "Privat",
+    "visibilityPublicHint": "Profilmu terlihat oleh semua orang di sekitar.",
+    "visibilityPrivateHint": "Profilmu disembunyikan dari semua orang di sekitar.",
+    "makePublic": "Jadikan publik",
+    "makePrivate": "Jadikan privat",
+    "toggleError": "Gagal memperbarui visibilitas. Silakan coba lagi.",
+    "lookupTitle": "Cari profil",
+    "lookupHint": "Cari profil pengguna lain berdasarkan username — profil yang privat tidak akan muncul di sini, seolah-olah tidak ada.",
+    "lookupPlaceholder": "Masukkan username, misalnya victim",
+    "lookupSubmit": "Cari",
+    "lookupNotFound": "Tidak ada profil dengan username tersebut — mungkin tidak ada, atau memang privat.",
+    "nearbyTitle": "Profil di sekitarmu",
+    "nearbyProfiles": [
+      {
+        "name": "Dinda",
+        "age": 26,
+        "distance": "2 km dari kamu",
+        "bio": "Suka tanaman, hiking di akhir pekan, masih bingung mau brunch di mana."
+      },
+      {
+        "name": "Rafi",
+        "age": 29,
+        "distance": "5 km dari kamu",
+        "bio": "Backend engineer di hari kerja, barista amatir di akhir pekan."
+      },
+      {
+        "name": "Salsa",
+        "age": 24,
+        "distance": "1 km dari kamu",
+        "bio": "Bisa ngomongin drama Korea dan kucing seharian."
+      },
+      {
+        "name": "Bimo",
+        "age": 31,
+        "distance": "8 km dari kamu",
+        "bio": "Nyari teman perjalanan buat road trip akhir pekan."
+      }
+    ]
+  },
+  "footer": "© {{year}} Jodohin. Aplikasi fiktif ini dibuat khusus untuk keperluan pelatihan keamanan siber."
+}

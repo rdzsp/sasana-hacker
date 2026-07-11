@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.inbox') }}{% endblock %}
+{% block content %}
+<section class="page">
+  <h1>{{ t('inbox.heading') }}</h1>
+  <p class="page-lead">{{ t('inbox.lead') }}</p>
+
+  <ul class="inbox-list">
+    {% for i in range(1, 6) %}
+      <li class="inbox-item{{ ' inbox-item-unread' if i <= 2 else '' }}">
+        <span class="inbox-sender">{{ t('inbox.messages.' ~ i ~ '.sender') }}</span>
+        <span class="inbox-subject">{{ t('inbox.messages.' ~ i ~ '.subject') }}</span>
+        <span class="inbox-time">{{ t('inbox.messages.' ~ i ~ '.time') }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

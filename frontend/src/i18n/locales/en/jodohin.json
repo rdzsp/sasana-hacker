@@ -1,0 +1,62 @@
+{
+  "companyName": "Jodohin",
+  "nav": {
+    "logout": "Log out"
+  },
+  "login": {
+    "heading": "Log in to Jodohin",
+    "usernameLabel": "Username",
+    "passwordLabel": "Password",
+    "submit": "Log in",
+    "error": "Invalid username or password.",
+    "credentialsTitle": "Demo accounts for this lab",
+    "credentialsBody": "This lab uses cookie-based sessions and two pre-defined accounts so you can play both sides of the attack.",
+    "victimLabel": "Victim account",
+    "attackerLabel": "Attacker account",
+    "howToTitle": "Try it yourself",
+    "howToBody": "victim's profile starts private. Log in as attacker in another tab and look up \"victim\" — nothing shows up. Then, while logged in as victim, trigger a plain GET to /api/labs/csrf/jodohin/profile/visibility?visibility=public (a link, an image tag, or window.location redirect all work — that's the bug). Look up \"victim\" again as attacker: now visible."
+  },
+  "home": {
+    "visibilityLabel": "Profile visibility",
+    "visibilityPublicBadge": "Public",
+    "visibilityPrivateBadge": "Private",
+    "visibilityPublicHint": "Your profile is visible to everyone browsing nearby.",
+    "visibilityPrivateHint": "Your profile is hidden from everyone browsing nearby.",
+    "makePublic": "Make public",
+    "makePrivate": "Make private",
+    "toggleError": "Failed to update visibility. Please try again.",
+    "lookupTitle": "Look up a profile",
+    "lookupHint": "Search another user's profile by username — private profiles won't show up here, same as if they didn't exist.",
+    "lookupPlaceholder": "Enter a username, e.g. victim",
+    "lookupSubmit": "Look up",
+    "lookupNotFound": "No profile found with that username — it may not exist, or it's private.",
+    "nearbyTitle": "Nearby profiles",
+    "nearbyProfiles": [
+      {
+        "name": "Dinda",
+        "age": 26,
+        "distance": "2 km away",
+        "bio": "Plant mom, weekend hiker, still deciding on brunch spots."
+      },
+      {
+        "name": "Rafi",
+        "age": 29,
+        "distance": "5 km away",
+        "bio": "Backend engineer by day, amateur barista by weekend."
+      },
+      {
+        "name": "Salsa",
+        "age": 24,
+        "distance": "1 km away",
+        "bio": "Will talk your ear off about K-dramas and cats."
+      },
+      {
+        "name": "Bimo",
+        "age": 31,
+        "distance": "8 km away",
+        "bio": "Looking for a co-pilot for weekend road trips."
+      }
+    ]
+  },
+  "footer": "© {{year}} Jodohin. This is a fictional app created for security training purposes only."
+}

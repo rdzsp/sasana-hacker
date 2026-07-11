@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.about') }}{% endblock %}
+{% block content %}
+<section class="page">
+  <h1>{{ t('about.heading') }}</h1>
+  <p>{{ t('about.p1') }}</p>
+  <p>{{ t('about.p2') }}</p>
+
+  <h2>{{ t('about.approachHeading') }}</h2>
+  <ul>
+    <li>{{ t('about.approach1') }}</li>
+    <li>{{ t('about.approach2') }}</li>
+    <li>{{ t('about.approach3') }}</li>
+  </ul>
+</section>
+{% endblock %}

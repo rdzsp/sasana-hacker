@@ -1,0 +1,24 @@
+{
+  "appName": "SasanaHacker",
+  "tagline": "Learn web vulnerabilities by breaking them yourself",
+  "language": "Language",
+  "goToLab": "Go to the lab",
+  "goToLabNamed": "Go to the {{name}} lab",
+  "goToSafeLab": "Go to the safe lab",
+  "vulnerableBadge": "Vulnerable",
+  "safeBadge": "Safe",
+  "labBadge": "Lab",
+  "comingSoon": "Coming soon",
+  "comingSoonHint": "This lab hasn't been built yet. Check back later.",
+  "backToSasanaHacker": "Back to SasanaHacker",
+  "home": "Home",
+  "vulnerabilityOverview": "Vulnerability overview",
+  "sections": {
+    "description": "What Is It?",
+    "exampleImpact": "What's the Impact?",
+    "recommendation": "How Do You Prevent It?",
+    "exampleVulnerableCode": "What Does Vulnerable Code Look Like?",
+    "realWorldIllustration": "What Does It Look Like in the Real World?",
+    "references": "Where Can You Learn More?"
+  }
+}
