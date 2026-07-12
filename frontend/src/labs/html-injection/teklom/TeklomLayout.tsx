@@ -7,6 +7,10 @@ import { resolveLabBase } from '../../../utils/labBase'
 // script-src, so an injected <script> tag or inline event handler (e.g.
 // onerror=...) cannot execute. Raw tags like <b>, <img>, <iframe> still
 // render — this lab demonstrates HTML Injection only, not full XSS.
+// frame-src is intentionally left permissive (default-src would otherwise
+// restrict nested browsing contexts to 'self') so an injected <iframe
+// src="https://...">  pointing off-site still renders, for demonstrating
+// off-domain framing/phishing payloads.
 // Note: frame-ancestors is intentionally omitted — browsers ignore it when
 // delivered via <meta>; it only takes effect as a real HTTP response header.
 const TEKLOM_CSP =
@@ -14,6 +18,7 @@ const TEKLOM_CSP =
   "script-src 'self'; " +
   "style-src 'self' 'unsafe-inline'; " +
   "img-src 'self' data:; " +
+  "frame-src *; " +
   "connect-src 'self'; " +
   "object-src 'none'; " +
   "base-uri 'self'"

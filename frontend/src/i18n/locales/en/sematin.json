@@ -1,0 +1,56 @@
+{
+  "appName": "Sematin",
+  "loggedInAs": "Logged in as",
+  "nav": {
+    "profile": "Profile",
+    "logout": "Log out"
+  },
+  "login": {
+    "heading": "Log in to Sematin",
+    "usernameLabel": "Username",
+    "passwordLabel": "Password",
+    "submit": "Log in",
+    "error": "Invalid username or password.",
+    "credentialsTitle": "Demo accounts for this lab",
+    "credentialsBody": "This lab uses cookie-based sessions and two pre-defined accounts so you can play both sides of the attack.",
+    "victimLabel": "Victim account",
+    "attackerLabel": "Attacker account"
+  },
+  "feed": {
+    "title": "Explore ideas",
+    "hint": "Note: only one of the pins below is actually clickable — try clicking around the board to find it.",
+    "pins": [
+      "Minimalist home office setup",
+      "Weekend brunch inspiration",
+      "Cyberpunk city artwork",
+      "Cozy autumn reading corner",
+      "Modern living room palette",
+      "Hand-lettering practice sheet",
+      "Succulent garden layout",
+      "Retro travel poster set"
+    ]
+  },
+  "pin": {
+    "descriptionLabel": "Description",
+    "description": "A little inspiration board pin, saved for later. Scroll down to see what others are saying about it.",
+    "like": "Like",
+    "comment": "Comment",
+    "report": "Report",
+    "commentsTitle": "Comments",
+    "commentPlaceholder": "Add a comment...",
+    "commentSubmit": "Post",
+    "noComments": "No comments yet. Be the first to comment!",
+    "loading": "Loading..."
+  },
+  "profile": {
+    "title": "Your Profile",
+    "hint": "Saved with a PUT request that has no anti-CSRF token — see if a comment payload can trigger it for you.",
+    "usernameLabel": "Username",
+    "fullNameLabel": "Full name",
+    "bioLabel": "Bio",
+    "save": "Save changes",
+    "successMessage": "Profile updated.",
+    "errorMessage": "Failed to update profile. Please try again."
+  },
+  "footer": "© {{year}} Sematin. This is a fictional app created for security training purposes only."
+}

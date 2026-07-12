@@ -9,6 +9,7 @@ import requests
 from flask import (
     Flask,
     abort,
+    jsonify,
     redirect,
     render_template,
     request,
@@ -163,6 +164,13 @@ def login():
 def logout():
     session.pop("user_id", None)
     return redirect(url_for("home"))
+
+
+@app.route("/reset", methods=["POST"])
+def reset():
+    db.reset_db()
+    session.clear()
+    return jsonify({"status": "reset"})
 
 
 @app.route("/inbox")

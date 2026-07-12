@@ -66,3 +66,18 @@ def update_webhook_url(user_id: int, webhook_url: str) -> None:
         conn.commit()
     finally:
         conn.close()
+
+
+def reset_db() -> None:
+    # The webhook URL (settings/webhook) is the only thing a visitor can
+    # actually mutate in this lab, so wipe the table -- including the
+    # autoincrement counter, so the demo user comes back with the same
+    # id=1 it started with -- and reseed it fresh.
+    conn = get_connection()
+    try:
+        conn.execute("DELETE FROM users")
+        conn.execute("DELETE FROM sqlite_sequence WHERE name = 'users'")
+        conn.commit()
+    finally:
+        conn.close()
+    init_db()

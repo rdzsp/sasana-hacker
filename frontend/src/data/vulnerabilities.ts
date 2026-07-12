@@ -62,7 +62,6 @@ export const vulnerabilities: VulnEntry[] = [
     labRoute: '/labs/reflected-xss/binzet/login',
     safeLabRoute: '/labs-safe/reflected-xss/binzet/login',
     labName: 'Binzet',
-    extraLabs: [{ name: 'Lokerin', route: '/labs/reflected-xss/lokerin/login' }],
   },
   {
     slug: 'stored-xss',
@@ -71,6 +70,8 @@ export const vulnerabilities: VulnEntry[] = [
     hasLab: true,
     labRoute: '/labs/stored-xss/pirentest/login',
     safeLabRoute: '/labs-safe/stored-xss/pirentest/login',
+    labName: 'Pirentest',
+    extraLabs: [{ name: 'Sematin', route: '/labs/stored-xss/sematin/login' }],
   },
   {
     slug: 'dom-xss',

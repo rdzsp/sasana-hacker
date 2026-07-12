@@ -1,7 +1,7 @@
 import secrets
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Cookie, Depends, HTTPException, Response
+from fastapi import APIRouter, Cookie, Depends, HTTPException, Request, Response
 from sqlalchemy.orm import Session
 
 from .. import ulasin_schemas as schemas
@@ -92,9 +92,9 @@ def list_reviews(
 
 
 @router.post("/products/{product_id}/reviews", response_model=schemas.ReviewOut)
-def create_review(
+async def create_review(
     product_id: str,
-    payload: schemas.ReviewCreate,
+    request: Request,
     db: Session = Depends(get_db),
     user: UlasinUser = Depends(get_current_user),
 ):
@@ -106,10 +106,31 @@ def create_review(
     # and inline event handlers in a review are blocked from executing —
     # only raw markup injection (<b>, <img>, <iframe>, fake review cards,
     # ...) is demonstrated here.
+    #
+    # Also intentionally missing: any Content-Type enforcement. The React
+    # frontend always posts application/json, but this handler happily
+    # accepts application/x-www-form-urlencoded (body=<payload>) too — which
+    # is what lets a plain, JS-free, auto-submitting HTML <form> on an
+    # attacker-controlled page post a review as the victim (CSRF), since the
+    # session cookie is SameSite=Lax and rides along with the top-level POST.
+    content_type = request.headers.get("content-type", "")
+    if content_type.split(";")[0].strip() in (
+        "application/x-www-form-urlencoded",
+        "multipart/form-data",
+    ):
+        form = await request.form()
+        body = form.get("body")
+    else:
+        data = await request.json()
+        body = data.get("body")
+
+    if not isinstance(body, str) or not body:
+        raise HTTPException(status_code=422, detail="body is required")
+
     review = UlasinReview(
         product_id=product_id,
         reviewer_name=user.username,
-        body=payload.body,
+        body=body,
         created_at=datetime.now(timezone.utc).isoformat(),
     )
     db.add(review)

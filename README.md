@@ -137,13 +137,38 @@ that without Docker Compose there's no `ssrf-metadata` container to reach —
 that half of the lab (the internal "cloud metadata" target) only works when
 running through `docker compose up --build`.
 
+## Resetting lab data
+
+The navbar's "Reset Labs" button (confirm in the modal that pops up) puts
+every lab back to its freshly-seeded state without restarting any
+containers. It calls two endpoints:
+
+- `POST /api/reset` on the main backend — drops, recreates, and reseeds
+  every SQLite-backed lab it owns in one call (see `LAB_DATABASES` in
+  `backend/app/main.py`). This also wipes each lab's `*_sessions` table, so
+  anyone logged into a lab gets signed out and has to log back in with the
+  reseeded demo accounts.
+- `POST /labs/ssrf/alurin/reset` on `ssrf-lab` — resets the one bit of
+  mutable state that lab has (the webhook URL setting) back to its seeded
+  demo user.
+
+The read-only monoliths (SQL Injection, Blind SQL Injection, Command
+Injection) aren't touched by either call — they have no mutable state to
+reset in the first place. Adding a new SQLite-backed lab to the main backend
+only requires adding it to `LAB_DATABASES`; it's then covered by both
+startup seeding and the reset button automatically.
+
 ## Content
 
 - **Client Side**
-  - HTML Injection — fake telecom site "Teklom" (`/labs/html-injection/teklom`), vulnerable news search, strict CSP
+  - HTML Injection — two labs demonstrating different delivery mechanisms of the same bug:
+    - fake telecom site "Teklom" (`/labs/html-injection/teklom`) — reflected HTML injection in the news search box, with a strict CSP (`script-src 'self'`, no `unsafe-inline`) that blocks `<script>`/inline-handler execution, so only markup injection is demonstrated
+    - review site "Ulasin" (`/labs/html-injection/ulasin`) — same strict-CSP constraint, but stored: a product review is saved verbatim and rendered to every visitor of that product page. The review endpoint also accepts `application/x-www-form-urlencoded` bodies, not just the SPA's own JSON, so a bare, JS-free auto-submitting HTML `<form>` on an attacker-controlled page can post a review as the victim (CSRF) — the session cookie is SameSite=Lax and rides along with the top-level POST
   - Open Redirect — fake social app "Twider" (`/labs/open-redirect/twider`), login `?next=` redirect
   - Reflected XSS — fake social app "Binzet" (`/labs/reflected-xss/binzet`), cookie session, no CSP
-  - Stored XSS — Pinterest-style "Pirentest" (`/labs/stored-xss/pirentest`), vulnerable comment thread
+  - Stored XSS — two labs on the same vulnerable comment-thread sink, with a different chained impact:
+    - Pinterest-style "Pirentest" (`/labs/stored-xss/pirentest`) — session cookie is `httponly=False`, so the classic payload here exfiltrates `document.cookie`
+    - Pinterest-style "Sematin" (`/labs/stored-xss/sematin`) — identical comment-thread sink, but the session cookie is `httponly` + `secure` this time (cookie theft is off the table), and a `PUT /profile` endpoint has no anti-CSRF token, so the payload instead chains into a same-origin `fetch()` that silently overwrites the victim's profile — showing Stored XSS is still a full account-takeover primitive even when the cookie itself can't be read
   - DOM XSS — travel app "Travekola" (`/labs/dom-xss/travekola`), no backend, reads `location.hash`
   - Blind XSS — helpdesk "Tiketin" (`/labs/blind-xss/tiketin`), customer view escaped, admin view unsanitized
   - CSP Playground — fake company "MyRebuplik" (`/labs/csp-playground/myrebuplik`), configurable CSP via a floating settings widget
@@ -161,7 +186,8 @@ running through `docker compose up --build`.
 Sidebar categories and lab wiring live in `frontend/src/data/vulnerabilities.ts` —
 add a new entry there (plus i18n copy in `frontend/src/i18n/locales/*/vulns.json`)
 to introduce a new topic or lab. A category can list more than one lab for the
-same topic via the `extraLabs` field (see the CSRF entry), which renders as
+same topic via the `extraLabs` field (see the HTML Injection, Stored XSS, or
+CSRF entries), which renders as
 extra "Go to the &lt;name&gt; lab" buttons alongside the primary one. The
 Attacker's Playground button is wired separately in
 `frontend/src/components/Sidebar.tsx`, since it isn't tied to any single

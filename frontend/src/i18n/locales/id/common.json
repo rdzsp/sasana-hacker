@@ -13,6 +13,16 @@
   "backToSasanaHacker": "Kembali ke SasanaHacker",
   "home": "Beranda",
   "vulnerabilityOverview": "Ringkasan kerentanan",
+  "resetLabs": {
+    "button": "Reset Labs",
+    "resetting": "Mereset…",
+    "confirmTitle": "Reset semua lab?",
+    "confirmBody": "Ini akan mereset database semua lab kembali ke kondisi awal — semua akun, sesi, dan perubahan yang sudah kamu buat akan hilang.",
+    "confirmButton": "Reset semuanya",
+    "cancelButton": "Batal",
+    "success": "Semua lab berhasil direset.",
+    "error": "Terjadi kesalahan — sebagian lab mungkin belum ter-reset."
+  },
   "sections": {
     "description": "Apa Itu?",
     "exampleImpact": "Apa Dampaknya?",

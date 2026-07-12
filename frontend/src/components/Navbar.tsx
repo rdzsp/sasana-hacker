@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import ConfirmModal from './ConfirmModal'
 import LanguageSwitcher from './LanguageSwitcher'
 import logo from '../assets/logo.png'
 
@@ -7,8 +9,31 @@ interface Props {
   onMenuClick: () => void
 }
 
+type ResetStatus = 'idle' | 'resetting' | 'success' | 'error'
+
+// Every lab-owning service that has to be hit separately to fully reset the
+// platform: the main backend drops/recreates/reseeds every SQLite-backed
+// lab it manages in one call, and ssrf-lab is the one standalone monolith
+// with its own bit of mutable state (the webhook URL setting) worth
+// resetting too. The read-only SQL injection/command injection monoliths
+// have nothing to reset.
+const RESET_ENDPOINTS = ['/api/reset', '/labs/ssrf/alurin/reset']
+
 export default function Navbar({ onMenuClick }: Props) {
   const { t } = useTranslation()
+  const [resetStatus, setResetStatus] = useState<ResetStatus>('idle')
+  const [confirmOpen, setConfirmOpen] = useState(false)
+
+  const performReset = async () => {
+    setConfirmOpen(false)
+    setResetStatus('resetting')
+    const results = await Promise.allSettled(
+      RESET_ENDPOINTS.map((url) => fetch(url, { method: 'POST' })),
+    )
+    const ok = results.every((r) => r.status === 'fulfilled' && r.value.ok)
+    setResetStatus(ok ? 'success' : 'error')
+    setTimeout(() => setResetStatus('idle'), 4000)
+  }
 
   return (
     <header className="relative z-20 flex h-16 shrink-0 items-center justify-between border-b border-brand-500/30 bg-neutral-950/90 px-4 shadow-[0_1px_20px_-2px_rgba(239,68,68,0.25)] backdrop-blur sm:px-6">
@@ -44,7 +69,53 @@ export default function Navbar({ onMenuClick }: Props) {
         </Link>
       </div>
 
-      <LanguageSwitcher />
+      <div className="flex items-center gap-3">
+        <div className="flex flex-col items-end">
+          <button
+            type="button"
+            onClick={() => setConfirmOpen(true)}
+            disabled={resetStatus === 'resetting'}
+            title={t('resetLabs.confirmBody')}
+            className="flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-400 transition-colors hover:border-amber-400 hover:bg-amber-500/20 hover:text-amber-300 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className={`h-3.5 w-3.5 shrink-0 ${resetStatus === 'resetting' ? 'animate-spin' : ''}`}
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M16.023 9.348h4.992v-4.99M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"
+              />
+            </svg>
+            <span className="hidden sm:inline">
+              {resetStatus === 'resetting' ? t('resetLabs.resetting') : t('resetLabs.button')}
+            </span>
+          </button>
+          {resetStatus === 'success' && (
+            <span className="mt-1 text-[11px] text-emerald-400">{t('resetLabs.success')}</span>
+          )}
+          {resetStatus === 'error' && (
+            <span className="mt-1 text-[11px] text-red-400">{t('resetLabs.error')}</span>
+          )}
+        </div>
+
+        <LanguageSwitcher />
+      </div>
+
+      <ConfirmModal
+        open={confirmOpen}
+        title={t('resetLabs.confirmTitle')}
+        body={t('resetLabs.confirmBody')}
+        confirmLabel={t('resetLabs.confirmButton')}
+        cancelLabel={t('resetLabs.cancelButton')}
+        onConfirm={performReset}
+        onCancel={() => setConfirmOpen(false)}
+      />
     </header>
   )
 }

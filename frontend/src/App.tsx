@@ -31,18 +31,18 @@ import BinzetNewsDetail from './labs/reflected-xss/binzet/pages/NewsDetail'
 import BinzetSearch from './labs/reflected-xss/binzet/pages/Search'
 import BinzetSearchSafe from './labs/reflected-xss/binzet/pages/SearchSafe'
 import BinzetProfile from './labs/reflected-xss/binzet/pages/Profile'
-import LokerinLayout from './labs/reflected-xss/lokerin/LokerinLayout'
-import LokerinProtected from './labs/reflected-xss/lokerin/LokerinProtected'
-import LokerinLogin from './labs/reflected-xss/lokerin/pages/Login'
-import LokerinHome from './labs/reflected-xss/lokerin/pages/Home'
-import LokerinJobs from './labs/reflected-xss/lokerin/pages/Jobs'
-import LokerinSearch from './labs/reflected-xss/lokerin/pages/Search'
 import PirentestLayout from './labs/stored-xss/pirentest/PirentestLayout'
 import PirentestProtected from './labs/stored-xss/pirentest/PirentestProtected'
 import PirentestLogin from './labs/stored-xss/pirentest/pages/Login'
 import PirentestFeed from './labs/stored-xss/pirentest/pages/Feed'
 import PirentestPinDetail from './labs/stored-xss/pirentest/pages/PinDetail'
 import PirentestPinDetailSafe from './labs/stored-xss/pirentest/pages/PinDetailSafe'
+import SematinLayout from './labs/stored-xss/sematin/SematinLayout'
+import SematinProtected from './labs/stored-xss/sematin/SematinProtected'
+import SematinLogin from './labs/stored-xss/sematin/pages/Login'
+import SematinFeed from './labs/stored-xss/sematin/pages/Feed'
+import SematinPinDetail from './labs/stored-xss/sematin/pages/PinDetail'
+import SematinProfile from './labs/stored-xss/sematin/pages/Profile'
 import TravekolaLayout from './labs/dom-xss/travekola/TravekolaLayout'
 import TravekolaDashboard from './labs/dom-xss/travekola/pages/Dashboard'
 import TravekolaTripDetail from './labs/dom-xss/travekola/pages/TripDetail'
@@ -130,20 +130,28 @@ function App() {
           </Route>
         </Route>
 
-        <Route path="/labs/reflected-xss/lokerin" element={<LokerinLayout />}>
-          <Route path="login" element={<LokerinLogin />} />
-          <Route element={<LokerinProtected />}>
-            <Route index element={<LokerinHome />} />
-            <Route path="jobs" element={<LokerinJobs />} />
-            <Route path="search" element={<LokerinSearch />} />
-          </Route>
-        </Route>
-
         <Route path="/labs/stored-xss/pirentest" element={<PirentestLayout />}>
           <Route path="login" element={<PirentestLogin />} />
           <Route element={<PirentestProtected />}>
             <Route index element={<PirentestFeed />} />
             <Route path="pin/:id" element={<PirentestPinDetail />} />
+          </Route>
+        </Route>
+
+        {/*
+          Second Stored XSS lab, same category, same comment-thread sink as
+          Pirentest -- but its session cookie is httponly+secure (unlike
+          Pirentest's httponly=False) and it adds a PUT /profile endpoint
+          with no anti-CSRF token, so the payload chains into a silent
+          profile overwrite instead of document.cookie theft. Exposed via
+          extraLabs on the stored-xss entry in vulnerabilities.ts.
+        */}
+        <Route path="/labs/stored-xss/sematin" element={<SematinLayout />}>
+          <Route path="login" element={<SematinLogin />} />
+          <Route element={<SematinProtected />}>
+            <Route index element={<SematinFeed />} />
+            <Route path="pin/:id" element={<SematinPinDetail />} />
+            <Route path="profile" element={<SematinProfile />} />
           </Route>
         </Route>
 

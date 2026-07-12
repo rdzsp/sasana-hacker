@@ -13,6 +13,16 @@
   "backToSasanaHacker": "Back to SasanaHacker",
   "home": "Home",
   "vulnerabilityOverview": "Vulnerability overview",
+  "resetLabs": {
+    "button": "Reset Labs",
+    "resetting": "Resetting…",
+    "confirmTitle": "Reset every lab?",
+    "confirmBody": "This resets every lab's database back to its starting state — all accounts, sessions, and changes you've made will be lost.",
+    "confirmButton": "Reset everything",
+    "cancelButton": "Cancel",
+    "success": "All labs have been reset.",
+    "error": "Something went wrong — some labs may not have reset."
+  },
   "sections": {
     "description": "What Is It?",
     "exampleImpact": "What's the Impact?",

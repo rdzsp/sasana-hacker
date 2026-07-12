@@ -10,8 +10,8 @@ import enUlasin from './locales/en/ulasin.json'
 import enTwider from './locales/en/twider.json'
 import enKlikin from './locales/en/klikin.json'
 import enBinzet from './locales/en/binzet.json'
-import enLokerin from './locales/en/lokerin.json'
 import enPirentest from './locales/en/pirentest.json'
+import enSematin from './locales/en/sematin.json'
 import enTravekola from './locales/en/travekola.json'
 import enTiketin from './locales/en/tiketin.json'
 import enMyRebuplik from './locales/en/myrebuplik.json'
@@ -27,8 +27,8 @@ import idUlasin from './locales/id/ulasin.json'
 import idTwider from './locales/id/twider.json'
 import idKlikin from './locales/id/klikin.json'
 import idBinzet from './locales/id/binzet.json'
-import idLokerin from './locales/id/lokerin.json'
 import idPirentest from './locales/id/pirentest.json'
+import idSematin from './locales/id/sematin.json'
 import idTravekola from './locales/id/travekola.json'
 import idTiketin from './locales/id/tiketin.json'
 import idMyRebuplik from './locales/id/myrebuplik.json'
@@ -48,8 +48,8 @@ export const resources = {
     twider: enTwider,
     klikin: enKlikin,
     binzet: enBinzet,
-    lokerin: enLokerin,
     pirentest: enPirentest,
+    sematin: enSematin,
     travekola: enTravekola,
     tiketin: enTiketin,
     myrebuplik: enMyRebuplik,
@@ -66,8 +66,8 @@ export const resources = {
     twider: idTwider,
     klikin: idKlikin,
     binzet: idBinzet,
-    lokerin: idLokerin,
     pirentest: idPirentest,
+    sematin: idSematin,
     travekola: idTravekola,
     tiketin: idTiketin,
     myrebuplik: idMyRebuplik,
@@ -92,8 +92,8 @@ i18n
       'twider',
       'klikin',
       'binzet',
-      'lokerin',
       'pirentest',
+      'sematin',
       'travekola',
       'tiketin',
       'myrebuplik',

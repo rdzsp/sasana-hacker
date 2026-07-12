@@ -9,11 +9,15 @@ import { UlasinAuthProvider } from './context/AuthContext'
 // <iframe> still render — this lab demonstrates HTML Injection only, via a
 // stored (not reflected) sink, not full XSS. Applied here (not in
 // UlasinProtected) so it also covers the login page.
+// frame-src is intentionally left permissive (default-src would otherwise
+// restrict nested browsing contexts to 'self') so a stored <iframe
+// src="https://..."> pointing off-site still renders.
 const ULASIN_CSP =
   "default-src 'self'; " +
   "script-src 'self'; " +
   "style-src 'self' 'unsafe-inline'; " +
   "img-src 'self' data:; " +
+  "frame-src *; " +
   "connect-src 'self'; " +
   "object-src 'none'; " +
   "base-uri 'self'"

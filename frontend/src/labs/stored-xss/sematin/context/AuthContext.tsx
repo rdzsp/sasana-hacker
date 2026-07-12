@@ -1,10 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import * as api from '../api'
-import type { LokerinUser } from '../api'
+import type { SematinUser } from '../api'
 
 interface AuthContextValue {
-  user: LokerinUser | null
+  user: SematinUser | null
   loading: boolean
   refresh: () => Promise<void>
   logout: () => Promise<void>
@@ -12,8 +12,8 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null)
 
-export function LokerinAuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<LokerinUser | null>(null)
+export function SematinAuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<SematinUser | null>(null)
   const [loading, setLoading] = useState(true)
 
   const refresh = useCallback(async () => {
@@ -43,8 +43,8 @@ export function LokerinAuthProvider({ children }: { children: ReactNode }) {
   )
 }
 
-export function useLokerinAuth(): AuthContextValue {
+export function useSematinAuth(): AuthContextValue {
   const ctx = useContext(AuthContext)
-  if (!ctx) throw new Error('useLokerinAuth must be used within LokerinAuthProvider')
+  if (!ctx) throw new Error('useSematinAuth must be used within SematinAuthProvider')
   return ctx
 }

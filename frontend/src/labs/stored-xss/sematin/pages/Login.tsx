@@ -1,16 +1,13 @@
 import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import * as api from '../api'
-import { useLokerinAuth } from '../context/AuthContext'
-import { resolveLabBase } from '../../../../utils/labBase'
+import { useSematinAuth } from '../context/AuthContext'
 
-export default function LokerinLogin() {
-  const { t } = useTranslation('lokerin')
+export default function SematinLogin() {
+  const { t } = useTranslation('sematin')
   const navigate = useNavigate()
-  const location = useLocation()
-  const LAB_BASE = resolveLabBase(location.pathname, 'reflected-xss/lokerin')
-  const { refresh } = useLokerinAuth()
+  const { refresh } = useSematinAuth()
 
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
@@ -24,7 +21,7 @@ export default function LokerinLogin() {
     try {
       await api.login(username, password)
       await refresh()
-      navigate(LAB_BASE)
+      navigate('/labs/stored-xss/sematin')
     } catch {
       setError(true)
     } finally {
@@ -33,14 +30,14 @@ export default function LokerinLogin() {
   }
 
   return (
-    <div className="flex min-h-[calc(100vh-30px)] items-center justify-center bg-gradient-to-b from-indigo-400 to-indigo-700 px-4 py-10">
+    <div className="flex min-h-[calc(100vh-30px)] items-center justify-center bg-neutral-50 px-4 py-10">
       <div className="w-full max-w-md space-y-6">
         <div className="rounded-2xl bg-white p-8 shadow-xl">
           <div className="flex items-center justify-center gap-2">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-600 text-xl font-bold text-white">
-              L
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-500 text-xl font-bold text-white">
+              S
             </span>
-            <span className="text-2xl font-bold text-neutral-900">{t('companyName')}</span>
+            <span className="text-2xl font-bold text-neutral-900">{t('appName')}</span>
           </div>
 
           <h1 className="mt-6 text-lg font-semibold text-neutral-800">{t('login.heading')}</h1>
@@ -54,7 +51,7 @@ export default function LokerinLogin() {
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="mt-1 w-full rounded-md border border-neutral-300 px-3 py-2 focus:border-indigo-600 focus:outline-none"
+                className="mt-1 w-full rounded-md border border-neutral-300 px-3 py-2 focus:border-amber-500 focus:outline-none"
               />
             </div>
             <div>
@@ -65,7 +62,7 @@ export default function LokerinLogin() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 w-full rounded-md border border-neutral-300 px-3 py-2 focus:border-indigo-600 focus:outline-none"
+                className="mt-1 w-full rounded-md border border-neutral-300 px-3 py-2 focus:border-amber-500 focus:outline-none"
               />
             </div>
 
@@ -74,24 +71,24 @@ export default function LokerinLogin() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-full bg-indigo-600 py-2.5 font-semibold text-white transition-colors hover:bg-indigo-700 disabled:opacity-60"
+              className="w-full rounded-full bg-amber-500 py-2.5 font-semibold text-white transition-colors hover:bg-amber-600 disabled:opacity-60"
             >
               {t('login.submit')}
             </button>
           </form>
         </div>
 
-        <div className="rounded-2xl bg-white/95 p-6 text-sm shadow-xl">
+        <div className="rounded-2xl bg-white p-6 text-sm shadow-xl">
           <h2 className="font-semibold text-neutral-800">{t('login.credentialsTitle')}</h2>
           <p className="mt-1 text-neutral-600">{t('login.credentialsBody')}</p>
 
           <div className="mt-4 space-y-3">
-            <div className="rounded-lg border border-indigo-200 bg-indigo-50 p-3">
-              <p className="font-semibold text-indigo-800">{t('login.victimLabel')}</p>
+            <div className="rounded-lg border border-amber-200 bg-amber-50 p-3">
+              <p className="font-semibold text-amber-800">{t('login.victimLabel')}</p>
               <p className="mt-1 font-mono text-neutral-700">victim / victim123</p>
             </div>
-            <div className="rounded-lg border border-indigo-200 bg-indigo-50 p-3">
-              <p className="font-semibold text-indigo-800">{t('login.attackerLabel')}</p>
+            <div className="rounded-lg border border-amber-200 bg-amber-50 p-3">
+              <p className="font-semibold text-amber-800">{t('login.attackerLabel')}</p>
               <p className="mt-1 font-mono text-neutral-700">attacker / attacker123</p>
             </div>
           </div>
