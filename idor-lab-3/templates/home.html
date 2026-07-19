@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.home') }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">{{ t('home.eyebrow') }}</p>
+    <h1>{{ t('home.heading') }}</h1>
+    <p class="lead">{{ t('home.lead') }}</p>
+    <a class="cta" href="{{ url_for('login') }}">{{ t('home.cta') }}</a>
+  </div>
+</section>
+{% endblock %}

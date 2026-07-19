@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ t('invoice.heading', id=invoice['id']) }}{% endblock %}
+{% block content %}
+<section class="page page-narrow">
+  <a class="back-link" href="{{ url_for('dashboard') }}">{{ t('invoice.back') }}</a>
+  <div class="invoice-card">
+    <h1>{{ t('invoice.heading', id=invoice['id']) }}</h1>
+
+    <p class="hook-field-label">{{ t('invoice.issuedTo') }}</p>
+    <p class="invoice-value">{{ invoice['client_name'] }}</p>
+
+    <p class="hook-field-label">{{ t('invoice.issuedDate') }}</p>
+    <p class="invoice-value">{{ invoice['issued_date'] }}</p>
+
+    <p class="hook-field-label">{{ t('invoice.description') }}</p>
+    <p class="invoice-value">{{ invoice['description'] }}</p>
+
+    <p class="hook-field-label">{{ t('invoice.amount') }}</p>
+    <p class="invoice-amount">Rp {{ '{:,}'.format(invoice['amount']).replace(',', '.') }}</p>
+  </div>
+</section>
+{% endblock %}

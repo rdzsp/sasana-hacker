@@ -1,0 +1,399 @@
+:root {
+  --rose-900: #4a0e2a;
+  --rose-800: #6b1240;
+  --rose-700: #9d1c5c;
+  --accent: #ec4899;
+  --ink: #241726;
+  --muted: #7a6b76;
+  --border: #f0dde8;
+  --bg: #fdf7fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* SasanaHacker platform chrome — matches the thin bar every other lab has
+ * above its own app. */
+
+.sasanahacker-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #171717;
+  color: #d4d4d4;
+  font-size: 0.75rem;
+  padding: 6px 16px;
+}
+
+.sasanahacker-bar a {
+  text-decoration: underline;
+}
+
+.sasanahacker-bar a:hover {
+  color: #fff;
+}
+
+/* Header */
+
+.site-header {
+  background: var(--rose-900);
+  border-bottom: 3px solid var(--accent);
+}
+
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent);
+  font-size: 1.1rem;
+}
+
+.brand-name {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.main-nav {
+  display: flex;
+  gap: 28px;
+}
+
+.main-nav a {
+  color: #f3cfe1;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.main-nav a:hover {
+  color: #fff;
+}
+
+.header-account {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.account-name {
+  color: #f3cfe1;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.link-button {
+  border: none;
+  background: none;
+  color: #f3cfe1;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  transition: color 0.15s ease;
+}
+
+.link-button:hover {
+  color: #fff;
+}
+
+.cta {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: opacity 0.15s ease;
+}
+
+.cta:hover {
+  opacity: 0.9;
+}
+
+.cta-small {
+  padding: 8px 18px;
+  font-size: 0.9rem;
+}
+
+/* Generic content page */
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+
+.page h1 {
+  color: var(--rose-900);
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.page-lead {
+  color: var(--muted);
+  margin-top: 0;
+}
+
+/* Login */
+
+.page-narrow {
+  max-width: 420px;
+}
+
+.login-form {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.login-form label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--rose-800);
+  margin-top: 12px;
+}
+
+.login-form input {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.login-form input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.login-form .cta {
+  margin-top: 20px;
+}
+
+.form-error {
+  color: #b3123f;
+  font-size: 0.9rem;
+  margin: 8px 0 0;
+}
+
+.demo-credentials {
+  margin-top: 32px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 24px;
+}
+
+.demo-credentials h2 {
+  margin-top: 0;
+  font-size: 1rem;
+  color: var(--rose-800);
+}
+
+.demo-credentials pre {
+  background: var(--rose-900);
+  color: #fbdcec;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.9rem;
+  margin: 0;
+  display: inline-block;
+}
+
+.hook-field-label {
+  margin: 16px 0 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.hook-field-label:first-of-type {
+  margin-top: 0;
+}
+
+/* Feed */
+
+.post-list {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.post-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.post-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.post-name {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.post-photo {
+  height: 260px;
+  width: 100%;
+}
+
+.post-caption {
+  padding: 14px 16px 0;
+  margin: 0;
+  color: var(--ink);
+}
+
+.post-actions {
+  display: flex;
+  gap: 20px;
+  padding: 12px 16px 16px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Profile */
+
+.profile-card {
+  margin-top: 28px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto;
+  display: block;
+  border: 3px solid var(--accent);
+}
+
+.profile-avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #fff;
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.profile-name {
+  margin: 16px 0 4px;
+  color: var(--rose-900);
+}
+
+.profile-bio {
+  margin: 0;
+  color: var(--muted);
+}
+
+.upload-card {
+  margin-top: 20px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.upload-card h3 {
+  margin-top: 0;
+  font-size: 1rem;
+  color: var(--rose-800);
+}
+
+.upload-form {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.upload-form input[type="file"] {
+  flex: 1;
+  min-width: 200px;
+  font-size: 0.9rem;
+}
+
+/* Footer */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}

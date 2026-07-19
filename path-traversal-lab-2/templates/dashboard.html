@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dashboard.heading') }}{% endblock %}
+{% block content %}
+<section class="page">
+  <h1>{{ t('dashboard.heading') }}</h1>
+  <p class="page-lead">{{ t('dashboard.lead') }}</p>
+
+  <div class="cert-card">
+    <div class="cert-field">
+      <span class="cert-label">{{ t('dashboard.courseLabel') }}</span>
+      <span class="cert-value">{{ user['course_name'] }}</span>
+    </div>
+    <div class="cert-field">
+      <span class="cert-label">{{ t('dashboard.participantLabel') }}</span>
+      <span class="cert-value">{{ user['participant_number'] }}</span>
+    </div>
+    <a class="cta download-cta" href="{{ url_for('download_certificate', cert=user['slug'] ~ '.pdf') }}">
+      {{ t('dashboard.downloadCta') }}
+    </a>
+  </div>
+</section>
+{% endblock %}

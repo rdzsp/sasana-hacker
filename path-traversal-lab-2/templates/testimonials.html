@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ t('testimonials.heading') }}{% endblock %}
+{% block content %}
+<section class="page">
+  <h1>{{ t('testimonials.heading') }}</h1>
+  <p class="page-lead">{{ t('testimonials.lead') }}</p>
+
+  <div class="graduate-grid">
+    {% for g in graduates %}
+    <div class="graduate-card">
+      <h3>{{ g['full_name'] }}</h3>
+      <p>{{ t('testimonials.completed', course=g['course_name']) }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

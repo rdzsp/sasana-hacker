@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ t('login.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-narrow">
+  <h1>{{ t('login.heading') }}</h1>
+  <p class="page-lead">{{ t('login.lead') }}</p>
+
+  <form method="post" class="login-form">
+    <label for="username">{{ t('login.usernameLabel') }}</label>
+    <input type="text" id="username" name="username" autocomplete="username" required>
+
+    <label for="password">{{ t('login.passwordLabel') }}</label>
+    <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+    {% if locked %}
+      <p class="form-error">{{ t('login.locked') }}</p>
+    {% elif error %}
+      <p class="form-error">{{ t('login.error') }}</p>
+    {% endif %}
+
+    <button type="submit" class="cta">{{ t('login.submit') }}</button>
+  </form>
+
+  <div class="demo-credentials">
+    <h2>{{ t('login.hintHeading') }}</h2>
+    <p>{{ t('login.hintBody', username=admin_username) }}</p>
+    <pre>{{ admin_username }}</pre>
+  </div>
+</section>
+{% endblock %}

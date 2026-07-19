@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dashboard.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-wide">
+  <h1>{{ t('dashboard.heading') }}</h1>
+  <p class="page-lead">{{ t('dashboard.lead') }}</p>
+
+  <table class="address-table">
+    <thead>
+      <tr>
+        <th>{{ t('dashboard.colId') }}</th>
+        <th>{{ t('dashboard.colLabel') }}</th>
+        <th>{{ t('dashboard.colAddress') }}</th>
+        <th>{{ t('dashboard.colCity') }}</th>
+        <th>{{ t('dashboard.colPostal') }}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for addr in addresses %}
+      <tr data-row-id="{{ addr['id'] }}">
+        <td>{{ addr['id'] }}</td>
+        <td>{{ addr['label'] }}</td>
+        <td>{{ addr['full_address'] }}</td>
+        <td>{{ addr['city'] }}</td>
+        <td>{{ addr['postal_code'] }}</td>
+        <td class="row-actions">
+          <a class="edit-link" href="{{ url_for('edit_address_page', address_id=addr['id']) }}">
+            {{ t('dashboard.editCta') }}
+          </a>
+          <button
+            type="button"
+            class="delete-link"
+            data-api-url="{{ url_for('api_v2_address', address_id=addr['id']) }}"
+            data-confirm="{{ t('dashboard.deleteConfirm') }}"
+            data-fail-message="{{ t('dashboard.deleteFailed') }}"
+          >
+            {{ t('dashboard.deleteCta') }}
+          </button>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

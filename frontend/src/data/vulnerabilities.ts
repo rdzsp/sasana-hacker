@@ -1,4 +1,8 @@
-export type VulnCategorySlug = 'client-side' | 'injection-attacks'
+export type VulnCategorySlug =
+  | 'client-side'
+  | 'injection-attacks'
+  | 'file-server-side'
+  | 'auth-access-control'
 
 export interface VulnCategory {
   slug: VulnCategorySlug
@@ -31,6 +35,8 @@ export interface VulnEntry {
 export const categories: VulnCategory[] = [
   { slug: 'client-side', i18nKey: 'clientSide' },
   { slug: 'injection-attacks', i18nKey: 'injectionAttacks' },
+  { slug: 'file-server-side', i18nKey: 'fileServerSide' },
+  { slug: 'auth-access-control', i18nKey: 'authAccessControl' },
 ]
 
 export const vulnerabilities: VulnEntry[] = [
@@ -149,6 +155,96 @@ export const vulnerabilities: VulnEntry[] = [
     labRoute: '/labs/ssrf/alurin/',
     external: true,
     safeLabRoute: '/labs-safe/ssrf/alurin/',
+  },
+  {
+    slug: 'file-upload',
+    category: 'file-server-side',
+    i18nKey: 'fileUpload',
+    hasLab: true,
+    labRoute: '/labs/file-upload/fotoin/',
+    external: true,
+    safeLabRoute: '/labs-safe/file-upload/verifin/',
+    labName: 'Fotoin',
+    extraLabs: [
+      { name: 'Simpanin', route: '/labs/file-upload/simpanin/' },
+      { name: 'Karirin', route: '/labs/file-upload/karirin/' },
+      { name: 'Pajangin', route: '/labs/file-upload/pajangin/' },
+      { name: 'Verifin', route: '/labs/file-upload/verifin/' },
+    ],
+  },
+  {
+    slug: 'path-traversal',
+    category: 'file-server-side',
+    i18nKey: 'pathTraversal',
+    hasLab: true,
+    labRoute: '/labs/path-traversal/notain/',
+    safeLabRoute: '/labs-safe/path-traversal/notain/',
+    external: true,
+    labName: 'Notain',
+    extraLabs: [{ name: 'Sertifikatin', route: '/labs/path-traversal/sertifikatin/' }],
+  },
+  {
+    slug: 'lfi',
+    category: 'file-server-side',
+    i18nKey: 'lfi',
+    hasLab: true,
+    labRoute: '/labs/lfi/bacain/',
+    safeLabRoute: '/labs-safe/lfi/bacain/',
+    external: true,
+    labName: 'Bacain',
+    extraLabs: [
+      { name: 'Majalahin', route: '/labs/lfi/majalahin/' },
+      { name: 'Catatin', route: '/labs/lfi/catatin/' },
+    ],
+  },
+  {
+    slug: 'rfi',
+    category: 'file-server-side',
+    i18nKey: 'rfi',
+    hasLab: true,
+    labRoute: '/labs/rfi/temain/',
+    safeLabRoute: '/labs-safe/rfi/temain/',
+    external: true,
+    labName: 'Temain',
+  },
+  {
+    slug: 'bruteforce',
+    category: 'auth-access-control',
+    i18nKey: 'bruteforce',
+    hasLab: true,
+    labRoute: '/labs/bruteforce/kelolain/login',
+    external: true,
+    labName: 'Kelolain',
+    extraLabs: [
+      { name: 'Amanin', route: '/labs/bruteforce/amanin/login' },
+      { name: 'Waspadain', route: '/labs/bruteforce/waspadain/login' },
+    ],
+  },
+  {
+    slug: 'idor',
+    category: 'auth-access-control',
+    i18nKey: 'idor',
+    hasLab: true,
+    labRoute: '/labs/idor/tagihin/login',
+    external: true,
+    labName: 'Tagihin',
+    extraLabs: [
+      { name: 'Alamatin', route: '/labs/idor/alamatin/login' },
+      { name: 'Ubahin', route: '/labs/idor/ubahin/login' },
+      { name: 'Aturin', route: '/labs/idor/aturin/login' },
+    ],
+  },
+  {
+    slug: 'privilege-escalation',
+    category: 'auth-access-control',
+    i18nKey: 'privilegeEscalation',
+    hasLab: false,
+  },
+  {
+    slug: 'business-logic-flaws',
+    category: 'auth-access-control',
+    i18nKey: 'businessLogicFlaws',
+    hasLab: false,
   },
 ]
 

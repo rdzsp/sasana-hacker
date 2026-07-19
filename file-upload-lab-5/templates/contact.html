@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ t('contact.heading') }}{% endblock %}
+{% block content %}
+<section class="page">
+  <h1>{{ t('contact.heading') }}</h1>
+  <p class="page-lead">{{ t('contact.lead') }}</p>
+
+  <div class="contact-grid">
+    <div>
+      <h3>{{ t('contact.officeHeading') }}</h3>
+      <p>{{ t('contact.office') | safe }}</p>
+    </div>
+    <div>
+      <h3>{{ t('contact.emailHeading') }}</h3>
+      <p>hello@verifin.id</p>
+    </div>
+    <div>
+      <h3>{{ t('contact.phoneHeading') }}</h3>
+      <p>+62 21 555 0192</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

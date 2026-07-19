@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dashboard.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-wide">
+  <h1>{{ t('dashboard.heading') }}</h1>
+  <p class="page-lead">{{ t('dashboard.lead') }}</p>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="stat-value">{{ stats['customers'] }}</span>
+      <span class="stat-label">{{ t('dashboard.stat1Label') }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value">{{ stats['requests_in_progress'] }}</span>
+      <span class="stat-label">{{ t('dashboard.stat2Label') }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value">{{ stats['open_tickets'] }}</span>
+      <span class="stat-label">{{ t('dashboard.stat3Label') }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value">{{ stats['revenue_month'] }}</span>
+      <span class="stat-label">{{ t('dashboard.stat4Label') }}</span>
+    </div>
+  </div>
+
+  <h2 class="section-heading">{{ t('dashboard.usersHeading') }}</h2>
+  <table class="user-table">
+    <thead>
+      <tr>
+        <th>{{ t('dashboard.colName') }}</th>
+        <th>{{ t('dashboard.colEmail') }}</th>
+        <th>{{ t('dashboard.colPhone') }}</th>
+        <th>{{ t('dashboard.colAddress') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u['full_name'] }}</td>
+        <td>{{ u['email'] }}</td>
+        <td>{{ u['phone'] }}</td>
+        <td>{{ u['address'] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

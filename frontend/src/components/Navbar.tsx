@@ -13,11 +13,47 @@ type ResetStatus = 'idle' | 'resetting' | 'success' | 'error'
 
 // Every lab-owning service that has to be hit separately to fully reset the
 // platform: the main backend drops/recreates/reseeds every SQLite-backed
-// lab it manages in one call, and ssrf-lab is the one standalone monolith
-// with its own bit of mutable state (the webhook URL setting) worth
-// resetting too. The read-only SQL injection/command injection monoliths
-// have nothing to reset.
-const RESET_ENDPOINTS = ['/api/reset', '/labs/ssrf/alurin/reset']
+// lab it manages in one call; ssrf-lab is a standalone monolith with its
+// own bit of mutable state (the webhook URL setting) worth resetting too;
+// and the five File Upload labs (Fotoin, Simpanin, Karirin, Pajangin,
+// Verifin) are standalone apps with their own db *and* an uploads/
+// directory on disk — their reset endpoint wipes whatever the trainee
+// added during the lab. Pajangin's also truncates www-data's SSH
+// authorized_keys, since its path-traversal upload can plant a key there
+// entirely outside uploads/. Verifin's only clears the demo account's own
+// uploaded KTP photo — the three pre-seeded "other users'" KTP photos
+// (ids 1, 3, 5) are the lab's fixed baseline and are never touched. Notain
+// and Sertifikatin (Path Traversal) have no user-mutable state at all —
+// their invoices/certificates are a fixed read-only seed dataset — so
+// their reset endpoints only clear the trainee's session. The read-only
+// SQL injection/command injection monoliths have nothing to reset.
+// Alamatin (the second IDOR lab) is SQLite-backed and its whole exercise
+// is planting an address into the wrong account, so its reset restores
+// the addresses table to its seed rows. Ubahin (the third IDOR lab) is
+// the same, but its exercise is editing/deleting someone else's address
+// instead — reset restores both accounts' addresses to their seeded
+// baseline. Aturin (the fourth IDOR lab) is the same exercise again, but
+// through a versioned JSON API (a patched v2 alongside a forgotten,
+// still-vulnerable v1) instead of form posts — same seed-restoring reset.
+// Catatin (the third LFI lab) is the same shape as the File Upload labs
+// above: a standalone PHP/Apache app with an uploads/ directory a
+// trainee can plant an LFI payload into — its reset endpoint wipes it
+// back to empty, same as a freshly started container.
+const RESET_ENDPOINTS = [
+  '/api/reset',
+  '/labs/ssrf/alurin/reset',
+  '/labs/file-upload/fotoin/reset.php',
+  '/labs/file-upload/simpanin/reset.php',
+  '/labs/file-upload/karirin/reset.php',
+  '/labs/file-upload/pajangin/reset.php',
+  '/labs/file-upload/verifin/reset',
+  '/labs/path-traversal/notain/reset',
+  '/labs/path-traversal/sertifikatin/reset',
+  '/labs/idor/alamatin/reset',
+  '/labs/idor/ubahin/reset',
+  '/labs/idor/aturin/reset',
+  '/labs/lfi/catatin/reset.php',
+]
 
 export default function Navbar({ onMenuClick }: Props) {
   const { t } = useTranslation()

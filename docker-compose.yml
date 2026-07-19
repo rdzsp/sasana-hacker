@@ -81,6 +81,176 @@ services:
     environment:
       - PYTHONUNBUFFERED=1
 
+  file-upload-lab:
+    build: ./file-upload-lab
+    restart: unless-stopped
+
+  file-upload-lab-2:
+    build: ./file-upload-lab-2
+    restart: unless-stopped
+
+  file-upload-lab-3:
+    build: ./file-upload-lab-3
+    restart: unless-stopped
+
+  # Fourth File Upload lab ("Pajangin") — extension blocklist + unsanitized
+  # path traversal chained into overwriting www-data's SSH authorized_keys,
+  # so port 22 is published directly (not proxied through nginx/frontend —
+  # SSH isn't HTTP) for a real SSH client to connect to after exploiting it.
+  file-upload-lab-4:
+    build: ./file-upload-lab-4
+    restart: unless-stopped
+    ports:
+      - "2222:22"
+
+  # Fifth File Upload lab ("Verifin") — a KTP (identity card) verification
+  # app. The upload itself is genuinely secure (Pillow decodes and
+  # re-encodes every file, so only real images survive), but stored KTP
+  # photos are named entirely predictably (ktp-userid-<id>.jpg) and served
+  # back with no access control at all — an IDOR/broken-access-control
+  # finding rather than an arbitrary-file-upload one.
+  file-upload-lab-5:
+    build: ./file-upload-lab-5
+    restart: unless-stopped
+
+  # First Path Traversal lab ("Notain") — an invoicing app whose
+  # "Download Invoice" endpoint builds a file path straight from a query
+  # parameter with send_file() (not the safer send_from_directory(), which
+  # would refuse a path escaping its base directory) and never validates
+  # it — a "../"-laden filename reads any file the process can, including
+  # its own source, .env, and the raw SQLite DB behind the masked NPWP
+  # values shown on the invoice list.
+  path-traversal-lab-1:
+    build: ./path-traversal-lab-1
+    restart: unless-stopped
+
+  # Second Path Traversal lab ("Sertifikatin") — an online-course platform
+  # whose certificate download endpoint has the same unsanitized
+  # os.path.join()+send_file() sink as Notain, but demonstrates two
+  # findings through the one bug: swapping in another graduate's guessed
+  # filename (no ".." needed) reads their certificate without ever logging
+  # in as them, and "../" segments escape the certificates directory
+  # entirely to reach app source, .env, and the raw SQLite DB.
+  path-traversal-lab-2:
+    build: ./path-traversal-lab-2
+    restart: unless-stopped
+
+  # First LFI lab ("Bacain") — a PHP/nginx+php-fpm monolith (not
+  # php-apache like the File Upload labs; this one needs its own real
+  # nginx access log to demonstrate log poisoning). article.php's
+  # include($page . '.php') teaches basic traversal + the php://filter
+  # wrapper bypass; preview.php's include($file) (no suffix, no base dir)
+  # teaches raw traversal and nginx access-log poisoning via User-Agent.
+  lfi-lab:
+    build: ./lfi-lab
+    restart: unless-stopped
+
+  # Second LFI lab ("Majalahin") — same include($page . '.php') /
+  # include($file) bug pair as Bacain above, but plain php-apache (not
+  # nginx+php-fpm), so its log-poisoning case targets Apache's own
+  # combined-format access log instead of nginx's.
+  lfi-lab-2:
+    build: ./lfi-lab-2
+    restart: unless-stopped
+
+  # Third LFI lab ("Catatin") — not log poisoning like the two labs above,
+  # but the other classic LFI escalation: a notes-upload feature whose
+  # validation (extension is .txt, detected MIME type is text/plain)
+  # never inspects what the text actually contains, so a note that's
+  # nothing but a PHP payload passes untouched — no polyglot trick
+  # needed. Random-UUID filenames block blind enumeration but not the
+  # uploader's own follow-up include(), and PHP's own default verbose
+  # warnings (display_errors=On, no php.ini overriding it) leak the
+  # absolute document root on a bad path.
+  lfi-lab-3:
+    build: ./lfi-lab-3
+    restart: unless-stopped
+
+  # First RFI lab ("Temain") — a "load your profile theme from a URL"
+  # feature whose include() never distinguishes a local path from a
+  # remote one. Unlike the LFI labs, this one needs allow_url_include
+  # explicitly turned on (off by default in PHP) — see rfi-lab/Dockerfile.
+  rfi-lab:
+    build: ./rfi-lab
+    restart: unless-stopped
+
+  # First Bruteforce lab ("Kelolain") — an internal admin panel with
+  # exactly one hardcoded account. The username is public knowledge (shown
+  # on the login page itself, since there's no registration to protect it
+  # via obscurity) — the login route has no rate limiting, no lockout, no
+  # CAPTCHA, and no delay, so the password alone is what stands between an
+  # attacker and a dashboard listing real customer PII synced in from the
+  # (unmodeled) public storefront this panel manages.
+  bruteforce-lab:
+    build: ./bruteforce-lab
+    restart: unless-stopped
+
+  # Second Bruteforce lab ("Amanin") — a separate app/persona from
+  # Kelolain above, demonstrating a different failure mode: this one HAS
+  # rate limiting (lockout after 5 failed attempts per IP), but
+  # get_client_ip() trusts the client-supplied X-Forwarded-For header
+  # directly with no trusted-proxy allowlist, so an attacker who sends a
+  # fresh made-up value on every request is treated as a brand-new IP
+  # each time and the lockout never accumulates.
+  bruteforce-lab-2:
+    build: ./bruteforce-lab-2
+    restart: unless-stopped
+
+  # Third Bruteforce lab ("Waspadain") — fixes Amanin's IP-spoofing
+  # mistake (uses request.remote_addr, immune to X-Forwarded-For), but
+  # folds User-Agent into the rate-limit key alongside the IP under a
+  # reasonable-sounding rationale ("don't lock out a whole shared-IP
+  # office at once"). User-Agent is just as attacker-controlled as
+  # X-Forwarded-For was, so rotating it on every request still resets the
+  # lockout counter even though the real IP never changes.
+  bruteforce-lab-3:
+    build: ./bruteforce-lab-3
+    restart: unless-stopped
+
+  # First IDOR lab ("Tagihin") — an invoicing app with two seeded
+  # accounts (attacker + victim), each already holding real invoices.
+  # Invoice numbers are one incrementing sequence shared platform-wide
+  # (INV-00001, INV-00002, ...), and /invoice/<id> never checks the
+  # invoice's owner_id against the logged-in session — so the attacker
+  # account can read the victim's invoices just by walking that counter,
+  # using nothing but its own valid session.
+  idor-lab:
+    build: ./idor-lab
+    restart: unless-stopped
+
+  # Second IDOR lab ("Alamatin") — an address-book app backed by SQLite
+  # (unlike Tagihin's static in-memory data). The "Add Address" form
+  # pre-fills a hidden user_id field with the current session's own id
+  # for convenience, but the handler trusts whatever value is submitted
+  # with no check against the session — an IDOR on a write path
+  # ("mass assignment"): an attacker can submit the victim's user_id
+  # instead of their own and plant an address into the victim's account.
+  idor-lab-2:
+    build: ./idor-lab-2
+    restart: unless-stopped
+
+  # Third IDOR lab ("Ubahin") — SQLite-backed like Alamatin, but two
+  # accounts start with addresses already seeded (2 each), and the
+  # vulnerable actions are editing and deleting an address by id — both
+  # /address/<id>/edit and /address/<id>/delete look the address up by
+  # its globally-sequential id with no check that it belongs to the
+  # logged-in user, so an attacker can silently modify or destroy the
+  # victim's saved addresses using nothing but their own valid session.
+  idor-lab-3:
+    build: ./idor-lab-3
+    restart: unless-stopped
+
+  # Fourth IDOR lab ("Aturin") — SQLite-backed like Ubahin, but the UI
+  # here drives everything through XHR (fetch()) against a versioned
+  # JSON API: /api/v2/addresses/<id> (PUT/DELETE), which DOES check
+  # ownership. The vulnerability is that the older /api/v1/addresses/<id>
+  # (same PUT/DELETE actions, no ownership check) was never removed when
+  # v2 shipped — nothing in the UI links to it anymore, but it's still
+  # fully live and reachable by anyone who requests it directly.
+  idor-lab-4:
+    build: ./idor-lab-4
+    restart: unless-stopped
+
   frontend:
     build: ./frontend
     restart: unless-stopped
@@ -93,3 +263,21 @@ services:
       - command-injection-lab
       - ssrf-lab
       - listener
+      - file-upload-lab
+      - file-upload-lab-2
+      - file-upload-lab-3
+      - file-upload-lab-4
+      - file-upload-lab-5
+      - path-traversal-lab-1
+      - path-traversal-lab-2
+      - lfi-lab
+      - lfi-lab-2
+      - lfi-lab-3
+      - rfi-lab
+      - bruteforce-lab
+      - bruteforce-lab-2
+      - bruteforce-lab-3
+      - idor-lab
+      - idor-lab-2
+      - idor-lab-3
+      - idor-lab-4

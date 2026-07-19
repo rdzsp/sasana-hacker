@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dashboard.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-wide">
+  <h1>{{ t('dashboard.heading') }}</h1>
+  <p class="page-lead">{{ t('dashboard.lead') }}</p>
+
+  <table class="invoice-table">
+    <thead>
+      <tr>
+        <th>{{ t('dashboard.colNumber') }}</th>
+        <th>{{ t('dashboard.colClient') }}</th>
+        <th>{{ t('dashboard.colNpwp') }}</th>
+        <th>{{ t('dashboard.colAmount') }}</th>
+        <th>{{ t('dashboard.colDate') }}</th>
+        <th>{{ t('dashboard.colDownload') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for invoice in invoices %}
+      <tr>
+        <td>{{ invoice['invoice_number'] }}</td>
+        <td>{{ invoice['client_name'] }}</td>
+        <td>{{ mask_npwp(invoice['client_npwp']) }}</td>
+        <td>Rp {{ '{:,}'.format(invoice['amount']).replace(',', '.') }}</td>
+        <td>{{ invoice['issued_date'] }}</td>
+        <td>
+          <a class="download-link" href="{{ url_for('download_invoice_safe' if is_safe else 'download_invoice', file=invoice['filename']) }}">
+            {{ t('dashboard.downloadCta') }}
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

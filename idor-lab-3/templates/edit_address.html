@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ t('editAddress.heading', id=address['id']) }}{% endblock %}
+{% block content %}
+<section class="page page-narrow">
+  <h1>{{ t('editAddress.heading', id=address['id']) }}</h1>
+  <p class="page-lead">{{ t('editAddress.lead') }}</p>
+
+  <form method="post" class="address-form">
+    <label for="label">{{ t('editAddress.labelLabel') }}</label>
+    <input type="text" id="label" name="label" value="{{ address['label'] }}" required>
+
+    <label for="full_address">{{ t('editAddress.addressLabel') }}</label>
+    <textarea id="full_address" name="full_address" rows="3" required>{{ address['full_address'] }}</textarea>
+
+    <label for="city">{{ t('editAddress.cityLabel') }}</label>
+    <input type="text" id="city" name="city" value="{{ address['city'] }}" required>
+
+    <label for="postal_code">{{ t('editAddress.postalLabel') }}</label>
+    <input type="text" id="postal_code" name="postal_code" value="{{ address['postal_code'] }}" required>
+
+    <button type="submit" class="cta">{{ t('editAddress.submit') }}</button>
+  </form>
+</section>
+{% endblock %}

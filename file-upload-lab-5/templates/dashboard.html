@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dashboard.heading') }}{% endblock %}
+{% block content %}
+<section class="page">
+  <h1>{{ t('dashboard.heading') }}</h1>
+  <p class="page-lead">{{ t('dashboard.lead') }}</p>
+
+  <div class="profile-card">
+    <div class="profile-field">
+      <span class="profile-label">{{ t('dashboard.fullNameLabel') }}</span>
+      <span class="profile-value">{{ user['full_name'] }}</span>
+    </div>
+    <div class="profile-field">
+      <span class="profile-label">{{ t('dashboard.nikLabel') }}</span>
+      <span class="profile-value">{{ user['nik'] }}</span>
+    </div>
+    <div class="profile-field">
+      <span class="profile-label">{{ t('dashboard.phoneLabel') }}</span>
+      <span class="profile-value">{{ user['phone'] }}</span>
+    </div>
+    <div class="profile-field">
+      <span class="profile-label">{{ t('dashboard.statusLabel') }}</span>
+      {% if ktp_filename %}
+        <span class="status-badge status-verified">{{ t('dashboard.statusVerified') }}</span>
+      {% else %}
+        <span class="status-badge status-unverified">{{ t('dashboard.statusUnverified') }}</span>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if ktp_filename %}
+    <div class="ktp-preview">
+      <h2>{{ t('dashboard.ktpHeading') }}</h2>
+      <img src="{{ ktp_url }}" alt="KTP">
+    </div>
+  {% else %}
+    <div class="upload-box">
+      <h2>{{ t('dashboard.uploadHeading') }}</h2>
+      <p class="page-lead">{{ t('dashboard.uploadLead') }}</p>
+
+      {% if upload_error %}
+        <p class="form-error">{{ t('dashboard.uploadError') }}</p>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data" class="upload-form">
+        <input type="file" name="ktp_photo" accept="image/*" required>
+        <button type="submit" class="cta">{{ t('dashboard.uploadSubmit') }}</button>
+      </form>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

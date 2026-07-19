@@ -6,7 +6,7 @@
     <p class="eyebrow">{{ t('home.eyebrow') }}</p>
     <h1>{{ t('home.heading') }}</h1>
     <p class="lead">{{ t('home.lead') }}</p>
-    <a class="cta" href="{{ url_for('diagnostics') }}">{{ t('home.cta') }}</a>
+    <a class="cta" href="{{ url_for('diagnostics_safe' if is_safe else 'diagnostics') }}">{{ t('home.cta') }}</a>
   </div>
 </section>
 

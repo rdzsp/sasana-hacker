@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dashboard.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-wide">
+  <h1>{{ t('dashboard.heading') }}</h1>
+  <p class="page-lead">{{ t('dashboard.lead') }}</p>
+
+  <table class="invoice-table">
+    <thead>
+      <tr>
+        <th>{{ t('dashboard.colId') }}</th>
+        <th>{{ t('dashboard.colClient') }}</th>
+        <th>{{ t('dashboard.colAmount') }}</th>
+        <th>{{ t('dashboard.colDate') }}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for invoice in invoices %}
+      <tr>
+        <td>{{ invoice['id'] }}</td>
+        <td>{{ invoice['client_name'] }}</td>
+        <td>Rp {{ '{:,}'.format(invoice['amount']).replace(',', '.') }}</td>
+        <td>{{ invoice['issued_date'] }}</td>
+        <td>
+          <a class="view-link" href="{{ url_for('view_invoice', invoice_id=invoice['id']) }}">
+            {{ t('dashboard.viewCta') }}
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

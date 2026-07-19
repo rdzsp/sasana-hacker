@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dashboard.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-wide">
+  <div class="page-header-row">
+    <div>
+      <h1>{{ t('dashboard.heading') }}</h1>
+      <p class="page-lead">{{ t('dashboard.lead') }}</p>
+    </div>
+    <a class="cta cta-small" href="{{ url_for('add_address') }}">{{ t('dashboard.addCta') }}</a>
+  </div>
+
+  <table class="address-table">
+    <thead>
+      <tr>
+        <th>{{ t('dashboard.colLabel') }}</th>
+        <th>{{ t('dashboard.colAddress') }}</th>
+        <th>{{ t('dashboard.colCity') }}</th>
+        <th>{{ t('dashboard.colPostal') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for addr in addresses %}
+      <tr>
+        <td>{{ addr['label'] }}</td>
+        <td>{{ addr['full_address'] }}</td>
+        <td>{{ addr['city'] }}</td>
+        <td>{{ addr['postal_code'] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

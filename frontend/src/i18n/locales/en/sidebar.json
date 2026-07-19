@@ -1,7 +1,9 @@
 {
   "categories": {
     "clientSide": "Client Side",
-    "injectionAttacks": "Injection Attacks"
+    "injectionAttacks": "Injection Attacks",
+    "fileServerSide": "File and Server Side Exploitation",
+    "authAccessControl": "Authentication and Access Control"
   },
   "items": {
     "htmlInjection": "HTML Injection",
@@ -16,7 +18,15 @@
     "blindSqlInjection": "Blind SQL Injection",
     "ssti": "SSTI",
     "commandInjection": "Command Injection",
-    "ssrf": "SSRF"
+    "ssrf": "SSRF",
+    "fileUpload": "File Upload",
+    "pathTraversal": "Path Traversal",
+    "lfi": "LFI",
+    "rfi": "RFI",
+    "bruteforce": "Bruteforce",
+    "idor": "IDOR",
+    "privilegeEscalation": "Privilege Escalation",
+    "businessLogicFlaws": "Business Logic Flaws"
   },
   "noItemsYet": "No modules yet",
   "attackersPlayground": "Attacker's Playground"
