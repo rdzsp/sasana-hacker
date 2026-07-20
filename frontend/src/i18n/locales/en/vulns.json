@@ -432,5 +432,27 @@
         "url": "https://portswigger.net/web-security/logic-flaws"
       }
     ]
+  },
+  "jwt": {
+    "title": "JWT Attacks",
+    "description": "JSON Web Tokens (JWT) are a self-contained way to represent a logged-in user's identity and claims (role, user ID, expiry) as a signed, base64-encoded string the client holds and presents on every request — no server-side session store required. JWT attacks exploit gaps between what a server *assumes* about a token it receives and what it actually *verifies*: whether the signature is checked at all, which algorithm is trusted, whether the secret or key is strong, and whether claims like expiry are enforced. Because the payload is only base64-encoded (not encrypted) and easy to edit, and because JWT libraries expose several \"convenience\" options that silently weaken verification, small server-side misconfigurations turn into full authentication bypass.",
+    "exampleImpact": "A successfully forged or tampered token lets an attacker impersonate any user — including an admin, by simply editing the role/user ID claim in the payload — without ever knowing that user's password. Depending on which specific flaw is present, this ranges from full account takeover to indefinite reuse of an expired or revoked token.",
+    "recommendation": "Always verify the signature using a fixed, explicitly pinned algorithm — never trust the alg value inside the token itself, and never allow \"none\". Use a long, randomly generated secret for HMAC algorithms (or asymmetric keys for RS/ES algorithms, keeping the private key server-only), enforce and check the exp (and ideally iat/nbf) claims on every request, and treat any claim in the payload as attacker-editable unless the signature has already been verified with the server's own trusted key.",
+    "exampleVulnerableCode": "# Flask + PyJWT — accepts whatever algorithm the token itself claims to use\nimport jwt\n\n@app.route('/profile')\ndef profile():\n    token = request.headers['Authorization'].split(' ')[1]\n    # No algorithms= pin: a token with \"alg\": \"none\" (or an attacker-chosen\n    # algorithm) is decoded and trusted without ever checking a signature\n    claims = jwt.decode(token, options={'verify_signature': False})\n    return f\"Welcome, {claims['username']} (role={claims['role']})\"",
+    "realWorldIllustration": "The alg: none bypass and HS256/RS256 algorithm-confusion attack have both been found repeatedly across real-world JWT libraries and the applications built on top of them, often because a library's default decode call was more permissive than the developer realized. Weak, hardcoded, or leaked HMAC secrets (sometimes copy-pasted from a tutorial) have also directly led to full authentication bypass in bug bounty reports once cracked offline with a wordlist.",
+    "references": [
+      {
+        "label": "OWASP WSTG — Testing JSON Web Tokens",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/06-Session_Management_Testing/10-Testing_JSON_Web_Tokens"
+      },
+      {
+        "label": "OWASP Top 10 — A07:2021 Identification and Authentication Failures",
+        "url": "https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/"
+      },
+      {
+        "label": "PortSwigger — JWT Attacks",
+        "url": "https://portswigger.net/web-security/jwt"
+      }
+    ]
   }
 }

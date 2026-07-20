@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ t('campaignDetail.heading', id=campaign['id']) }}{% endblock %}
+{% block content %}
+<section class="page page-narrow">
+  <a class="back-link" href="{{ url_for('list_campaigns', ad_account_id=ad_account['id']) }}">{{ t('campaignDetail.back') }}</a>
+  <div class="campaign-card">
+    <h1>{{ campaign['name'] }}</h1>
+
+    <p class="hook-field-label">{{ t('campaignDetail.adAccount') }}</p>
+    <p class="campaign-value">{{ ad_account['business_name'] }}</p>
+
+    <p class="hook-field-label">{{ t('campaignDetail.objective') }}</p>
+    <p class="campaign-value">{{ campaign['objective'] }}</p>
+
+    <p class="hook-field-label">{{ t('campaignDetail.status') }}</p>
+    <p class="campaign-value">{{ campaign['status'] }}</p>
+
+    <p class="hook-field-label">{{ t('campaignDetail.dailyBudget') }}</p>
+    <p class="campaign-value">{{ campaign['daily_budget'] }}</p>
+
+    <p class="hook-field-label">{{ t('campaignDetail.totalSpend') }}</p>
+    <p class="campaign-amount">{{ campaign['total_spend'] }}</p>
+
+    <p class="hook-field-label">{{ t('campaignDetail.targetAudience') }}</p>
+    <p class="campaign-value">{{ campaign['target_audience'] }}</p>
+
+    <p class="hook-field-label">{{ t('campaignDetail.schedule') }}</p>
+    <p class="campaign-value">{{ campaign['start_date'] }} &ndash; {{ campaign['end_date'] }}</p>
+  </div>
+</section>
+{% endblock %}

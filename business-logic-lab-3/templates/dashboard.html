@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dashboard.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-wide">
+  <h1>{{ t('dashboard.heading') }}</h1>
+  <p class="page-lead">{{ t('dashboard.lead', name=full_name) }}</p>
+  <p class="page-lead">{{ t('dashboard.email') }}: {{ email }}</p>
+
+  <table class="document-table">
+    <thead>
+      <tr>
+        <th>{{ t('dashboard.colName') }}</th>
+        <th>{{ t('dashboard.colUploaded') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for doc in documents %}
+      <tr>
+        <td>{{ doc['name'] }}</td>
+        <td>{{ doc['uploaded_at'] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

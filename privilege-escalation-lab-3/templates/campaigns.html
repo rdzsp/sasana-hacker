@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ t('campaigns.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-wide">
+  <h1>{{ t('campaigns.heading') }}</h1>
+  <p class="page-lead">{{ t('campaigns.lead', business=ad_account['business_name']) }}</p>
+
+  <div class="switcher-row">
+    <label for="account-switcher">{{ t('campaigns.switcherLabel') }}</label>
+    <select id="account-switcher" data-base-url="{{ url_for('list_campaigns', ad_account_id=0) }}">
+      {% for account in accounts %}
+      <option value="{{ account['id'] }}" {% if account['id'] == ad_account['id'] %}selected{% endif %}>
+        {{ account['business_name'] }} ({{ t('campaigns.roleOwner') if account['role'] == 'owner' else t('campaigns.roleViewer') }})
+      </option>
+      {% endfor %}
+    </select>
+    <span class="role-badge role-badge-{{ role }}">{{ t('campaigns.roleBadge', role=(t('campaigns.roleOwner') if role == 'owner' else t('campaigns.roleViewer'))) }}</span>
+  </div>
+
+  {% if role != 'owner' %}
+  <p class="viewer-notice">{{ t('campaigns.viewerNotice') }}</p>
+  {% endif %}
+
+  <table class="campaign-table">
+    <thead>
+      <tr>
+        <th>{{ t('campaigns.colId') }}</th>
+        <th>{{ t('campaigns.colName') }}</th>
+        <th>{{ t('campaigns.colObjective') }}</th>
+        <th>{{ t('campaigns.colBudget') }}</th>
+        <th>{{ t('campaigns.colStatus') }}</th>
+        {% if role == 'owner' %}<th></th>{% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for campaign in campaigns %}
+      <tr data-row-id="{{ campaign['id'] }}">
+        <td>{{ campaign['id'] }}</td>
+        <td>{{ campaign['name'] }}</td>
+        <td>{{ campaign['objective'] }}</td>
+        <td>{{ campaign['daily_budget'] }}</td>
+        <td>{{ campaign['status'] }}</td>
+        {% if role == 'owner' %}
+        <td>
+          <button
+            type="button"
+            class="delete-link"
+            data-api-url="{{ url_for('delete_campaign', ad_account_id=ad_account['id'], campaign_id=campaign['id']) }}"
+            data-confirm="{{ t('campaigns.deleteConfirm') }}"
+            data-fail-message="{{ t('campaigns.deleteFailed') }}"
+          >
+            {{ t('campaigns.deleteCta') }}
+          </button>
+        </td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

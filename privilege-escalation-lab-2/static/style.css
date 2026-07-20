@@ -1,0 +1,411 @@
+:root {
+  --teal-900: #042f2e;
+  --teal-800: #0b4a47;
+  --teal-700: #0f6b64;
+  --accent: #2dd4bf;
+  --ink: #17251f;
+  --muted: #5b6b66;
+  --border: #dbe8e5;
+  --bg: #f5faf9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sasanahacker-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #171717;
+  color: #d4d4d4;
+  font-size: 0.75rem;
+  padding: 6px 16px;
+}
+
+.sasanahacker-bar a {
+  text-decoration: underline;
+}
+
+.sasanahacker-bar a:hover {
+  color: #fff;
+}
+
+/* Header */
+
+.site-header {
+  background: var(--teal-900);
+  border-bottom: 3px solid var(--accent);
+}
+
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--teal-900);
+  font-size: 1.1rem;
+}
+
+.brand-name {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.main-nav {
+  display: flex;
+  gap: 28px;
+}
+
+.main-nav a {
+  color: #a3d9d3;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.main-nav a:hover {
+  color: #fff;
+}
+
+.header-account {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.account-name {
+  color: #a3d9d3;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.link-button {
+  border: none;
+  background: none;
+  color: #a3d9d3;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  transition: color 0.15s ease;
+}
+
+.link-button:hover {
+  color: #fff;
+}
+
+.cta-small {
+  padding: 8px 18px;
+  font-size: 0.9rem;
+}
+
+/* Hero */
+
+.hero {
+  background: linear-gradient(180deg, var(--teal-800), var(--teal-700));
+  color: #fff;
+}
+
+.hero-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 96px 24px;
+  text-align: center;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+.hero h1 {
+  font-size: 2.25rem;
+  line-height: 1.25;
+  margin: 0 0 20px;
+}
+
+.hero .lead {
+  color: #a3d9d3;
+  font-size: 1.1rem;
+  margin: 0 0 32px;
+}
+
+.hero-note {
+  margin: 16px 0 0;
+  font-size: 0.9rem;
+}
+
+.hero-note a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.cta {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--teal-900);
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 4px;
+  transition: opacity 0.15s ease;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.cta:hover {
+  opacity: 0.9;
+}
+
+/* Generic content page */
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+
+.page-wide {
+  max-width: 1080px;
+}
+
+.page h1 {
+  color: var(--teal-900);
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.page-lead {
+  color: var(--muted);
+  margin-top: 0;
+}
+
+.page-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Login / forms */
+
+.page-narrow {
+  max-width: 420px;
+}
+
+.login-form {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.login-form label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--teal-800);
+  margin-top: 12px;
+}
+
+.login-form input,
+.login-form textarea {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.login-form textarea {
+  resize: vertical;
+}
+
+.login-form input:focus,
+.login-form textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.login-form .cta {
+  margin-top: 20px;
+}
+
+.role-choice {
+  display: flex;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.role-option {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500 !important;
+  color: var(--ink) !important;
+  margin-top: 0 !important;
+}
+
+.form-error {
+  color: #b3123f;
+  font-size: 0.9rem;
+  margin: 8px 0 0;
+}
+
+.demo-credentials {
+  margin-top: 32px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 24px;
+}
+
+.demo-credentials h2 {
+  margin-top: 0;
+  font-size: 1rem;
+  color: var(--teal-800);
+}
+
+.demo-credentials pre {
+  background: var(--teal-900);
+  color: #b6f5ea;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.9rem;
+  margin: 0;
+  display: inline-block;
+}
+
+.hook-field-label {
+  margin: 16px 0 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.hook-field-label:first-of-type {
+  margin-top: 0;
+}
+
+/* Job board */
+
+.job-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.job-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 24px;
+}
+
+.job-card h2 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+  color: var(--teal-900);
+}
+
+.job-company {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.job-description {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+}
+
+.job-meta {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+}
+
+.job-meta dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0;
+}
+
+.job-meta dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Footer */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .job-grid {
+    grid-template-columns: 1fr;
+  }
+}

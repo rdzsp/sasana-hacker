@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ t('register.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-narrow">
+  <h1>{{ t('register.heading') }}</h1>
+  <p class="page-lead">{{ t('register.lead') }}</p>
+
+  <form id="register-form" class="login-form" data-api-url="{{ url_for('api_register') }}" data-redirect-url="{{ url_for('login') }}" data-fail-message="{{ t('register.genericFail') }}">
+    <label for="username">{{ t('register.usernameLabel') }}</label>
+    <input type="text" id="username" name="username" autocomplete="username" required>
+
+    <label for="email">{{ t('register.emailLabel') }}</label>
+    <input type="email" id="email" name="email" autocomplete="email" required>
+
+    <label for="password">{{ t('register.passwordLabel') }}</label>
+    <input type="password" id="password" name="password" autocomplete="new-password" required>
+
+    <p class="form-error" id="register-error" hidden></p>
+
+    <button type="submit" class="cta">{{ t('register.submit') }}</button>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

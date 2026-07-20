@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ t('register.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-narrow">
+  <h1>{{ t('register.heading') }}</h1>
+  <p class="page-lead">{{ t('register.lead') }}</p>
+
+  <form method="post" class="login-form">
+    <label for="full_name">{{ t('register.fullNameLabel') }}</label>
+    <input type="text" id="full_name" name="full_name" autocomplete="name" required>
+
+    <label for="email">{{ t('register.emailLabel') }}</label>
+    <input type="email" id="email" name="email" autocomplete="email" required>
+
+    <label for="username">{{ t('register.usernameLabel') }}</label>
+    <input type="text" id="username" name="username" autocomplete="username" required>
+
+    <label for="password">{{ t('register.passwordLabel') }}</label>
+    <input type="password" id="password" name="password" autocomplete="new-password" required>
+
+    <label>{{ t('register.roleLabel') }}</label>
+    <div class="role-choice">
+      <label class="role-option"><input type="radio" name="role" value="job_seeker" checked> {{ t('register.roleJobSeeker') }}</label>
+      <label class="role-option"><input type="radio" name="role" value="company"> {{ t('register.roleCompany') }}</label>
+    </div>
+
+    <div id="company-name-field" hidden>
+      <label for="company_name">{{ t('register.companyNameLabel') }}</label>
+      <input type="text" id="company_name" name="company_name">
+    </div>
+
+    {% if error == 'missing' %}
+      <p class="form-error">{{ t('register.errorMissing') }}</p>
+    {% elif error == 'taken' %}
+      <p class="form-error">{{ t('register.errorTaken') }}</p>
+    {% endif %}
+
+    <button type="submit" class="cta">{{ t('register.submit') }}</button>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

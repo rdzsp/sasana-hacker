@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}{{ t('admin.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-wide">
+  <h1>{{ t('admin.heading') }}</h1>
+  <p class="page-lead">{{ t('admin.lead') }}</p>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="stat-value">{{ accounts|length }}</span>
+      <span class="stat-label">{{ t('admin.statAccounts') }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value">{{ accounts|selectattr('role', 'equalto', 1)|list|length }}</span>
+      <span class="stat-label">{{ t('admin.statAdmins') }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value">{{ employees|length }}</span>
+      <span class="stat-label">{{ t('admin.statEmployees') }}</span>
+    </div>
+  </div>
+
+  <h2 class="section-heading">{{ t('admin.employeeHeading') }}</h2>
+  <table class="user-table">
+    <thead>
+      <tr>
+        <th>{{ t('admin.colNik') }}</th>
+        <th>{{ t('admin.colName') }}</th>
+        <th>{{ t('admin.colDept') }}</th>
+        <th>{{ t('admin.colPosition') }}</th>
+        <th>{{ t('admin.colSalary') }}</th>
+        <th>{{ t('admin.colBank') }}</th>
+        <th>{{ t('admin.colPhone') }}</th>
+        <th>{{ t('admin.colAddress') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for emp in employees %}
+      <tr>
+        <td>{{ emp['nik'] }}</td>
+        <td>{{ emp['full_name'] }}</td>
+        <td>{{ emp['department'] }}</td>
+        <td>{{ emp['position'] }}</td>
+        <td>{{ emp['salary'] }}</td>
+        <td>{{ emp['bank_account'] }}</td>
+        <td>{{ emp['phone'] }}</td>
+        <td>{{ emp['address'] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2 class="section-heading">{{ t('admin.accountsHeading') }}</h2>
+  <table class="user-table">
+    <thead>
+      <tr>
+        <th>{{ t('admin.colAccUsername') }}</th>
+        <th>{{ t('admin.colAccEmail') }}</th>
+        <th>{{ t('admin.colAccRole') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for acc in accounts %}
+      <tr>
+        <td>{{ acc['username'] }}</td>
+        <td>{{ acc['email'] }}</td>
+        <td>{{ t('dashboard.roleAdmin') if acc['role'] == 1 else t('dashboard.roleRegular') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

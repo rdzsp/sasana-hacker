@@ -26,7 +26,8 @@
     "bruteforce": "Bruteforce",
     "idor": "IDOR",
     "privilegeEscalation": "Privilege Escalation",
-    "businessLogicFlaws": "Business Logic Flaws"
+    "businessLogicFlaws": "Business Logic Flaws",
+    "jwt": "JWT"
   },
   "noItemsYet": "Belum ada modul",
   "attackersPlayground": "Attacker's Playground"

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ t('ticketDetail.heading', id=ticket['id']) }}{% endblock %}
+{% block content %}
+<section class="page page-narrow">
+  <a class="back-link" href="{{ url_for('list_tickets') }}">{{ t('ticketDetail.back') }}</a>
+  <div class="ticket-card">
+    <h1>{{ ticket['subject'] }}</h1>
+
+    <p class="hook-field-label">{{ t('ticketDetail.status') }}</p>
+    <p class="ticket-value">{{ ticket['status'] }}</p>
+
+    <p class="hook-field-label">{{ t('ticketDetail.attachmentsHeading') }}</p>
+    {% if attachments %}
+    <ul class="attachment-list">
+      {% for attachment in attachments %}
+      <li>
+        <span>{{ attachment['filename'] }}</span>
+        <a class="view-link" href="{{ url_for('view_attachment', ticket_id=ticket['id'], attachment_id=attachment['id']) }}">
+          {{ t('ticketDetail.viewCta') }}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="ticket-value">{{ t('ticketDetail.noAttachments') }}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

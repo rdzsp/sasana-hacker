@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ t('home.heading') }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">{{ t('home.eyebrow') }}</p>
+    <h1>{{ t('home.heading') }}</h1>
+    <p class="lead">{{ t('home.lead') }}</p>
+  </div>
+</section>
+
+<section class="page page-narrow" id="login-section">
+  <h1>{{ t('login.heading') }}</h1>
+  <p class="page-lead">{{ t('login.lead') }}</p>
+
+  <form id="login-form" class="login-form">
+    <label for="username">{{ t('login.usernameLabel') }}</label>
+    <input type="text" id="username" name="username" autocomplete="username" required>
+
+    <label for="password">{{ t('login.passwordLabel') }}</label>
+    <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+    <p class="form-error" id="login-error" hidden></p>
+
+    <button type="submit" class="cta">{{ t('login.submit') }}</button>
+  </form>
+
+  <div class="demo-credentials">
+    <h2>{{ t('login.demoHeading') }}</h2>
+    <pre>{{ demo_username }} / {{ demo_password }}</pre>
+  </div>
+</section>
+
+<section class="page page-wide" id="dashboard-section" hidden>
+  <h1>{{ t('dashboard.heading') }}</h1>
+  <p class="page-lead" id="dashboard-welcome"></p>
+
+  <div class="token-card">
+    <h2>{{ t('dashboard.tokenHeading') }}</h2>
+    <p class="hook-field-label">{{ t('dashboard.rawToken') }}</p>
+    <pre id="raw-token" class="token-block"></pre>
+    <p class="hook-field-label">{{ t('dashboard.decodedHeader') }}</p>
+    <pre id="decoded-header" class="token-block"></pre>
+    <p class="hook-field-label">{{ t('dashboard.decodedPayload') }}</p>
+    <pre id="decoded-payload" class="token-block"></pre>
+  </div>
+
+  <button type="button" class="cta" id="admin-button">{{ t('dashboard.adminCta') }}</button>
+
+  <div id="admin-result"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  window.API = {
+    login: {{ url_for('api_login')|tojson }},
+    admin: {{ url_for('api_admin')|tojson }},
+  };
+  window.I18N = {
+    welcomeTemplate: {{ t('dashboard.welcomeTemplate')|tojson }},
+    adminSuccessHeading: {{ t('admin.successHeading')|tojson }},
+    colUsername: {{ t('admin.colUsername')|tojson }},
+    colFullName: {{ t('admin.colFullName')|tojson }},
+    colRole: {{ t('admin.colRole')|tojson }},
+    adminForbidden: {{ t('admin.forbidden')|tojson }},
+    adminError: {{ t('admin.error')|tojson }},
+    loginError: {{ t('login.error')|tojson }},
+  };
+</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

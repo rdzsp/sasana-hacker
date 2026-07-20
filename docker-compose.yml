@@ -207,6 +207,93 @@ services:
     build: ./bruteforce-lab-3
     restart: unless-stopped
 
+  # Fourth Bruteforce lab ("Transferin") — a different failure mode
+  # again: a mobile-banking-style app where the password step is a
+  # complete non-issue (both the username AND password are shown right
+  # on the login page), but a correct login only leads to a 6-digit OTP
+  # step, and /verify-otp has no rate limiting, no attempt counter, no
+  # lockout, and no OTP expiry/regeneration on a failed try at all — the
+  # entire 1,000,000-combination space is a fixed, unthrottled target
+  # for as long as the login flow stays open.
+  bruteforce-lab-4:
+    build: ./bruteforce-lab-4
+    restart: unless-stopped
+
+  # First Business Logic Flaws lab ("Belanjain") — an online store with
+  # one demo account whose starting wallet balance is smaller than any
+  # single product's real price, so a successful purchase at full price
+  # is provably impossible from that balance alone. The shop page's
+  # "Buy now" button always sends the product's real, catalog price in
+  # the request body alongside product_id and quantity, but /checkout
+  # trusts whatever price value actually shows up there instead of
+  # recomputing the total from its own product catalog server-side — a
+  # request edited to submit a lower price (or 0, or negative) is
+  # charged exactly that.
+  business-logic-lab:
+    build: ./business-logic-lab
+    restart: unless-stopped
+
+  # Second Business Logic Flaws lab ("Bagiin") — a SociaBuzz-style
+  # creator-support app with two seeded accounts: Melati (a creator,
+  # 50,000 koin) and Andra (a supporter, 30,000 koin). The donate form on
+  # a creator's profile enforces a minimum donation of Rp 10.000
+  # client-side, and the handler even checks that the donor isn't
+  # sending more koin than they have — but never checks that the amount
+  # is positive at all. A negative amount passes the "not more than you
+  # have" check trivially and runs the balance arithmetic in reverse:
+  # the donor's balance goes UP and the creator's goes DOWN by the same
+  # amount, turning a "donation" into a theft from the person being
+  # donated to.
+  business-logic-lab-2:
+    build: ./business-logic-lab-2
+    restart: unless-stopped
+
+  # Third Business Logic Flaws lab ("Masukin") — a personal document
+  # vault where the one demo account already has 2FA turned on. Logging
+  # in with the correct password sets session['logged_in'] = True and
+  # redirects to /verify-2fa, which is where the app EXPECTS the next
+  # request to go — but /dashboard's own access check only reads
+  # session['logged_in'], never session['otp_verified']. Nothing
+  # server-side actually forces the browser through /verify-2fa at all;
+  # a trainee (or an attacker holding a stolen password-only session
+  # cookie) can request /dashboard directly right after /login succeeds
+  # and skip the 2FA step entirely.
+  business-logic-lab-3:
+    build: ./business-logic-lab-3
+    restart: unless-stopped
+
+  # Fourth Business Logic Flaws lab ("Langganin") — a SaaS reporting app
+  # with Basic (free) and Premium (paid) plans. The registration FORM
+  # only collects username/email/password, and its JS always sends
+  # plan: "basic" hardcoded in the JSON body — there's no plan selector
+  # and no role selector anywhere in the UI, and upgrading to Premium is
+  # supposed to require a separate checkout flow this lab doesn't even
+  # model. But /api/register copies EVERY key present in the request
+  # body straight into the new user record with no allowlist at all
+  # (classic mass assignment / autobinding) — a request can override
+  # plan to "premium" and unlock every paid feature with no payment
+  # made, or add a role_id the form never exposes at all (1 = admin) and
+  # walk straight into the admin panel too.
+  business-logic-lab-4:
+    build: ./business-logic-lab-4
+    restart: unless-stopped
+
+  # First JWT lab ("Aksesin") — a stateless, JWT-authenticated internal
+  # tools portal (no Flask session at all; the token lives in the
+  # browser's localStorage and is sent as a Bearer header). The demo
+  # account only ever gets issued a token with role: user, and there's
+  # no admin account with a known password anywhere in the app. But
+  # /api/admin decides which algorithm to verify a presented token with
+  # by reading the alg field out of that SAME token's own (unverified)
+  # header, instead of pinning one fixed algorithm server-side — so a
+  # token that simply claims "alg": "none" in its header, with an
+  # edited payload (role: admin) and an empty signature segment, skips
+  # signature verification entirely and is accepted with no
+  # cryptographic check at all.
+  jwt-lab:
+    build: ./jwt-lab
+    restart: unless-stopped
+
   # First IDOR lab ("Tagihin") — an invoicing app with two seeded
   # accounts (attacker + victim), each already holding real invoices.
   # Invoice numbers are one incrementing sequence shared platform-wide
@@ -251,6 +338,78 @@ services:
     build: ./idor-lab-4
     restart: unless-stopped
 
+  # Fifth IDOR lab ("Iklanin") — an ads-manager app where each account
+  # owns exactly one ad account and campaigns live under it, mirroring
+  # real ad platforms (ad_account_id and campaign_id are separate
+  # sequences, campaign_id shared globally across every ad account). The
+  # detail endpoint DOES check that the ad_account_id in the URL belongs
+  # to the logged-in user (403 otherwise, same as the list endpoint) —
+  # but it then fetches the campaign purely by its own global id, never
+  # cross-checking that the campaign actually belongs to that
+  # ad_account. An attacker pairs their OWN (legitimately-owned)
+  # ad_account_id with someone else's campaign_id and reads it in full.
+  idor-lab-5:
+    build: ./idor-lab-5
+    restart: unless-stopped
+
+  # Sixth IDOR lab ("Bantuin") — a customer-support ticketing app with
+  # the same nested-resource shape as Iklanin (idor-lab-5), but in a
+  # support-ticket domain. GET /tickets/<ticket_id>/attachments/<attachment_id>
+  # correctly checks ticket_id belongs to the logged-in user (403
+  # otherwise) — but attachment_id is looked up globally by its own id,
+  # never cross-checked against that ticket_id. An attacker pairs their
+  # OWN (legitimately-owned) ticket_id with someone else's attachment_id
+  # and views it in full — an ID scan, a payment proof, a complaint
+  # screenshot, whatever the victim attached to their own ticket.
+  idor-lab-6:
+    build: ./idor-lab-6
+    restart: unless-stopped
+
+  # Privilege Escalation lab ("Naikin") — an employee self-service
+  # portal with public registration. The registration FORM has no role
+  # field anywhere in the UI, but its JS (static/app.js) always sends a
+  # JSON body with role: 2 (regular employee) to /api/register — and that
+  # handler trusts whatever role value is actually in the request instead
+  # of hardcoding it server-side. Sending role: 1 instead (via Burp,
+  # curl, or an edited devtools replay) registers a brand-new admin
+  # account nobody provisioned; logging into it redirects straight to the
+  # HR admin panel, which holds every employee's salary, bank account,
+  # and home address.
+  privilege-escalation-lab:
+    build: ./privilege-escalation-lab
+    restart: unless-stopped
+
+  # Second Privilege Escalation lab ("Lokerin") — a job board with two
+  # account types: "company" (posts openings) and "job_seeker" (browses
+  # them). Registration correctly assigns whichever role the trainee
+  # picks, and /post-job (the page with the "create job" form) is
+  # properly gated to company accounts only. The bug is one level down:
+  # POST /jobs, the actual endpoint that page's JS calls, only checks
+  # that *someone* is logged in, never *which* role they hold — so a
+  # job_seeker account can call it directly and publish a listing exactly
+  # as if they were the company they work for. Broken Function Level
+  # Authorization (OWASP API Security Top 10 — API5:2023), not a
+  # UI-hiding trick like the first lab.
+  privilege-escalation-lab-2:
+    build: ./privilege-escalation-lab-2
+    restart: unless-stopped
+
+  # Third Privilege Escalation lab ("Pasangin") — an ads-manager app
+  # where the attacker owns one ad account and has also been invited, as
+  # a legitimate read-only "viewer", into the victim's ad account (an
+  # account-switcher dropdown lets them browse either one). Deleting a
+  # campaign requires the 'owner' role on the ad_account_id in the URL,
+  # so DELETE /advertisers/<victim_ad_account_id>/campaigns/<victim_campaign_id>
+  # correctly 403s — the attacker really is only a viewer there. But the
+  # role check never confirms campaign_id actually belongs to that ad
+  # account: the attacker keeps their OWN (legitimately owner) ad_account_id
+  # in the URL and swaps in the victim's campaign_id instead, passing
+  # the role check and deleting a campaign from an account they only
+  # have viewer access to.
+  privilege-escalation-lab-3:
+    build: ./privilege-escalation-lab-3
+    restart: unless-stopped
+
   frontend:
     build: ./frontend
     restart: unless-stopped
@@ -277,7 +436,18 @@ services:
       - bruteforce-lab
       - bruteforce-lab-2
       - bruteforce-lab-3
+      - bruteforce-lab-4
+      - business-logic-lab
+      - business-logic-lab-2
+      - business-logic-lab-3
+      - business-logic-lab-4
+      - jwt-lab
       - idor-lab
       - idor-lab-2
       - idor-lab-3
       - idor-lab-4
+      - idor-lab-5
+      - idor-lab-6
+      - privilege-escalation-lab
+      - privilege-escalation-lab-2
+      - privilege-escalation-lab-3

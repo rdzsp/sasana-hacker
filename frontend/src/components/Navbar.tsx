@@ -38,7 +38,15 @@ type ResetStatus = 'idle' | 'resetting' | 'success' | 'error'
 // Catatin (the third LFI lab) is the same shape as the File Upload labs
 // above: a standalone PHP/Apache app with an uploads/ directory a
 // trainee can plant an LFI payload into — its reset endpoint wipes it
-// back to empty, same as a freshly started container.
+// back to empty, same as a freshly started container. Naikin (the
+// Privilege Escalation lab) is SQLite-backed like the other Flask
+// monoliths above — its whole exercise is self-registering an admin
+// account through a tampered role field, so its reset endpoint deletes
+// every account created that way and restores just the two seed
+// accounts. Iklanin (the fifth IDOR lab) has no user-mutable state at
+// all, same as Notain/Sertifikatin above — ad accounts and campaigns
+// are a fixed read-only seed dataset — so its reset endpoint only
+// clears the trainee's session.
 const RESET_ENDPOINTS = [
   '/api/reset',
   '/labs/ssrf/alurin/reset',
@@ -52,7 +60,54 @@ const RESET_ENDPOINTS = [
   '/labs/idor/alamatin/reset',
   '/labs/idor/ubahin/reset',
   '/labs/idor/aturin/reset',
+  '/labs/idor/iklanin/reset',
+  // Sixth IDOR lab ("Bantuin") has no user-mutable state either —
+  // tickets and attachments are a fixed read-only seed dataset — so
+  // its reset endpoint just clears the trainee's session.
+  '/labs/idor/bantuin/reset',
+  // Fourth Bruteforce lab ("Transferin") has no user-mutable state
+  // either — the account balance and transaction history are a fixed
+  // read-only seed dataset — so its reset endpoint just clears whatever
+  // login/OTP session state the trainee is currently holding.
+  '/labs/bruteforce/transferin/reset',
+  // First Business Logic Flaws lab ("Belanjain") — its whole exercise
+  // is buying products at a tampered price, so its reset endpoint
+  // restores the wallet balance and clears every order placed during
+  // the lab, whether at the real price or a tampered one.
+  '/labs/business-logic-flaws/belanjain/reset',
+  // Second Business Logic Flaws lab ("Bagiin") is the same shape again,
+  // but its exercise is donating a negative amount to flip the balance
+  // transfer in reverse — reset restores every account's koin balance
+  // to its seed value and clears every donation sent during the lab.
+  '/labs/business-logic-flaws/bagiin/reset',
+  // Third Business Logic Flaws lab ("Masukin") has no user-mutable
+  // state either — the account and its documents are a fixed read-only
+  // seed dataset — so its reset endpoint just clears whatever
+  // login/2FA session state the trainee is currently holding.
+  '/labs/business-logic-flaws/masukin/reset',
+  // Fourth Business Logic Flaws lab ("Langganin") is SQLite-free but
+  // stateful like Naikin — its whole exercise is registering with a
+  // tampered plan/role_id field, so its reset endpoint deletes every
+  // account created that way and restores just the one seed account.
+  '/labs/business-logic-flaws/langganin/reset',
+  // First JWT lab ("Aksesin") has no server-side session or mutable
+  // state at all — auth is a stateless JWT the browser holds in
+  // localStorage — so this reset endpoint is a no-op that only exists
+  // so this button always succeeds.
+  '/labs/jwt/aksesin/reset',
   '/labs/lfi/catatin/reset.php',
+  // Second Privilege Escalation lab ("Lokerin") is the same shape again,
+  // but its exercise is a job_seeker account posting a job listing
+  // through an endpoint that never checks for the company role — same
+  // seed-restoring reset, just for jobs instead of accounts.
+  '/labs/privilege-escalation/naikin/reset',
+  '/labs/privilege-escalation/lokerin/reset',
+  // Third Privilege Escalation lab ("Pasangin") is the same exercise
+  // again, but its vulnerable action is deleting a campaign through a
+  // role check that never confirms the campaign belongs to the ad
+  // account being checked — reset restores any campaign deleted that
+  // way.
+  '/labs/privilege-escalation/pasangin/reset',
 ]
 
 export default function Navbar({ onMenuClick }: Props) {

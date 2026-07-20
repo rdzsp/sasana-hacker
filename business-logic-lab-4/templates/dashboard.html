@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dashboard.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-wide">
+  <h1>{{ t('dashboard.heading') }}</h1>
+  <p class="page-lead">{{ t('dashboard.lead', username=user['username']) }}</p>
+
+  <div class="plan-card plan-card-{{ 'premium' if is_premium else 'basic' }}">
+    <span class="plan-label">{{ t('dashboard.planLabel') }}</span>
+    <span class="plan-name">{{ plan['name'] }}</span>
+    {% if not is_premium %}
+      <span class="cta cta-small plan-upgrade-cta">{{ t('dashboard.upgradeCta') }}</span>
+    {% endif %}
+  </div>
+
+  {% if is_admin %}
+  <p class="admin-note">{{ t('dashboard.adminLinkNote') }} <a href="{{ url_for('admin') }}">{{ t('nav.admin') }}</a></p>
+  {% endif %}
+
+  <h2 class="section-heading">{{ t('dashboard.premiumHeading') }}</h2>
+  <p class="page-lead">{{ t('dashboard.premiumUnlockedNote') if is_premium else t('dashboard.premiumLockedNote') }}</p>
+  <ul class="feature-list {{ '' if is_premium else 'feature-list-locked' }}">
+    {% for feature in premium_features %}
+    <li>{{ feature }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

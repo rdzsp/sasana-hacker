@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dashboard.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-narrow">
+  <h1>{{ t('dashboard.heading') }}</h1>
+  <p class="page-lead">{{ t('dashboard.lead') }}</p>
+
+  <div class="demo-credentials">
+    <p class="hook-field-label">{{ t('dashboard.fullName') }}</p>
+    <p>{{ user['full_name'] }}</p>
+    <p class="hook-field-label">{{ t('dashboard.email') }}</p>
+    <p>{{ user['email'] }}</p>
+    <p class="hook-field-label">{{ t('dashboard.username') }}</p>
+    <p>{{ user['username'] }}</p>
+    <p class="hook-field-label">{{ t('dashboard.role') }}</p>
+    <p>{{ t('dashboard.roleAdmin') if user['role'] == 1 else t('dashboard.roleRegular') }}</p>
+  </div>
+</section>
+{% endblock %}

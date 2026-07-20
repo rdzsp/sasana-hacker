@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ t('campaigns.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-wide">
+  <h1>{{ t('campaigns.heading') }}</h1>
+  <p class="page-lead">{{ t('campaigns.lead', business=ad_account['business_name']) }}</p>
+
+  <table class="campaign-table">
+    <thead>
+      <tr>
+        <th>{{ t('campaigns.colId') }}</th>
+        <th>{{ t('campaigns.colName') }}</th>
+        <th>{{ t('campaigns.colObjective') }}</th>
+        <th>{{ t('campaigns.colBudget') }}</th>
+        <th>{{ t('campaigns.colStatus') }}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for campaign in campaigns %}
+      <tr>
+        <td>{{ campaign['id'] }}</td>
+        <td>{{ campaign['name'] }}</td>
+        <td>{{ campaign['objective'] }}</td>
+        <td>{{ campaign['daily_budget'] }}</td>
+        <td>{{ campaign['status'] }}</td>
+        <td>
+          <a class="view-link" href="{{ url_for('campaign_detail', ad_account_id=ad_account['id'], campaign_id=campaign['id']) }}">
+            {{ t('campaigns.viewCta') }}
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

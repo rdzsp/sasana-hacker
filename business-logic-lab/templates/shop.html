@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ t('shop.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-wide">
+  <h1>{{ t('shop.heading') }}</h1>
+  <p class="page-lead">{{ t('shop.lead', balance=('Rp {:,}'.format(balance)).replace(',', '.')) }}</p>
+
+  <div class="product-grid">
+    {% for product in products %}
+    <article class="product-card">
+      <h2>{{ product['name'] }}</h2>
+      <p class="product-price">{{ 'Rp {:,}'.format(product['price']).replace(',', '.') }}</p>
+      <button
+        type="button"
+        class="cta buy-link"
+        data-api-url="{{ url_for('checkout') }}"
+        data-product-id="{{ product['id'] }}"
+        data-price="{{ product['price'] }}"
+        data-fail-message="{{ t('shop.buyFailed') }}"
+        data-success-message="{{ t('shop.buySuccess') }}"
+      >
+        {{ t('shop.buyCta') }}
+      </button>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

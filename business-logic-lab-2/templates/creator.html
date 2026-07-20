@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ creator['full_name'] }}{% endblock %}
+{% block content %}
+<section class="page page-narrow">
+  <div class="creator-header">
+    <h1>{{ creator['full_name'] }}</h1>
+    <p class="creator-bio">{{ creator['bio'] }}</p>
+  </div>
+
+  <div class="donate-card">
+    <h2>{{ t('creator.supportHeading') }}</h2>
+    <form id="donate-form" data-api-url="{{ url_for('donate', username=creator['username']) }}" data-dashboard-url="{{ url_for('dashboard') }}" data-fail-message="{{ t('creator.donateFailed') }}" data-success-message="{{ t('creator.donateSuccess') }}" data-below-minimum-message="{{ t('creator.minimumNote', minimum=('Rp {:,}'.format(minimum_donation)).replace(',', '.')) }}">
+      <label for="amount">{{ t('creator.amountLabel') }}</label>
+      <input type="number" id="amount" name="amount" min="{{ minimum_donation }}" step="1000" required>
+
+      <label for="message">{{ t('creator.messageLabel') }}</label>
+      <textarea id="message" name="message" rows="3"></textarea>
+
+      <p class="minimum-note">{{ t('creator.minimumNote', minimum=('Rp {:,}'.format(minimum_donation)).replace(',', '.')) }}</p>
+      <p class="form-error" id="donate-error" hidden></p>
+
+      <button type="submit" class="cta">{{ t('creator.submit') }}</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

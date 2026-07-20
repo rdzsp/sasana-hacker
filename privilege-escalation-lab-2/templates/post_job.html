@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ t('postJob.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-narrow">
+  <h1>{{ t('postJob.heading') }}</h1>
+  <p class="page-lead">{{ t('postJob.lead') }}</p>
+
+  <form id="post-job-form" class="login-form" data-api-url="{{ url_for('jobs_api') }}" data-redirect-url="{{ url_for('board') }}" data-fail-message="{{ t('postJob.genericFail') }}">
+    <label for="title">{{ t('postJob.titleLabel') }}</label>
+    <input type="text" id="title" name="title" required>
+
+    <label for="description">{{ t('postJob.descriptionLabel') }}</label>
+    <textarea id="description" name="description" rows="4" required></textarea>
+
+    <label for="location">{{ t('postJob.locationLabel') }}</label>
+    <input type="text" id="location" name="location" required>
+
+    <label for="salary_range">{{ t('postJob.salaryLabel') }}</label>
+    <input type="text" id="salary_range" name="salary_range" required>
+
+    <label for="employment_type">{{ t('postJob.typeLabel') }}</label>
+    <input type="text" id="employment_type" name="employment_type" required>
+
+    <p class="form-error" id="post-job-error" hidden></p>
+
+    <button type="submit" class="cta">{{ t('postJob.submit') }}</button>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

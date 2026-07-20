@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dashboard.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-wide">
+  <h1>{{ t('dashboard.heading') }}</h1>
+  <p class="page-lead">{{ t('dashboard.lead', name=account['full_name']) }}</p>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="stat-value">{{ account['account_number'] }}</span>
+      <span class="stat-label">{{ t('dashboard.accountNumber') }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value">{{ account['balance'] }}</span>
+      <span class="stat-label">{{ t('dashboard.balance') }}</span>
+    </div>
+  </div>
+
+  <h2 class="section-heading">{{ t('dashboard.transactionsHeading') }}</h2>
+  <table class="user-table">
+    <thead>
+      <tr>
+        <th>{{ t('dashboard.colDate') }}</th>
+        <th>{{ t('dashboard.colDescription') }}</th>
+        <th>{{ t('dashboard.colAmount') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for tx in transactions %}
+      <tr>
+        <td>{{ tx['date'] }}</td>
+        <td>{{ tx['description'] }}</td>
+        <td>{{ tx['amount'] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

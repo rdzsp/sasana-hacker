@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ t('orders.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-wide">
+  <h1>{{ t('orders.heading') }}</h1>
+  <p class="page-lead">{{ t('orders.lead', balance=('Rp {:,}'.format(balance)).replace(',', '.')) }}</p>
+
+  {% if orders %}
+  <table class="order-table">
+    <thead>
+      <tr>
+        <th>{{ t('orders.colProduct') }}</th>
+        <th>{{ t('orders.colQty') }}</th>
+        <th>{{ t('orders.colPricePaid') }}</th>
+        <th>{{ t('orders.colTotal') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td>{{ order['product_name'] }}</td>
+        <td>{{ order['quantity'] }}</td>
+        <td>{{ ('Rp {:,.0f}'.format(order['price_paid'])).replace(',', '.') }}</td>
+        <td>{{ ('Rp {:,.0f}'.format(order['total'])).replace(',', '.') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="page-lead">{{ t('orders.empty') }}</p>
+  {% endif %}
+</section>
+{% endblock %}

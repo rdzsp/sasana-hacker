@@ -432,5 +432,27 @@
         "url": "https://portswigger.net/web-security/logic-flaws"
       }
     ]
+  },
+  "jwt": {
+    "title": "JWT Attacks",
+    "description": "JSON Web Token (JWT) adalah cara merepresentasikan identitas dan klaim (role, user ID, masa berlaku) milik user yang sudah login sebagai satu string yang ditandatangani dan di-encode base64, disimpan di sisi klien dan dikirim di setiap request — tanpa perlu penyimpanan sesi di server. Serangan JWT mengeksploitasi celah antara apa yang *diasumsikan* server soal token yang diterimanya dan apa yang benar-benar *diverifikasi*: apakah tanda tangannya dicek sama sekali, algoritma mana yang dipercaya, seberapa kuat secret atau key-nya, dan apakah klaim seperti masa berlaku benar-benar ditegakkan. Karena payload-nya cuma di-encode base64 (bukan dienkripsi) dan gampang diubah, dan karena library JWT sering menyediakan opsi \"kemudahan\" yang diam-diam melemahkan verifikasi, kesalahan konfigurasi kecil di sisi server bisa berubah jadi bypass autentikasi penuh.",
+    "exampleImpact": "Token yang berhasil dipalsukan atau diubah memungkinkan penyerang menyamar jadi user manapun — termasuk admin, cukup dengan mengubah klaim role/user ID di payload-nya — tanpa perlu tahu password user itu sama sekali. Tergantung cacat spesifik yang ada, dampaknya mulai dari pengambilalihan akun penuh sampai pemakaian ulang token kedaluwarsa atau yang sudah dicabut tanpa batas waktu.",
+    "recommendation": "Selalu verifikasi tanda tangan pakai algoritma yang sudah ditetapkan secara eksplisit — jangan pernah percaya nilai alg yang ada di dalam token itu sendiri, dan jangan pernah izinkan \"none\". Pakai secret acak yang panjang buat algoritma HMAC (atau key asimetris buat algoritma RS/ES, dengan private key cuma ada di server), tegakkan dan cek klaim exp (idealnya juga iat/nbf) di setiap request, dan anggap klaim apapun di payload bisa diubah penyerang selama tanda tangannya belum diverifikasi pakai key tepercaya milik server sendiri.",
+    "exampleVulnerableCode": "# Flask + PyJWT — menerima algoritma apapun yang diklaim token itu sendiri\nimport jwt\n\n@app.route('/profile')\ndef profile():\n    token = request.headers['Authorization'].split(' ')[1]\n    # Tidak ada algorithms= yang dipatok: token dengan \"alg\": \"none\" (atau\n    # algoritma pilihan penyerang) langsung di-decode dan dipercaya tanpa\n    # pernah mengecek tanda tangan sama sekali\n    claims = jwt.decode(token, options={'verify_signature': False})\n    return f\"Welcome, {claims['username']} (role={claims['role']})\"",
+    "realWorldIllustration": "Bypass alg: none dan serangan algorithm confusion HS256/RS256 sudah berkali-kali ditemukan di library JWT dunia nyata maupun aplikasi yang dibangun di atasnya, sering kali karena pemanggilan decode default di suatu library ternyata jauh lebih longgar daripada yang disadari developernya. Secret HMAC yang lemah, hardcoded, atau bocor (kadang hasil copy-paste dari tutorial) juga langsung berujung ke bypass autentikasi penuh di laporan bug bounty begitu berhasil di-crack secara offline pakai wordlist.",
+    "references": [
+      {
+        "label": "OWASP WSTG — Testing JSON Web Tokens",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/06-Session_Management_Testing/10-Testing_JSON_Web_Tokens"
+      },
+      {
+        "label": "OWASP Top 10 — A07:2021 Identification and Authentication Failures",
+        "url": "https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/"
+      },
+      {
+        "label": "PortSwigger — JWT Attacks",
+        "url": "https://portswigger.net/web-security/jwt"
+      }
+    ]
   }
 }

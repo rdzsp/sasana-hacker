@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ t('otp.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-narrow">
+  <h1>{{ t('otp.heading') }}</h1>
+  <p class="page-lead">{{ t('otp.lead') }}</p>
+  <p class="otp-hint">{{ t('otp.codeHint', otp=otp) }}</p>
+
+  <form method="post" class="login-form">
+    <label for="otp">{{ t('otp.label') }}</label>
+    <input type="text" id="otp" name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+
+    {% if error %}
+      <p class="form-error">{{ t('otp.error') }}</p>
+    {% endif %}
+
+    <button type="submit" class="cta">{{ t('otp.submit') }}</button>
+  </form>
+</section>
+{% endblock %}

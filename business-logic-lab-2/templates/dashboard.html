@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dashboard.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-wide">
+  <h1>{{ t('dashboard.heading') }}</h1>
+  <p class="page-lead" id="balance-lead">{{ t('dashboard.lead', balance=('Rp {:,}'.format(user['balance'])).replace(',', '.')) }}</p>
+
+  <button type="button" class="cta cta-small" id="topup-button" data-api-url="{{ url_for('topup') }}">
+    {{ t('dashboard.topupCta', amount='Rp 50.000') }}
+  </button>
+
+  <h2 class="section-heading">{{ t('dashboard.creatorsHeading') }}</h2>
+  <div class="creator-grid">
+    {% for creator in creators %}
+    <article class="creator-card">
+      <h3>{{ creator['full_name'] }}</h3>
+      <p class="creator-bio">{{ creator['bio'] }}</p>
+      <a class="cta cta-small" href="{{ url_for('creator_profile', username=creator['username']) }}">{{ t('dashboard.visitCta') }}</a>
+    </article>
+    {% endfor %}
+  </div>
+
+  <h2 class="section-heading">{{ t('dashboard.historyHeading') }}</h2>
+  {% if sent %}
+  <table class="donation-table">
+    <thead>
+      <tr>
+        <th>{{ t('dashboard.colTo') }}</th>
+        <th>{{ t('dashboard.colAmount') }}</th>
+        <th>{{ t('dashboard.colMessage') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for d in sent %}
+      <tr>
+        <td>{{ d['to_username'] }}</td>
+        <td>{{ ('Rp {:,}'.format(d['amount'])).replace(',', '.') }}</td>
+        <td>{{ d['message'] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="page-lead">{{ t('dashboard.historyEmpty') }}</p>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

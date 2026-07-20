@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ t('board.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-wide">
+  <div class="page-header-row">
+    <div>
+      <h1>{{ t('board.heading') }}</h1>
+      <p class="page-lead">{{ t('board.lead') }}</p>
+    </div>
+    {% if user['role'] == 'company' %}
+      <a class="cta cta-small" href="{{ url_for('post_job_page') }}">{{ t('board.postCta') }}</a>
+    {% endif %}
+  </div>
+
+  {% if jobs %}
+  <div class="job-grid">
+    {% for job in jobs %}
+    <article class="job-card">
+      <h2>{{ job['title'] }}</h2>
+      <p class="job-company">{{ job['company_name'] }} &middot; {{ job['location'] }}</p>
+      <p class="job-description">{{ job['description'] }}</p>
+      <dl class="job-meta">
+        <div><dt>{{ t('board.salary') }}</dt><dd>{{ job['salary_range'] }}</dd></div>
+        <div><dt>{{ t('board.type') }}</dt><dd>{{ job['employment_type'] }}</dd></div>
+      </dl>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="page-lead">{{ t('board.empty') }}</p>
+  {% endif %}
+</section>
+{% endblock %}

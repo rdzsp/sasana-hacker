@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ t('admin.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-wide">
+  <h1>{{ t('admin.heading') }}</h1>
+  <p class="page-lead">{{ t('admin.lead', revenue=revenue) }}</p>
+
+  <h2 class="section-heading">{{ t('admin.accountsHeading') }}</h2>
+  <table class="account-table">
+    <thead>
+      <tr>
+        <th>{{ t('admin.colUsername') }}</th>
+        <th>{{ t('admin.colEmail') }}</th>
+        <th>{{ t('admin.colPlan') }}</th>
+        <th>{{ t('admin.colRole') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for account in accounts %}
+      <tr>
+        <td>{{ account['username'] }}</td>
+        <td>{{ account['email'] }}</td>
+        <td>{{ plans.get(account['plan'], plans['basic'])['name'] }}</td>
+        <td>{{ t('admin.roleAdmin') if account['role_id'] == 1 else t('admin.roleUser') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

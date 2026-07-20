@@ -218,6 +218,7 @@ export const vulnerabilities: VulnEntry[] = [
     extraLabs: [
       { name: 'Amanin', route: '/labs/bruteforce/amanin/login' },
       { name: 'Waspadain', route: '/labs/bruteforce/waspadain/login' },
+      { name: 'Transferin', route: '/labs/bruteforce/transferin/login' },
     ],
   },
   {
@@ -232,19 +233,45 @@ export const vulnerabilities: VulnEntry[] = [
       { name: 'Alamatin', route: '/labs/idor/alamatin/login' },
       { name: 'Ubahin', route: '/labs/idor/ubahin/login' },
       { name: 'Aturin', route: '/labs/idor/aturin/login' },
+      { name: 'Iklanin', route: '/labs/idor/iklanin/login' },
+      { name: 'Bantuin', route: '/labs/idor/bantuin/login' },
     ],
   },
   {
     slug: 'privilege-escalation',
     category: 'auth-access-control',
     i18nKey: 'privilegeEscalation',
-    hasLab: false,
+    hasLab: true,
+    labRoute: '/labs/privilege-escalation/naikin/login',
+    external: true,
+    labName: 'Naikin',
+    extraLabs: [
+      { name: 'Lokerin', route: '/labs/privilege-escalation/lokerin/login' },
+      { name: 'Pasangin', route: '/labs/privilege-escalation/pasangin/login' },
+    ],
   },
   {
     slug: 'business-logic-flaws',
     category: 'auth-access-control',
     i18nKey: 'businessLogicFlaws',
-    hasLab: false,
+    hasLab: true,
+    labRoute: '/labs/business-logic-flaws/belanjain/login',
+    external: true,
+    labName: 'Belanjain',
+    extraLabs: [
+      { name: 'Bagiin', route: '/labs/business-logic-flaws/bagiin/login' },
+      { name: 'Masukin', route: '/labs/business-logic-flaws/masukin/login' },
+      { name: 'Langganin', route: '/labs/business-logic-flaws/langganin/login' },
+    ],
+  },
+  {
+    slug: 'jwt',
+    category: 'auth-access-control',
+    i18nKey: 'jwt',
+    hasLab: true,
+    labRoute: '/labs/jwt/aksesin/',
+    external: true,
+    labName: 'Aksesin',
   },
 ]
 
