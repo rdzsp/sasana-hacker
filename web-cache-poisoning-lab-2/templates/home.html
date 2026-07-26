@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ t('home.heading') }}{% endblock %}
+{% block head_extra %}
+{{ resource_hints }}
+{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">{{ t('home.eyebrow') }}</p>
+    <h1>{{ t('home.heading') }}</h1>
+    <p class="lead">{{ t('home.lead') }}</p>
+  </div>
+</section>
+
+<section class="page page-wide">
+  <h2 class="section-heading">{{ t('home.articlesHeading') }}</h2>
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th>{{ t('home.colTitle') }}</th>
+        <th>{{ t('home.colCategory') }}</th>
+        <th>{{ t('home.colViews') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for article in articles %}
+      <tr>
+        <td>{{ article['title'] }}</td>
+        <td>{{ article['category'] }}</td>
+        <td>{{ article['views'] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="page-weight-note">{{ t('home.pageWeightLabel') }}: {{ '{:,}'.format(resource_hints_size) }} bytes</p>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ target['full_name'] }}{% endblock %}
+{% block content %}
+<section class="page page-narrow">
+  <div class="profile-card">
+    <h1>{{ target['full_name'] }}</h1>
+    <p class="profile-username">@{{ target['username'] }}</p>
+    <p class="profile-bio">{{ target['bio'] }}</p>
+
+    <div class="profile-stats">
+      <span class="stat-value" id="followers-count">{{ target['followers_count'] }}</span>
+      <span class="stat-label">{{ t('profile.followersLabel') }}</span>
+    </div>
+
+    {% if is_own_profile %}
+      <p class="own-profile-note">{{ t('profile.ownProfileNote') }}</p>
+    {% else %}
+      <button
+        type="button"
+        id="follow-button"
+        class="cta {{ 'cta-secondary' if following else '' }}"
+        data-follow-url="{{ url_for('follow', username=target['username']) }}"
+        data-unfollow-url="{{ url_for('unfollow', username=target['username']) }}"
+        data-following="{{ 'true' if following else 'false' }}"
+        data-follow-label="{{ t('profile.followCta') }}"
+        data-unfollow-label="{{ t('profile.unfollowCta') }}"
+        data-pending-label="{{ t('profile.pending') }}"
+        data-fail-message="{{ t('profile.actionFailed') }}"
+      >
+        {{ t('profile.unfollowCta') if following else t('profile.followCta') }}
+      </button>
+      <p class="form-error" id="follow-error" hidden></p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

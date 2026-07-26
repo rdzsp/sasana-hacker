@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page page-narrow">
+  <h1>{{ t('login.heading') }}</h1>
+
+  <form method="post" class="login-form">
+    <label for="username">{{ t('login.usernameLabel') }}</label>
+    <input type="text" id="username" name="username" autocomplete="username" required>
+
+    <label for="password">{{ t('login.passwordLabel') }}</label>
+    <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+    {% if error %}
+      <p class="form-error">{{ t('login.error') }}</p>
+    {% endif %}
+
+    <button type="submit" class="cta">{{ t('login.submit') }}</button>
+  </form>
+
+  <div class="demo-credentials">
+    <h2>{{ t('login.demoHeading') }}</h2>
+    <p class="hook-field-label">{{ t('login.demoA') }}</p>
+    <pre>nadia / nadia123</pre>
+    <p class="hook-field-label">{{ t('login.demoB') }}</p>
+    <pre>galih / galih123</pre>
+  </div>
+</section>
+{% endblock %}

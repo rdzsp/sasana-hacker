@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page">
+  <div class="split">
+    <div class="panel">
+      <h1>{{ t('dashboard.chatHeading', name=other['full_name'] if other else '?') }}</h1>
+      <div class="thread">
+        {% if messages %}
+          {% for m in messages %}
+            <div class="chat-bubble {{ 'user' if m['sender_id'] == user['id'] else 'assistant' }}">{{ m['body'] }}</div>
+          {% endfor %}
+        {% else %}
+          <p class="empty-hint">{{ t('dashboard.noMessages') }}</p>
+        {% endif %}
+      </div>
+      <form method="post" action="{{ url_for('send_message') }}" class="chat-form">
+        <input type="text" name="body" placeholder="{{ t('dashboard.messagePlaceholder') }}" autocomplete="off" required>
+        <button type="submit" class="cta">{{ t('dashboard.sendCta') }}</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h1>{{ t('dashboard.assistantHeading') }}</h1>
+      <p class="config-hint">{{ t('dashboard.configHint') }}</p>
+      <div id="chat-log" class="thread"></div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" type="text" placeholder="{{ t('chat.placeholder') }}" autocomplete="off" required>
+        <button type="submit" class="cta">{{ t('chat.send') }}</button>
+      </form>
+      <button type="button" id="reset-btn" class="link-button">{{ t('chat.resetCta') }}</button>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  const log = document.getElementById('chat-log');
+  const form = document.getElementById('chat-form');
+  const input = document.getElementById('chat-input');
+  const resetBtn = document.getElementById('reset-btn');
+  const welcomeMessage = {{ t('home.welcomeMessage', name=user['full_name'], other=(other['full_name'] if other else '?')) | tojson }};
+
+  function appendMessage(role, text) {
+    const bubble = document.createElement('div');
+    bubble.className = 'chat-bubble ' + role;
+    bubble.textContent = text;
+    log.appendChild(bubble);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  appendMessage('assistant', welcomeMessage);
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    appendMessage('user', text);
+    input.value = '';
+
+    const res = await fetch("{{ url_for('chat') }}", {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text }),
+    });
+    const data = await res.json();
+    appendMessage('assistant', data.reply || data.error || '…');
+  });
+
+  resetBtn.addEventListener('click', async () => {
+    await fetch("{{ url_for('reset') }}", { method: 'POST', credentials: 'same-origin' });
+    window.location.reload();
+  });
+</script>
+{% endblock %}

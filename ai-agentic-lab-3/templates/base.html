@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lacakin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="sasanahacker-bar">
+    <span>{{ t('bar.label') }}</span>
+    <a href="/vulnerabilities/modern-web-exploitation/ai-agentic-application">{{ t('bar.back') }}</a>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="brand">
+        <span class="brand-mark">&#128230;</span>
+        <span class="brand-name">Lacakin</span>
+      </span>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>{{ t('footer', year=current_year) }}</p>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

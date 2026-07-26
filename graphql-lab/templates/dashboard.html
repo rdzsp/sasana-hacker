@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dashboard.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-narrow">
+  <h1>{{ t('dashboard.heading') }}</h1>
+  <p class="page-lead">{{ t('dashboard.lead') }}</p>
+
+  <div class="profile-card" id="payslip-card">
+    <p class="hook-field-label">{{ t('dashboard.colPeriod') }}</p>
+    <p class="profile-value" id="payslip-period">…</p>
+
+    <p class="hook-field-label">{{ t('dashboard.colBaseSalary') }}</p>
+    <p class="profile-value" id="payslip-base-salary">…</p>
+
+    <p class="hook-field-label">{{ t('dashboard.colAllowance') }}</p>
+    <p class="profile-value" id="payslip-allowance">…</p>
+
+    <p class="hook-field-label">{{ t('dashboard.colTotal') }}</p>
+    <p class="profile-value" id="payslip-total">…</p>
+
+    <p class="hook-field-label">{{ t('dashboard.colBankAccount') }}</p>
+    <p class="profile-value" id="payslip-bank-account">…</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  function formatRupiah(amount) {
+    return "Rp" + Number(amount).toLocaleString("id-ID");
+  }
+
+  fetch("{{ url_for('graphql_endpoint') }}", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      query: "{ myPayslip { period baseSalary allowance totalTakeHome bankAccount } }",
+    }),
+  })
+    .then((res) => res.json())
+    .then((res) => {
+      const data = res.data && res.data.myPayslip;
+      if (!data) return;
+      document.getElementById("payslip-period").textContent = data.period;
+      document.getElementById("payslip-base-salary").textContent = formatRupiah(data.baseSalary);
+      document.getElementById("payslip-allowance").textContent = formatRupiah(data.allowance);
+      document.getElementById("payslip-total").textContent = formatRupiah(data.totalTakeHome);
+      document.getElementById("payslip-bank-account").textContent = data.bankAccount;
+    });
+</script>
+{% endblock %}

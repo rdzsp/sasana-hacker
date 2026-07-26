@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ t('inbox.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-narrow">
+  <h1>{{ t('inbox.heading') }}</h1>
+  <p class="page-lead">{{ t('inbox.lead') }}</p>
+
+  {% if messages %}
+  <div class="message-list">
+    {% for msg in messages %}
+    <article class="message-card">
+      <p class="message-from">{{ msg['from'] }}</p>
+      <p class="message-subject">{{ msg['subject'] }}</p>
+      <p class="message-body">{{ msg['body'] }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="page-lead">{{ t('inbox.empty') }}</p>
+  {% endif %}
+</section>
+{% endblock %}

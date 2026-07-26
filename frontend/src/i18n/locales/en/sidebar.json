@@ -3,7 +3,8 @@
     "clientSide": "Client Side",
     "injectionAttacks": "Injection Attacks",
     "fileServerSide": "File and Server Side Exploitation",
-    "authAccessControl": "Authentication and Access Control"
+    "authAccessControl": "Authentication and Access Control",
+    "modernWebExploitation": "Modern Web Exploitation"
   },
   "items": {
     "htmlInjection": "HTML Injection",
@@ -27,7 +28,13 @@
     "idor": "IDOR",
     "privilegeEscalation": "Privilege Escalation",
     "businessLogicFlaws": "Business Logic Flaws",
-    "jwt": "JWT"
+    "jwt": "JWT",
+    "hostHeaderInjection": "Host Header Injection",
+    "raceCondition": "Race Condition",
+    "webCachePoisoning": "Web Cache Poisoning",
+    "webCacheDeception": "Web Cache Deception",
+    "graphql": "GraphQL",
+    "aiAgenticApplication": "AI Agentic Application"
   },
   "noItemsYet": "No modules yet",
   "attackersPlayground": "Attacker's Playground"

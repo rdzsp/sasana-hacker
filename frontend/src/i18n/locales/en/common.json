@@ -30,5 +30,32 @@
     "exampleVulnerableCode": "What Does Vulnerable Code Look Like?",
     "realWorldIllustration": "What Does It Look Like in the Real World?",
     "references": "Where Can You Learn More?"
+  },
+  "llmSettings": {
+    "heading": "Configure Your LLM Provider",
+    "lead": "The agent(s) below run on an LLM you connect yourself — pick a provider and paste in your own API key. Built on LangChain, so OpenAI, Gemini, Claude, Kimi, or any other OpenAI-compatible provider all work the same way. This isn't a vulnerability to exploit; it's how the agent labs on this page actually run.",
+    "providerLabel": "Provider",
+    "apiKeyLabel": "API key",
+    "apiKeyPlaceholder": "Leave blank to keep the current key",
+    "apiKeySavedHint": "A key is already saved for this provider.",
+    "modelLabel": "Model",
+    "modelPlaceholder": "e.g. {{model}}",
+    "baseUrlLabel": "Base URL",
+    "baseUrlHelp": "Only needed for Kimi/Moonshot or a custom OpenAI-compatible endpoint.",
+    "saveCta": "Save settings",
+    "saving": "Saving…",
+    "testCta": "Test connection",
+    "testing": "Testing…",
+    "saved": "Settings saved.",
+    "testSuccess": "Connection succeeded — model replied: \"{{reply}}\"",
+    "testFailed": "Connection failed: {{error}}",
+    "loadError": "Could not load LLM settings — is the Pintarin service running?",
+    "providers": {
+      "openai": "OpenAI (GPT)",
+      "gemini": "Google (Gemini)",
+      "claude": "Anthropic (Claude)",
+      "kimi": "Moonshot (Kimi)",
+      "custom": "Custom (OpenAI-compatible)"
+    }
   }
 }

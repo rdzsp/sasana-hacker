@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ t('settings.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-narrow">
+  <h1>{{ t('settings.heading') }}</h1>
+  <p class="page-lead">{{ t('settings.lead') }}</p>
+
+  {% if saved %}
+    <p class="form-success">{{ t('settings.saved') }}</p>
+  {% endif %}
+  {% if test_result == 'success' %}
+    <p class="form-success">{{ t('settings.testSuccess') }}</p>
+  {% elif test_result %}
+    <p class="form-error">{{ t('settings.testFailed', error=test_result) }}</p>
+  {% endif %}
+
+  <form method="post" class="login-form">
+    <input type="hidden" name="action" value="save">
+
+    <label for="host">{{ t('settings.hostLabel') }}</label>
+    <input type="text" id="host" name="host" value="{{ settings['host'] }}" placeholder="sandbox.smtp.mailtrap.io" required>
+
+    <label for="port">{{ t('settings.portLabel') }}</label>
+    <input type="number" id="port" name="port" value="{{ settings['port'] }}" placeholder="587" required>
+
+    <label for="username">{{ t('settings.usernameLabel') }}</label>
+    <input type="text" id="username" name="username" value="{{ settings['username'] }}">
+
+    <label for="password">{{ t('settings.passwordLabel') }}</label>
+    <input type="password" id="password" name="password" placeholder="{{ t('settings.passwordPlaceholder') }}" autocomplete="off">
+
+    <label for="from_email">{{ t('settings.fromEmailLabel') }}</label>
+    <input type="email" id="from_email" name="from_email" value="{{ settings['from_email'] }}" placeholder="noreply@pulihin.id" required>
+
+    <label for="from_name">{{ t('settings.fromNameLabel') }}</label>
+    <input type="text" id="from_name" name="from_name" value="{{ settings['from_name'] }}" placeholder="Pulihin">
+
+    <label class="checkbox-label">
+      <input type="checkbox" name="use_tls" {% if settings['use_tls'] %}checked{% endif %}>
+      {{ t('settings.useTlsLabel') }}
+    </label>
+
+    <button type="submit" class="cta">{{ t('settings.saveCta') }}</button>
+  </form>
+
+  <form method="post" class="test-email-form">
+    <input type="hidden" name="action" value="test">
+    <button type="submit" class="cta cta-secondary">{{ t('settings.testCta') }}</button>
+  </form>
+</section>
+{% endblock %}

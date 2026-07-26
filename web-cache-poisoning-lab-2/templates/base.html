@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Kabarin{% endblock %} &middot; Kabarin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <div class="sasanahacker-bar">
+    <span>{{ t('bar.label') }}</span>
+    <a href="/vulnerabilities/modern-web-exploitation/web-cache-poisoning">{{ t('bar.back') }}</a>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="brand-mark">&#128240;</span>
+        <span class="brand-name">Kabarin</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>{{ t('footer', year=current_year) }}</p>
+  </footer>
+</body>
+</html>

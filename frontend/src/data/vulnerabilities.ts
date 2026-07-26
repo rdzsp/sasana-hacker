@@ -3,6 +3,7 @@ export type VulnCategorySlug =
   | 'injection-attacks'
   | 'file-server-side'
   | 'auth-access-control'
+  | 'modern-web-exploitation'
 
 export interface VulnCategory {
   slug: VulnCategorySlug
@@ -37,6 +38,7 @@ export const categories: VulnCategory[] = [
   { slug: 'injection-attacks', i18nKey: 'injectionAttacks' },
   { slug: 'file-server-side', i18nKey: 'fileServerSide' },
   { slug: 'auth-access-control', i18nKey: 'authAccessControl' },
+  { slug: 'modern-web-exploitation', i18nKey: 'modernWebExploitation' },
 ]
 
 export const vulnerabilities: VulnEntry[] = [
@@ -272,6 +274,70 @@ export const vulnerabilities: VulnEntry[] = [
     labRoute: '/labs/jwt/aksesin/',
     external: true,
     labName: 'Aksesin',
+  },
+  {
+    slug: 'host-header-injection',
+    category: 'modern-web-exploitation',
+    i18nKey: 'hostHeaderInjection',
+    hasLab: true,
+    labRoute: '/labs/host-header-injection/pulihin/login',
+    external: true,
+    labName: 'Pulihin',
+  },
+  {
+    slug: 'race-condition',
+    category: 'modern-web-exploitation',
+    i18nKey: 'raceCondition',
+    hasLab: true,
+    labRoute: '/labs/race-condition/tarikin/login',
+    external: true,
+    labName: 'Tarikin',
+    extraLabs: [
+      { name: 'Cobain', route: '/labs/race-condition/cobain/login' },
+      { name: 'Ikutin', route: '/labs/race-condition/ikutin/login' },
+    ],
+  },
+  {
+    slug: 'web-cache-poisoning',
+    category: 'modern-web-exploitation',
+    i18nKey: 'webCachePoisoning',
+    hasLab: true,
+    labRoute: '/labs/web-cache-poisoning/ngobrolin/login',
+    external: true,
+    labName: 'Ngobrolin',
+    extraLabs: [{ name: 'Kabarin', route: '/labs/web-cache-poisoning/kabarin/' }],
+  },
+  {
+    slug: 'web-cache-deception',
+    category: 'modern-web-exploitation',
+    i18nKey: 'webCacheDeception',
+    hasLab: true,
+    labRoute: '/labs/web-cache-deception/datain/login',
+    external: true,
+    labName: 'Datain',
+  },
+  {
+    slug: 'graphql',
+    category: 'modern-web-exploitation',
+    i18nKey: 'graphql',
+    hasLab: true,
+    labRoute: '/labs/graphql/slipin/login',
+    external: true,
+    labName: 'Slipin',
+  },
+  {
+    slug: 'ai-agentic-application',
+    category: 'modern-web-exploitation',
+    i18nKey: 'aiAgenticApplication',
+    hasLab: true,
+    labRoute: '/labs/ai-agentic-application/bayarin/',
+    external: true,
+    labName: 'Bayarin',
+    extraLabs: [
+      { name: 'Lacakin', route: '/labs/ai-agentic-application/lacakin/' },
+      { name: 'Gantiin', route: '/labs/ai-agentic-application/gantiin/' },
+      { name: 'Colekin', route: '/labs/ai-agentic-application/colekin/' },
+    ],
   },
 ]
 

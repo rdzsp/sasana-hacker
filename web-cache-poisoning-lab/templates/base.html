@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Ngobrolin{% endblock %} &middot; Ngobrolin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="sasanahacker-bar">
+    <span>{{ t('bar.label') }}</span>
+    <a href="/vulnerabilities/modern-web-exploitation/web-cache-poisoning">{{ t('bar.back') }}</a>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="brand-mark">&#128172;</span>
+        <span class="brand-name">Ngobrolin</span>
+      </a>
+      <nav class="main-nav">
+        <a href="{{ url_for('home') }}">{{ t('nav.home') }}</a>
+        {% if user %}
+          <a href="{{ url_for('inbox') }}">{{ t('nav.inbox') }}</a>
+        {% endif %}
+      </nav>
+      <div class="header-account">
+        {% if user %}
+          <span class="account-name">{{ user['full_name'] }}</span>
+          <form method="post" action="{{ url_for('logout') }}">
+            <button type="submit" class="link-button">{{ t('nav.logout') }}</button>
+          </form>
+        {% else %}
+          <a class="cta cta-small" href="{{ url_for('login') }}">{{ t('nav.login') }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>{{ t('footer', year=current_year) }}</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.home') }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">{{ t('home.eyebrow') }}</p>
+    <h1>{{ t('home.heading') }}</h1>
+    <p class="lead">{{ t('home.lead') }}</p>
+    <a class="cta" href="/vulnerabilities/modern-web-exploitation/ai-agentic-application">{{ t('home.cta') }}</a>
+  </div>
+</section>
+<section class="page page-narrow">
+  <div class="info-card">
+    <h2>{{ t('home.noteHeading') }}</h2>
+    <p>{{ t('home.noteBody') }}</p>
+  </div>
+</section>
+{% endblock %}

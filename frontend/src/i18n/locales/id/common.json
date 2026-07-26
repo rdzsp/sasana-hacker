@@ -30,5 +30,32 @@
     "exampleVulnerableCode": "Seperti Apa Kode yang Rentan?",
     "realWorldIllustration": "Seperti Apa Contoh di Dunia Nyata?",
     "references": "Di Mana Bisa Belajar Lebih Lanjut?"
+  },
+  "llmSettings": {
+    "heading": "Atur Provider LLM Kamu",
+    "lead": "Agent di bawah ini jalan pakai LLM yang kamu hubungkan sendiri — pilih provider dan masukkan API key kamu sendiri. Dibangun pakai LangChain, jadi OpenAI, Gemini, Claude, Kimi, atau provider lain yang kompatibel dengan OpenAI semuanya jalan dengan cara yang sama. Ini bukan kerentanan yang perlu dieksploitasi — ini cuma cara lab agent di halaman ini beneran jalan.",
+    "providerLabel": "Provider",
+    "apiKeyLabel": "API key",
+    "apiKeyPlaceholder": "Kosongkan buat tetap pakai API key yang sekarang",
+    "apiKeySavedHint": "Sudah ada API key tersimpan buat provider ini.",
+    "modelLabel": "Model",
+    "modelPlaceholder": "contoh: {{model}}",
+    "baseUrlLabel": "Base URL",
+    "baseUrlHelp": "Cuma perlu diisi buat Kimi/Moonshot atau endpoint custom yang kompatibel dengan OpenAI.",
+    "saveCta": "Simpan setelan",
+    "saving": "Menyimpan…",
+    "testCta": "Tes koneksi",
+    "testing": "Menguji…",
+    "saved": "Setelan tersimpan.",
+    "testSuccess": "Koneksi berhasil — balasan model: \"{{reply}}\"",
+    "testFailed": "Koneksi gagal: {{error}}",
+    "loadError": "Gagal memuat setelan LLM — apakah layanan Pintarin sedang berjalan?",
+    "providers": {
+      "openai": "OpenAI (GPT)",
+      "gemini": "Google (Gemini)",
+      "claude": "Anthropic (Claude)",
+      "kimi": "Moonshot (Kimi)",
+      "custom": "Custom (kompatibel OpenAI)"
+    }
   }
 }

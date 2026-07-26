@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.home') }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">{{ t('home.eyebrow') }}</p>
+    <h1>{{ t('home.heading') }}</h1>
+    <p class="lead">{{ t('home.lead') }}</p>
+    {% if not user %}
+      <a class="cta" href="{{ url_for('login') }}">{{ t('nav.login') }}</a>
+    {% endif %}
+  </div>
+</section>
+
+<section class="page page-wide">
+  {% if user %}
+    <p class="page-lead">{{ t('home.welcome', name=user['full_name']) }}</p>
+  {% endif %}
+
+  <h2 class="section-heading">{{ t('home.threadsHeading') }}</h2>
+  <table class="thread-table">
+    <thead>
+      <tr>
+        <th>{{ t('home.colTitle') }}</th>
+        <th>{{ t('home.colAuthor') }}</th>
+        <th>{{ t('home.colReplies') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for thread in threads %}
+      <tr>
+        <td>{{ thread['title'] }}</td>
+        <td>{{ thread['author'] }}</td>
+        <td>{{ thread['replies'] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{{ analytics_tag }}
+{% endblock %}

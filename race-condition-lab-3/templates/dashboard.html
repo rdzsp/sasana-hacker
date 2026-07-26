@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dashboard.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-narrow">
+  <h1>{{ t('dashboard.heading') }}</h1>
+  <p class="page-lead">{{ t('dashboard.lead', name=user['full_name']) }}</p>
+
+  <h2 class="section-heading">{{ t('dashboard.findHeading') }}</h2>
+  <div class="people-grid">
+    {% for other in others %}
+    <article class="people-card">
+      <h3>{{ other['full_name'] }}</h3>
+      <p class="people-bio">{{ other['bio'] }}</p>
+      <a class="cta cta-small" href="{{ url_for('profile', username=other['username']) }}">{{ t('dashboard.visitCta') }}</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

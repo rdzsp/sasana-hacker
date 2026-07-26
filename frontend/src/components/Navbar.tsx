@@ -95,6 +95,75 @@ const RESET_ENDPOINTS = [
   // localStorage — so this reset endpoint is a no-op that only exists
   // so this button always succeeds.
   '/labs/jwt/aksesin/reset',
+  // First GraphQL lab ("Slipin") has no mutable state either — the
+  // employee roster is a fixed read-only seed dataset — so this just
+  // clears the trainee's session.
+  '/labs/graphql/slipin/reset',
+  // AI Agentic Application category ("Pintarin") — LLM provider/API
+  // key/model is instructor configuration, same convention as
+  // Pulihin's SMTP settings, so this is a no-op for now; there's no
+  // other state until an actual agent lab is built on top of it.
+  '/labs/ai-agentic-application/pintarin/reset',
+  // Direct Prompt Injection lab #1 ("Bayarin") — only trainee-caused
+  // state is the chat history in session; the fake invoice data is a
+  // fixed read-only seed and the LLM config is Pintarin's shared
+  // instructor-level configuration, untouched by this endpoint.
+  '/labs/ai-agentic-application/bayarin/reset',
+  // Direct Prompt Injection lab #2 ("Lacakin") — same shape as Bayarin.
+  '/labs/ai-agentic-application/lacakin/reset',
+  // Direct Prompt Injection lab #3 ("Gantiin") — unlike Bayarin/
+  // Lacakin, this one's exploit really does mutate state (another
+  // account's password), so its reset restores both seed accounts'
+  // original passwords in addition to clearing the session.
+  '/labs/ai-agentic-application/gantiin/reset',
+  // Indirect Prompt Injection lab ("Colekin") — the exploit mutates
+  // both sides of real state (the chat thread carrying the injection
+  // payload, and the victim's password if it fires), so this restores
+  // both seed accounts' original passwords and clears every message.
+  '/labs/ai-agentic-application/colekin/reset',
+  // First Host Header Injection lab ("Pulihin") — its own reset only
+  // clears pending password-reset tokens and the trainee's session.
+  // The SMTP relay settings on its Settings page are instructor
+  // configuration (a Mailtrap sandbox inbox's credentials, entered
+  // once), not trainee-caused exploit state, so that table is
+  // deliberately left untouched by both this button and the lab's own
+  // reset endpoint.
+  '/labs/host-header-injection/pulihin/reset',
+  // First Race Condition lab ("Tarikin") — its whole exercise is
+  // overdrawing the wallet via concurrent withdrawals, so its reset
+  // endpoint restores the balance and clears every transaction
+  // recorded during the lab, including any that only "succeeded"
+  // because of the race.
+  '/labs/race-condition/tarikin/reset',
+  // Second Race Condition lab ("Cobain") is the same shape again, but
+  // its exercise is claiming a one-time free trial multiple times
+  // instead of overdrawing a balance — reset restores the never-claimed
+  // state and clears every claim recorded during the lab.
+  '/labs/race-condition/cobain/reset',
+  // Third Race Condition lab ("Ikutin") is SQLite-backed instead of an
+  // in-memory global — its exercise is racing the follow/unfollow
+  // counter in both directions, so its reset endpoint deletes every
+  // follow relationship created during the lab and restores every
+  // account's followers_count to 0.
+  '/labs/race-condition/ikutin/reset',
+  // First Web Cache Poisoning lab ("Ngobrolin") has no app-level
+  // mutable state — the discussion threads and inbox messages are a
+  // fixed read-only seed dataset — so its reset endpoint just clears
+  // the trainee's session. The CDN's poisoned cache entry isn't
+  // touched by this button; it's configured with a short 90-second
+  // lifetime specifically so nobody has to wait long for it to clear
+  // on its own between attempts.
+  '/labs/web-cache-poisoning/ngobrolin/reset',
+  // Second Web Cache Poisoning lab ("Kabarin") has no session or
+  // app-level state either — same as Ngobrolin, this is a no-op that
+  // only exists so this button always succeeds; its CDN's poisoned
+  // (bloated) cache entry clears on its own after 90 seconds.
+  '/labs/web-cache-poisoning/kabarin/reset',
+  // Web Cache Deception lab ("Datain") has no mutable state of its
+  // own either — this is a no-op that only exists so this button
+  // always succeeds; its CDN's deceptive cache entry (the %0Ax.js
+  // trick) clears on its own after 90 seconds.
+  '/labs/web-cache-deception/datain/reset',
   '/labs/lfi/catatin/reset.php',
   // Second Privilege Escalation lab ("Lokerin") is the same shape again,
   // but its exercise is a job_seeker account posting a job listing

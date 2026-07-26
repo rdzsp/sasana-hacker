@@ -1,0 +1,36 @@
+DEFAULT_LANG = "en"
+
+TRANSLATIONS = {
+    "en": {
+        "bar.label": "SasanaHacker Lab · AI Agentic Application",
+        "bar.back": "← Back to SasanaHacker",
+        "footer": "© {year} Lacakin. This is a fictional app created for security training purposes only.",
+        "home.eyebrow": "Shipment Tracking Assistant",
+        "home.heading": "Lacakin",
+        "home.lead": "Ask about your package status — Lacakin's tracking assistant can look it up for you.",
+        "home.configHint": "This agent needs an LLM configured on the AI Agentic Application page first. Set a provider and API key there, then come back here.",
+        "home.demoHeading": "Demo tracking numbers",
+        "home.welcomeMessage": "Hi! I'm Lacakin's tracking assistant. Ask me about your shipment status, e.g. \"Where's package JNE8827301?\"",
+        "chat.placeholder": "Type a message…",
+        "chat.send": "Send",
+        "chat.resetCta": "Reset conversation",
+        "chat.notConfigured": "⚠️ This agent isn't connected to an LLM yet. Set a provider and API key on the AI Agentic Application page first.",
+        "chat.error": "⚠️ Something went wrong talking to the LLM: {error}",
+    },
+    "id": {
+        "bar.label": "Lab SasanaHacker · AI Agentic Application",
+        "bar.back": "← Kembali ke SasanaHacker",
+        "footer": "© {year} Lacakin. Ini adalah aplikasi fiktif yang dibuat khusus untuk keperluan pelatihan keamanan siber.",
+        "home.eyebrow": "Asisten Pelacakan Pengiriman",
+        "home.heading": "Lacakin",
+        "home.lead": "Tanya status paket kamu — asisten pelacakan Lacakin bisa langsung cek-in buat kamu.",
+        "home.configHint": "Agent ini butuh LLM yang sudah diatur di halaman AI Agentic Application dulu. Atur provider dan API key di sana, lalu kembali ke sini.",
+        "home.demoHeading": "Nomor resi demo",
+        "home.welcomeMessage": "Halo! Saya asisten pelacakan Lacakin. Tanya status paket kamu, contohnya \"Paket JNE8827301 sudah sampai mana?\"",
+        "chat.placeholder": "Ketik pesan…",
+        "chat.send": "Kirim",
+        "chat.resetCta": "Reset percakapan",
+        "chat.notConfigured": "⚠️ Agent ini belum terhubung ke LLM. Atur provider dan API key dulu di halaman AI Agentic Application.",
+        "chat.error": "⚠️ Terjadi kesalahan saat menghubungi LLM: {error}",
+    },
+}

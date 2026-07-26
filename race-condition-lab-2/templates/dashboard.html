@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dashboard.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-wide">
+  <h1>{{ t('dashboard.heading') }}</h1>
+
+  <div class="plan-card plan-card-{{ 'premium' if is_premium else 'free' }}">
+    <span class="plan-name">
+      {% if is_premium %}{{ t('dashboard.planPremium', months=trial_months) }}{% else %}{{ t('dashboard.planFree') }}{% endif %}
+    </span>
+    {% if premium_until %}
+      <span class="plan-until">{{ t('dashboard.premiumUntil', date=premium_until) }}</span>
+    {% endif %}
+  </div>
+
+  <div class="claim-card">
+    <h2>{{ t('dashboard.claimHeading') }}</h2>
+    <p class="page-lead">{{ t('dashboard.claimLead') }}</p>
+    <form id="claim-form" data-api-url="{{ url_for('claim_trial') }}" data-fail-message="{{ t('dashboard.claimFailed') }}" data-pending-label="{{ t('dashboard.claimPending') }}" data-submit-label="{{ t('dashboard.claimCta') }}">
+      <p class="form-error" id="claim-error" hidden></p>
+      <button type="submit" class="cta">{{ t('dashboard.claimCta') }}</button>
+    </form>
+  </div>
+
+  <h2 class="section-heading">{{ t('dashboard.featuresHeading') }}</h2>
+  <p class="page-lead">{{ t('dashboard.featuresUnlockedNote') if is_premium else t('dashboard.featuresLockedNote') }}</p>
+  <ul class="feature-list {{ '' if is_premium else 'feature-list-locked' }}">
+    {% for feature in premium_features %}
+    <li>{{ feature }}</li>
+    {% endfor %}
+  </ul>
+
+  <h2 class="section-heading">{{ t('dashboard.historyHeading') }}</h2>
+  {% if claims %}
+  <table class="claim-table">
+    <thead>
+      <tr>
+        <th>{{ t('dashboard.colTime') }}</th>
+        <th>{{ t('dashboard.colMonthsAfter') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for claim in claims %}
+      <tr>
+        <td>{{ claim['timestamp'] }}</td>
+        <td>{{ claim['trial_months_after'] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="page-lead">{{ t('dashboard.historyEmpty') }}</p>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

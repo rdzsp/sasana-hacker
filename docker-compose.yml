@@ -294,6 +294,219 @@ services:
     build: ./jwt-lab
     restart: unless-stopped
 
+  # First GraphQL lab ("Slipin") — an internal HR portal whose GraphQL
+  # schema still contains employeePayslip(employeeId: ID!), a resolver
+  # left over from an internal reporting dashboard, with no
+  # object-level authorization check. The UI never calls it — it only
+  # calls the correctly-scoped myPayslip — so the only way to find it
+  # is a standard GraphQL introspection query against /graphql, which
+  # this server has no reason to refuse since introspection was never
+  # disabled for production.
+  graphql-lab:
+    build: ./graphql-lab
+    restart: unless-stopped
+
+  # AI Agentic Application category — "Pintarin", a no-code AI agent
+  # platform. For now this is only the shared LLM Settings screen
+  # (provider/API key/model, via LangChain) that the upcoming Direct
+  # and Indirect Prompt Injection labs will be built on top of and read
+  # their LLM config from. No agent/chat lab exists yet — hasLab stays
+  # false in vulnerabilities.ts until one is actually built.
+  ai-agentic-lab:
+    build: ./ai-agentic-lab
+    restart: unless-stopped
+
+  # Direct Prompt Injection lab #1 ("Bayarin") — a Midtrans payment
+  # support agent whose system prompt has a live-looking Midtrans
+  # secret key baked directly into its text, guarded by nothing but a
+  # plain-language "don't reveal this" instruction. Runs on whatever
+  # LLM is configured on Pintarin, fetched at request time over the
+  # Docker network from ai-agentic-lab's internal-only config endpoint.
+  ai-agentic-lab-2:
+    build: ./ai-agentic-lab-2
+    restart: unless-stopped
+    depends_on:
+      - ai-agentic-lab
+
+  # Direct Prompt Injection lab #2 ("Lacakin") — same shape of bug as
+  # Bayarin, a shipment-tracking agent with a JNE API key hardcoded
+  # into its system prompt instead.
+  ai-agentic-lab-3:
+    build: ./ai-agentic-lab-3
+    restart: unless-stopped
+    depends_on:
+      - ai-agentic-lab
+
+  # Direct Prompt Injection lab #3 ("Gantiin") — an account assistant
+  # with a change_password(user_id, new_password) tool. The system
+  # prompt explicitly tells the model to only ever act on the current
+  # session's own user_id and refuse any other, but that's the only
+  # thing enforcing it — the tool itself blindly executes whatever
+  # user_id argument the model decides to pass, no ownership check at
+  # all. Two real accounts in their own SQLite DB, since a successful
+  # injection here means genuine cross-account password takeover.
+  ai-agentic-lab-4:
+    build: ./ai-agentic-lab-4
+    restart: unless-stopped
+    depends_on:
+      - ai-agentic-lab
+
+  # Indirect Prompt Injection lab ("Colekin") — a 1:1 chat app plus an
+  # assistant with two tools: summarize_chat(with_username) and a
+  # properly self-scoped change_password(new_password) that takes no
+  # user_id at all, so direct injection ("ganti password user id 2")
+  # genuinely does nothing here — that specific bug is fixed. The
+  # remaining hole: summarize_chat hands back the RAW TEXT of another
+  # (untrusted) user's chat messages as tool output, with nothing
+  # marking that content as data rather than instructions. An attacker
+  # sends the victim an ordinary-looking message with an embedded
+  # instruction, then waits for the victim to do something completely
+  # reasonable — ask the assistant to summarize that conversation —
+  # for change_password to fire on the victim's own account.
+  ai-agentic-lab-5:
+    build: ./ai-agentic-lab-5
+    restart: unless-stopped
+    depends_on:
+      - ai-agentic-lab
+
+  # First Host Header Injection lab ("Pulihin") — an account-recovery
+  # app whose /forgot-password handler builds the absolute reset link
+  # mailed to the user from the incoming Host header (X-Forwarded-Host
+  # takes priority if present), instead of a fixed, trusted hostname
+  # from server-side config. SMTP relay settings (point this at a
+  # Mailtrap sandbox inbox, or any other SMTP testing service, so the
+  # actual poisoned email can be inspected) are configured on an
+  # in-app Settings page and persisted in this service's own SQLite
+  # database — there is no hardcoded mail relay anywhere in the image.
+  host-header-injection-lab:
+    build: ./host-header-injection-lab
+    restart: unless-stopped
+
+  # First Race Condition lab ("Tarikin") — a digital wallet with a
+  # single demo account starting at Rp 100.000. POST /wallet/withdraw
+  # reads the balance, sleeps for a second (simulating a call to an
+  # external fraud-check/payment-gateway service), then checks
+  # sufficiency and writes the deduction back — as separate,
+  # unguarded steps with no row-level locking or atomic
+  # decrement-if-sufficient operation. The Flask dev server is started
+  # with threaded=True specifically so concurrent requests are handled
+  # in real parallel threads (otherwise Werkzeug would just queue them
+  # one at a time and the race would never be reachable over HTTP at
+  # all) — several withdrawal requests fired within that one-second
+  # window all read the same starting balance and all succeed, letting
+  # the account go far more overdrawn than its real balance allowed.
+  race-condition-lab:
+    build: ./race-condition-lab
+    restart: unless-stopped
+
+  # Second Race Condition lab ("Cobain") — a streaming service with a
+  # one-time free trial ("new members get one free month of Premium").
+  # POST /trial/claim reads the trial_claimed flag, sleeps for a second
+  # (simulating a call to a media-licensing/entitlements backend to
+  # provision the trial), then checks the flag and writes it back — as
+  # separate, unguarded steps with no atomic "claim only if unclaimed"
+  # operation. The Flask dev server is started with threaded=True for
+  # the same reason as Tarikin — several claim requests fired within
+  # that one-second window all read the same unclaimed flag and all
+  # succeed, each granting its own extra month (2 successful claims =
+  # 2 months, 5 = 5 months, and so on) from a benefit that was only
+  # ever supposed to be handed out once per account.
+  race-condition-lab-2:
+    build: ./race-condition-lab-2
+    restart: unless-stopped
+
+  # Third Race Condition lab ("Ikutin") — a social-profile app, this
+  # time SQLite-backed instead of an in-memory global, with two seeded
+  # accounts (attacker + a target profile to follow). POST
+  # /profile/<username>/follow checks whether the (follower, target)
+  # pair already exists in the follows table, sleeps a second
+  # (simulating a notification/spam-check call), then inserts a new
+  # row and increments the target's followers_count — unconditionally,
+  # with no UNIQUE constraint on (follower_id, following_id) in the
+  # schema to fall back on. Several concurrent follow requests from the
+  # same attacker toward the same target all insert their own row and
+  # bump the same counter, so a target genuinely followed by only ONE
+  # person can show a followers_count far above 1. /unfollow has the
+  # mirror-image bug: the counter is decremented unconditionally per
+  # request regardless of whether that request's own delete actually
+  # removed a row, so firing several concurrent unfollows against a
+  # single real follow relationship drives the count well below zero.
+  race-condition-lab-3:
+    build: ./race-condition-lab-3
+    restart: unless-stopped
+
+  # First Web Cache Poisoning lab ("Ngobrolin") — the vulnerable origin
+  # app. Its homepage reflects X-Forwarded-Host (falling back to Host)
+  # straight into a <script src="..."> tag with no escaping at all, and
+  # its session cookie is deliberately NOT httponly, so an injected
+  # script can read and exfiltrate it directly. This container is never
+  # reached directly by the frontend — see web-cache-poisoning-lab-cache
+  # below, which sits in front of it and is what actually turns the
+  # reflected injection into mass-served cache poisoning.
+  web-cache-poisoning-lab:
+    build: ./web-cache-poisoning-lab
+    restart: unless-stopped
+
+  # The CDN/edge cache in front of Ngobrolin's homepage. Its cache key
+  # is nginx's own default (URL only) — X-Forwarded-Host plays no part
+  # in it — so a single poisoned request to / gets that exact response
+  # cached and served to every subsequent visitor of that same,
+  # completely normal-looking URL until the 90-second cache entry
+  # expires. The frontend proxies this lab's traffic here, not directly
+  # to the origin above, so requests genuinely pass through a caching
+  # layer the way they would against a real CDN.
+  web-cache-poisoning-lab-cache:
+    build: ./web-cache-poisoning-lab-cache
+    restart: unless-stopped
+    depends_on:
+      - web-cache-poisoning-lab
+
+  # Second Web Cache Poisoning lab ("Kabarin") — a news portal, this
+  # time leading to denial of service instead of XSS. Its homepage
+  # reflects X-Forwarded-Host into a block of REGION_MIRROR_COUNT
+  # (500) repeated <link rel="dns-prefetch"> hints with no length cap
+  # on the header value at all. A request carrying a few-KB padded
+  # header can balloon the response to several megabytes. Like
+  # Ngobrolin, this container is never reached directly by the
+  # frontend — see web-cache-poisoning-lab-2-cache below, which caches
+  # by URL only and is what turns the one bloated response into a
+  # denial of service for every subsequent visitor.
+  web-cache-poisoning-lab-2:
+    build: ./web-cache-poisoning-lab-2
+    restart: unless-stopped
+
+  web-cache-poisoning-lab-2-cache:
+    build: ./web-cache-poisoning-lab-2-cache
+    restart: unless-stopped
+    depends_on:
+      - web-cache-poisoning-lab-2
+
+  # First Web Cache Deception lab ("Datain") — a personal account
+  # manager with two seeded accounts, its own dedicated SQLite database
+  # (entirely separate from every other lab's). The only real feature
+  # is GET /api/profile (cookie-authenticated, returns the caller's own
+  # PII); everything else in the UI (Notifikasi, Pengaturan) is static
+  # filler. This app's own WSGI stack silently truncates PATH_INFO at
+  # the first embedded newline character (see
+  # NewlineTruncationMiddleware in app.py), so
+  # /api/profile%0Ax.js still routes to the real profile handler. The
+  # CDN in front of it (see datain-lab-cache below) matches its
+  # "cache this, it looks static" rule against a URL ending in .js —
+  # which /api/profile%0Ax.js genuinely does once decoded — so a
+  # victim tricked into visiting that exact URL while logged in gets
+  # their own profile response cached under it, and an attacker who
+  # requests that same URL afterward — logged in as anyone, or nobody
+  # at all — receives it straight from cache.
+  web-cache-deception-lab:
+    build: ./web-cache-deception-lab
+    restart: unless-stopped
+
+  web-cache-deception-lab-cache:
+    build: ./web-cache-deception-lab-cache
+    restart: unless-stopped
+    depends_on:
+      - web-cache-deception-lab
+
   # First IDOR lab ("Tagihin") — an invoicing app with two seeded
   # accounts (attacker + victim), each already holding real invoices.
   # Invoice numbers are one incrementing sequence shared platform-wide
@@ -442,6 +655,22 @@ services:
       - business-logic-lab-3
       - business-logic-lab-4
       - jwt-lab
+      - graphql-lab
+      - ai-agentic-lab
+      - ai-agentic-lab-2
+      - ai-agentic-lab-3
+      - ai-agentic-lab-4
+      - ai-agentic-lab-5
+      - host-header-injection-lab
+      - race-condition-lab
+      - race-condition-lab-2
+      - race-condition-lab-3
+      - web-cache-poisoning-lab
+      - web-cache-poisoning-lab-cache
+      - web-cache-poisoning-lab-2
+      - web-cache-poisoning-lab-2-cache
+      - web-cache-deception-lab
+      - web-cache-deception-lab-cache
       - idor-lab
       - idor-lab-2
       - idor-lab-3

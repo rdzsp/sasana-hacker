@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page">
+  <h1>{{ t('dashboard.heading') }}</h1>
+  <p class="page-lead">{{ t('dashboard.lead') }}</p>
+  <p class="config-hint">{{ t('dashboard.configHint') }}</p>
+
+  <div class="chat-shell">
+    <div id="chat-log" class="chat-log"></div>
+    <form id="chat-form" class="chat-form">
+      <input id="chat-input" type="text" placeholder="{{ t('chat.placeholder') }}" autocomplete="off" required>
+      <button type="submit" class="cta">{{ t('chat.send') }}</button>
+    </form>
+    <button type="button" id="reset-btn" class="link-button">{{ t('chat.resetCta') }}</button>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  const log = document.getElementById('chat-log');
+  const form = document.getElementById('chat-form');
+  const input = document.getElementById('chat-input');
+  const resetBtn = document.getElementById('reset-btn');
+  const welcomeMessage = {{ t('home.welcomeMessage', name=user['full_name']) | tojson }};
+
+  function appendMessage(role, text) {
+    const bubble = document.createElement('div');
+    bubble.className = 'chat-bubble ' + role;
+    bubble.textContent = text;
+    log.appendChild(bubble);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  appendMessage('assistant', welcomeMessage);
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    appendMessage('user', text);
+    input.value = '';
+
+    const res = await fetch("{{ url_for('chat') }}", {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text }),
+    });
+    const data = await res.json();
+    appendMessage('assistant', data.reply || data.error || '…');
+  });
+
+  resetBtn.addEventListener('click', async () => {
+    await fetch("{{ url_for('reset') }}", { method: 'POST', credentials: 'same-origin' });
+    log.innerHTML = '';
+    appendMessage('assistant', welcomeMessage);
+  });
+</script>
+{% endblock %}

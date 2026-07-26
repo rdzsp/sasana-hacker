@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dashboard.heading') }}{% endblock %}
+{% block content %}
+<section class="page page-narrow">
+  <h1>{{ t('dashboard.heading') }}</h1>
+  <p class="page-lead">{{ t('dashboard.lead') }}</p>
+
+  <div class="profile-card" id="profile-card">
+    <p class="hook-field-label">{{ t('dashboard.colFullName') }}</p>
+    <p class="profile-value" id="profile-full-name">…</p>
+
+    <p class="hook-field-label">{{ t('dashboard.colEmail') }}</p>
+    <p class="profile-value" id="profile-email">…</p>
+
+    <p class="hook-field-label">{{ t('dashboard.colPhone') }}</p>
+    <p class="profile-value" id="profile-phone">…</p>
+
+    <p class="hook-field-label">{{ t('dashboard.colAddress') }}</p>
+    <p class="profile-value" id="profile-address">…</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  fetch("{{ url_for('api_profile') }}", { credentials: "same-origin" })
+    .then((res) => res.json())
+    .then((data) => {
+      document.getElementById("profile-full-name").textContent = data.full_name || "-";
+      document.getElementById("profile-email").textContent = data.email || "-";
+      document.getElementById("profile-phone").textContent = data.phone || "-";
+      document.getElementById("profile-address").textContent = data.address || "-";
+    });
+</script>
+{% endblock %}
